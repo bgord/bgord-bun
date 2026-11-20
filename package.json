@@ -24,7 +24,7 @@
     "@standard-schema/spec": "1.1.0",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/typescript-checker": "10.1.1",
-    "@types/bun": "1.4.4",
+    "@types/bun": "1.4.5",
     "@types/nodemailer": "8.0.2",
     "better-auth": "1.7.18",
     "fallow": "3.42.0",
@@ -37,7 +37,7 @@
   "dependencies": {
     "@bgord/tools": "1.7.1",
     "@hono/bun": "1.0.1",
-    "hono": "4.13.18"
+    "hono": "4.13.19"
   },
   "peerDependencies": {
     "better-auth": "1.7.18",
