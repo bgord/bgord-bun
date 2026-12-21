@@ -10,7 +10,6 @@ export const SmtpHost = v.pipe(
   v.string(SmtpHostError.Type),
   v.minLength(1, SmtpHostError.Empty),
   v.maxLength(128, SmtpHostError.TooLong),
-  // Stryker disable next-line StringLiteral
   v.brand("SmtpHost"),
 );
 

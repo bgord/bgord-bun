@@ -7,7 +7,6 @@ export const AbVariantWeight = v.pipe(
   v.integer(AbVariantWeightErrors.MinMax),
   v.minValue(1, AbVariantWeightErrors.MinMax),
   v.maxValue(99, AbVariantWeightErrors.MinMax),
-  // Stryker disable next-line StringLiteral
   v.brand("AbVariantWeight"),
 );
 

@@ -8,7 +8,6 @@ export const HostnameError = {
 export const Hostname = v.pipe(
   v.string(HostnameError.Type),
   v.domain(HostnameError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("Hostname"),
 );
 

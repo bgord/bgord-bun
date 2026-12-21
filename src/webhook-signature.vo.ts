@@ -14,7 +14,6 @@ export const WebhookSignature = v.pipe(
   v.nonEmpty(WebhookSignatureError.Empty),
   v.toLowerCase(),
   v.regex(CHARS_WHITELIST, WebhookSignatureError.InvalidHex),
-  // Stryker disable next-line StringLiteral
   v.brand("WebhookSignature"),
 );
 

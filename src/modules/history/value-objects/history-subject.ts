@@ -10,7 +10,6 @@ export const HistorySubject = v.pipe(
   v.string(HistorySubjectError.Type),
   v.minLength(1, HistorySubjectError.Empty),
   v.maxLength(128, HistorySubjectError.TooLong),
-  // Stryker disable next-line StringLiteral
   v.brand("HistorySubject"),
 );
 

@@ -15,7 +15,6 @@ export class LanguageDetectorHeaderStrategy<
     const incoming = header
       .split(",")
       .map((part) => {
-        // Stryker disable next-line StringLiteral
         const [tag = "", quality = "q=1"] = part.split(";");
 
         return {

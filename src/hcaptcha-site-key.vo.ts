@@ -5,7 +5,6 @@ export const HCaptchaSiteKeyError = { Type: "hcaptcha.site.key.type", Length: "h
 export const HCaptchaSiteKey = v.pipe(
   v.string(HCaptchaSiteKeyError.Type),
   v.length(36, HCaptchaSiteKeyError.Length),
-  // Stryker disable next-line StringLiteral
   v.brand("HCaptchaSiteKey"),
 );
 

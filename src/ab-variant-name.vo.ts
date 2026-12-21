@@ -10,7 +10,6 @@ export const AbVariantName = v.pipe(
   v.string(AbVariantNameError.Type),
   v.minLength(1, AbVariantNameError.Empty),
   v.maxLength(128, AbVariantNameError.TooLong),
-  // Stryker disable next-line StringLiteral
   v.brand("AbVariantName"),
 );
 

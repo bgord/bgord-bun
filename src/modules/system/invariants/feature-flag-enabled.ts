@@ -9,7 +9,6 @@ class FeatureFlagEnabledFactory extends Invariant<FeatureFlagEnabledConfigType> 
   passes(config: FeatureFlagEnabledConfigType) {
     return tools.FeatureFlag.from(config.flag).isEnabled();
   }
-  // Stryker disable next-line StringLiteral
   message = "feature.flag.disabled";
   error = FeatureFlagEnabledError;
   kind = InvariantFailureKind.forbidden;

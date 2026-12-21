@@ -5,7 +5,6 @@ export const RecaptchaSiteKeyError = { Type: "recaptcha.site.key.type", Length: 
 export const RecaptchaSiteKey = v.pipe(
   v.string(RecaptchaSiteKeyError.Type),
   v.length(40, RecaptchaSiteKeyError.Length),
-  // Stryker disable next-line StringLiteral
   v.brand("RecaptchaSiteKey"),
 );
 

@@ -10,14 +10,12 @@ type Dependencies = {
 };
 
 export class EventStreamEraser {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       Events.ACCOUNT_DELETED_EVENT,
       deps.EventHandler.handle(this.onAccountDeletedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onAccountDeletedEvent(event: Events.AccountDeletedEventType) {
     await this.deps.EventStreamEraser.erase(event.payload.userId);

@@ -39,7 +39,6 @@ export class RequestContextHonoAdapter implements RequestContext {
         try {
           return await context.req.raw.clone().text();
         } catch {
-          // Stryker disable next-line StringLiteral
           return "";
         }
       },

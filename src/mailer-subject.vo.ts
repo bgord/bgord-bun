@@ -6,7 +6,6 @@ export const MailerSubject = v.pipe(
   v.string(MailerSubjectError.Invalid),
   v.minLength(1, MailerSubjectError.Invalid),
   v.maxLength(128, MailerSubjectError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("MailerSubject"),
 );
 

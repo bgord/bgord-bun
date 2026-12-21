@@ -4,9 +4,7 @@ import { JobEnvelopeSchema } from "../../../job-envelope";
 import { MailerContentHtml } from "../../../mailer-content-html.vo";
 import { MailerSubject } from "../../../mailer-subject.vo";
 
-// Stryker disable all
 export const SEND_EMAIL_JOB = "SEND_EMAIL_JOB";
-// Stryker restore all
 
 export const SendEmailJobSchema = v.object({
   ...JobEnvelopeSchema,

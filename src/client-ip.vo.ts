@@ -5,7 +5,6 @@ export const ClientIpError = { Invalid: "client.ip.invalid" };
 export const ClientIp = v.pipe(
   v.string(ClientIpError.Invalid),
   v.ip(ClientIpError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("ClientIp"),
 );
 

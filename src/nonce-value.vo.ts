@@ -11,7 +11,6 @@ const CHARS_WHITELIST = /^[a-fA-F0-9]{32}$/;
 export const NonceValue = v.pipe(
   v.string(NonceValueError.Type),
   v.regex(CHARS_WHITELIST, NonceValueError.InvalidHex),
-  // Stryker disable next-line StringLiteral
   v.brand("NonceValue"),
 );
 

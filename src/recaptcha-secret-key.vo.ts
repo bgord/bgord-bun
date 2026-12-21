@@ -8,7 +8,6 @@ export const RecaptchaSecretKeyError = {
 export const RecaptchaSecretKey = v.pipe(
   v.string(RecaptchaSecretKeyError.Type),
   v.length(40, RecaptchaSecretKeyError.Length),
-  // Stryker disable next-line StringLiteral
   v.brand("RecaptchaSecretKey"),
 );
 

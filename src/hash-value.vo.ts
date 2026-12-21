@@ -8,7 +8,6 @@ const CHARS_WHITELIST = /^[a-fA-F0-9]{64}$/;
 export const HashValue = v.pipe(
   v.string(HashValueError.Type),
   v.regex(CHARS_WHITELIST, HashValueError.InvalidHex),
-  // Stryker disable next-line StringLiteral
   v.brand("HashValue"),
 );
 

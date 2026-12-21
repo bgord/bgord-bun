@@ -12,7 +12,6 @@ export const CronExpression = v.pipe(
       return false;
     }
   }, CronExpressionError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("CronExpression"),
 );
 

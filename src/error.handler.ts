@@ -30,7 +30,6 @@ export class ErrorHandler {
       if (response) return response;
     }
 
-    // Stryker disable next-line all: the terminal classifier always returns a response
     return this.terminal.classify(error, context) ?? ErrorHandler.unknown.classify(error);
   }
 }

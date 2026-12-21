@@ -9,7 +9,6 @@ export const Port = v.pipe(
   v.integer(PortError.Type),
   v.minValue(0, PortError.Invalid),
   v.maxValue(99999, PortError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("Port"),
 );
 

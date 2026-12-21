@@ -12,9 +12,7 @@ export class CertificateInspectorTLSAdapter implements CertificateInspectorPort 
   async inspect(hostname: HostnameType): Promise<CertificateInspection> {
     return new Promise((resolve) => {
       const settle = (result: CertificateInspection) => {
-        // Stryker disable all
         socket.destroy();
-        // Stryker restore all
         resolve(result);
       };
 
@@ -38,9 +36,7 @@ export class CertificateInspectorTLSAdapter implements CertificateInspectorPort 
         },
       );
 
-      // Stryker disable all
       socket.once("error", () => settle({ success: false }));
-      // Stryker restore all
     });
   }
 }

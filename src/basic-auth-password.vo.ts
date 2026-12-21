@@ -12,7 +12,6 @@ export const BasicAuthPassword = v.pipe(
   v.minLength(1, BasicAuthPasswordError.Empty),
   v.maxLength(128, BasicAuthPasswordError.TooLong),
   v.regex(/^[\x20-\x7E]*$/, BasicAuthPasswordError.NonAscii),
-  // Stryker disable next-line StringLiteral
   v.brand("BasicAuthPassword"),
 );
 

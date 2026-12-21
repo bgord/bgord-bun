@@ -23,10 +23,8 @@ export class GracefulShutdown {
   ) {}
 
   private async shutdown(server: ServerType, exitCode: number) {
-    // Stryker disable all
     if (this.isShuttingDown) return;
     this.isShuttingDown = true;
-    // Stryker restore all
 
     try {
       await this.stop(server);

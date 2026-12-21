@@ -12,7 +12,6 @@ export const BasicAuthUsername = v.pipe(
   v.minLength(1, BasicAuthUsernameError.Empty),
   v.maxLength(128, BasicAuthUsernameError.TooLong),
   v.regex(/^[\x20-\x7E]*$/, BasicAuthUsernameError.NonAscii),
-  // Stryker disable next-line StringLiteral
   v.brand("BasicAuthUsername"),
 );
 

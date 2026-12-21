@@ -10,7 +10,6 @@ export const SmtpUser = v.pipe(
   v.string(SmtpUserError.Type),
   v.minLength(1, SmtpUserError.Empty),
   v.maxLength(128, SmtpUserError.TooLong),
-  // Stryker disable next-line StringLiteral
   v.brand("SmtpUser"),
 );
 

@@ -11,7 +11,6 @@ const CHARS_WHITELIST = /^[a-zA-Z0-9_]{1,512}$/;
 export const SecurityRuleName = v.pipe(
   v.string(SecurityRuleNameError.Type),
   v.regex(CHARS_WHITELIST, SecurityRuleNameError.BadChars),
-  // Stryker disable next-line StringLiteral
   v.brand("SecurityRuleName"),
 );
 

@@ -8,7 +8,6 @@ const CHARS_WHITELIST = /^[a-zA-Z0-9_-]{1,64}$/;
 export const Binary = v.pipe(
   v.string(BinaryError.Type),
   v.regex(CHARS_WHITELIST, BinaryError.BadChars),
-  // Stryker disable next-line StringLiteral
   v.brand("Binary"),
 );
 

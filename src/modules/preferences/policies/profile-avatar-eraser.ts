@@ -11,7 +11,6 @@ type Dependencies = {
 };
 
 export class ProfileAvatarEraser {
-  // Stryker disable all
   constructor(
     private readonly ProfileAvatar: VO.ProfileAvatarType,
     private readonly deps: Dependencies,
@@ -21,7 +20,6 @@ export class ProfileAvatarEraser {
       deps.EventHandler.handle(this.onAccountDeletedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onAccountDeletedEvent(event: Auth.Events.AccountDeletedEventType) {
     await this.deps.RemoteFileStorage.delete(this.ProfileAvatar.key(event.payload.userId));

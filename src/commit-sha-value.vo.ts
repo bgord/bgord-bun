@@ -11,7 +11,6 @@ const CHARS_WHITELIST = /^[a-f0-9]{40}$/;
 export const CommitShaValue = v.pipe(
   v.string(CommitShaValueError.Type),
   v.regex(CHARS_WHITELIST, CommitShaValueError.InvalidHex),
-  // Stryker disable next-line StringLiteral
   v.brand("CommitShaValue"),
 );
 

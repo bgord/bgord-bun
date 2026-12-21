@@ -5,9 +5,7 @@ import { type AntivirusPort, AntivirusPortError, type AntivirusScanResult } from
 export type AntivirusClamavAdapterConfig = { timeout: tools.Duration };
 
 export class AntivirusClamavAdapter implements AntivirusPort {
-  // Stryker disable all
   private readonly signature = /:\s+(?<signature>.+)\s+FOUND\s*$/m;
-  // Stryker restore all
 
   constructor(private readonly config: AntivirusClamavAdapterConfig) {}
 
@@ -33,9 +31,7 @@ export class AntivirusClamavAdapter implements AntivirusPort {
     if (antivirus.exitCode === 1) {
       const signature = stdout.match(this.signature) ?? stderr.match(this.signature);
 
-      // Stryker disable all
       return { clean: false, signature: signature?.groups?.["signature"] ?? "unknown" };
-      // Stryker restore all
     }
 
     throw new Error(AntivirusPortError.ScanFailed, { cause: stderr });

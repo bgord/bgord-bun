@@ -11,7 +11,6 @@ const CHARS_WHITELIST = /^(0x[a-fA-F0-9]{40}|ES_[a-fA-F0-9]{32})$/;
 export const HCaptchaSecretKey = v.pipe(
   v.string(HcaptchaSecretKeyError.Type),
   v.regex(CHARS_WHITELIST, HcaptchaSecretKeyError.InvalidFormat),
-  // Stryker disable next-line StringLiteral
   v.brand("HcaptchaSecretKey"),
 );
 
