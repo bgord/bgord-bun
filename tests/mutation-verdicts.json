@@ -2,107 +2,7 @@
   "schema_version": "1",
   "verdicts": [
     {
-      "review_key": "bf2ad0fd11a0df2c",
-      "verdict": "equivalent",
-      "note": "src/retry.service.ts - loop always exits via the attempt === max break"
-    },
-    {
-      "review_key": "3112fc17dbb176d9",
-      "verdict": "equivalent",
-      "note": "src/shield-basic-auth.strategy.ts - timingSafeEqual throws on unequal lengths, caught as false"
-    },
-    {
-      "review_key": "09abe2b75a6ecdbf",
-      "verdict": "equivalent",
-      "note": "src/shield-basic-auth.strategy.ts - timingSafeEqual throws on unequal lengths, caught as false"
-    },
-    {
-      "review_key": "0e83d1cd55db3e2a",
-      "verdict": "equivalent",
-      "note": "src/file-type-detector-text.strategy.ts - file size is never below the prefix length"
-    },
-    {
-      "review_key": "2b15d9cc57fe7060",
-      "verdict": "equivalent",
-      "note": "src/graceful-shutdown.service.ts - mutant calls the real process.exit, terminating the test run"
-    },
-    {
-      "review_key": "c1b18ab458c63a86",
-      "verdict": "equivalent",
-      "note": "src/cache-repository-in-memory.adapter.ts - store size never exceeds capacity"
-    },
-    {
-      "review_key": "8df71e57cb355958",
-      "verdict": "equivalent",
-      "note": "src/projection-rebuild.service.ts - page length never exceeds the batch limit"
-    },
-    {
-      "review_key": "4f527d1e9bb0d378",
-      "verdict": "equivalent",
-      "note": "src/redactor-error-cause-depth-limit.strategy.ts - depth increments by one from zero, so it reaches max exactly"
-    },
-    {
-      "review_key": "e16783c8b51d1cde",
-      "verdict": "equivalent",
-      "note": "src/semaphore.service.ts - active count never exceeds the limit"
-    },
-    {
-      "review_key": "0b2b044c3552c221",
-      "verdict": "equivalent",
-      "note": "src/woodchopper-sink-buffered.strategy.ts - buffer is flushed when it reaches the cap, never exceeds it"
-    },
-    {
-      "review_key": "9571e7a66fea78cf",
-      "verdict": "equivalent",
-      "note": "src/event-upcaster-chain.adapter.ts - index is never negative"
-    },
-    {
-      "review_key": "5d81df08ca262a6b",
-      "verdict": "equivalent",
-      "note": "src/fnv1a32.service.ts - index increments by one up to length"
-    },
-    {
-      "review_key": "8714dcd9932933cc",
-      "verdict": "equivalent",
-      "note": "src/secure-key-generator-crypto.adapter.ts - extra iteration fills an empty subarray"
-    },
-    {
-      "review_key": "4e927e8e48d96656",
-      "verdict": "equivalent",
-      "note": "src/sse-registry-with-limit.adapter.ts - count never exceeds the limit"
-    },
-    {
-      "review_key": "99314f0e2873d50d",
-      "verdict": "equivalent",
-      "note": "src/cron-scheduler.adapter.ts - length is never negative"
-    },
-    {
-      "review_key": "cd2c124c6192eb2f",
-      "verdict": "equivalent",
-      "note": "src/woodchopper-sampling-every-nth.strategy.ts - negative counter yields the same modulo zero cadence"
-    },
-    {
-      "review_key": "788e0db0cfd9b914",
-      "verdict": "equivalent",
-      "note": "src/antivirus-clamav.adapter.ts - greedy signature group and optional trailing whitespace make the mutated regex match identically"
-    },
-    {
-      "review_key": "9a5e137d99a2a09a",
-      "verdict": "equivalent",
-      "note": "src/antivirus-clamav.adapter.ts - greedy signature group and optional trailing whitespace make the mutated regex match identically"
-    },
-    {
-      "review_key": "73e942e05e38bf2b",
-      "verdict": "equivalent",
-      "note": "src/static-files-hono.service.ts - empty root and ./ resolve to the same directory"
-    },
-    {
-      "review_key": "8c895479243785f0",
-      "verdict": "equivalent",
-      "note": "src/language-detector-header.strategy.ts - split always yields a first element, default unreachable"
-    },
-    {
-      "review_key": "2491cd3b3f8b97f8",
+      "review_key": "5cdc934c562cb694",
       "verdict": "equivalent",
       "note": "src/ab-variant-name.vo.ts - brand is a type-level marker"
     },
@@ -112,37 +12,52 @@
       "note": "src/ab-variant-selector.service.ts - unreachable throw, variant weights always cover every bucket"
     },
     {
-      "review_key": "5781288cb359ead3",
+      "review_key": "b412274246814f49",
       "verdict": "equivalent",
       "note": "src/ab-variant-weight.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "243f24b6553cb6a5",
+      "review_key": "b882c246d1980b51",
+      "verdict": "equivalent",
+      "note": "src/antivirus-clamav.adapter.ts - greedy signature group and optional trailing whitespace make the mutated regex match identically"
+    },
+    {
+      "review_key": "bc322cf61de7ddae",
+      "verdict": "equivalent",
+      "note": "src/antivirus-clamav.adapter.ts - greedy signature group and optional trailing whitespace make the mutated regex match identically"
+    },
+    {
+      "review_key": "260335710af259f5",
       "verdict": "equivalent",
       "note": "src/basic-auth-password.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "ba6ac9530d1201a2",
+      "review_key": "402a00249bebebbe",
       "verdict": "equivalent",
       "note": "src/basic-auth-username.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "ae26c337444c891d",
+      "review_key": "258d522d04cde2eb",
       "verdict": "equivalent",
       "note": "src/binary.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "43ade4bd180d374e",
+      "review_key": "c1b18ab458c63a86",
+      "verdict": "equivalent",
+      "note": "src/cache-repository-in-memory.adapter.ts - store size never exceeds capacity"
+    },
+    {
+      "review_key": "2bfbe09e967af145",
       "verdict": "equivalent",
       "note": "src/client-ip.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "5cbcc0e3e53f1ee4",
+      "review_key": "73033dd78c885e7d",
       "verdict": "equivalent",
       "note": "src/client-user-agent.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "9ba55618e6306edd",
+      "review_key": "ddcd0c68d0b84455",
       "verdict": "equivalent",
       "note": "src/commit-sha-value.vo.ts - brand is a type-level marker"
     },
@@ -152,47 +67,77 @@
       "note": "src/correlation-id.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "30a1c4926c790c21",
+      "review_key": "da5e71d44f97d035",
       "verdict": "equivalent",
       "note": "src/cron-expression.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "270db8841ae17c5c",
+      "review_key": "99314f0e2873d50d",
+      "verdict": "equivalent",
+      "note": "src/cron-scheduler.adapter.ts - length is never negative"
+    },
+    {
+      "review_key": "9598d6e28a508b2f",
       "verdict": "equivalent",
       "note": "src/encryption-key-value.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "cc56eaeea346849c",
+      "review_key": "08263ce40898a2a3",
       "verdict": "equivalent",
       "note": "src/event-stream.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "3f9f00c0d1c2d1c2",
+      "review_key": "9571e7a66fea78cf",
+      "verdict": "equivalent",
+      "note": "src/event-upcaster-chain.adapter.ts - index is never negative"
+    },
+    {
+      "review_key": "0e83d1cd55db3e2a",
+      "verdict": "equivalent",
+      "note": "src/file-type-detector-text.strategy.ts - file size is never below the prefix length"
+    },
+    {
+      "review_key": "5d81df08ca262a6b",
+      "verdict": "equivalent",
+      "note": "src/fnv1a32.service.ts - index increments by one up to length"
+    },
+    {
+      "review_key": "b1ac51bc634b8074",
+      "verdict": "equivalent",
+      "note": "src/graceful-shutdown.service.ts - mutant calls the real process.exit, terminating the test run"
+    },
+    {
+      "review_key": "6da72ef628b5d8fe",
       "verdict": "equivalent",
       "note": "src/hash-value.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "f84021f9e53faa98",
+      "review_key": "5f2731652c7eb992",
       "verdict": "equivalent",
       "note": "src/hcaptcha-secret-key.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "59e3da9918dc9776",
+      "review_key": "f175dc2d307ea0e4",
       "verdict": "equivalent",
       "note": "src/hcaptcha-site-key.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "e264ebf2dd6c9ffa",
+      "review_key": "92875e981bd6b03d",
       "verdict": "equivalent",
       "note": "src/hostname.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "abfb56e63f8a8f34",
+      "review_key": "3ba143f7d6d07a70",
+      "verdict": "equivalent",
+      "note": "src/language-detector-header.strategy.ts - split always yields a first element, default unreachable"
+    },
+    {
+      "review_key": "019dec308aa4082d",
       "verdict": "equivalent",
       "note": "src/mailer-content-html.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "93976cca58c20a12",
+      "review_key": "6b134c439b3a0d6d",
       "verdict": "equivalent",
       "note": "src/mailer-subject.vo.ts - brand is a type-level marker"
     },
@@ -202,77 +147,112 @@
       "note": "src/modules/history/value-objects/history-id.ts - brand is a type-level marker"
     },
     {
-      "review_key": "f95d6ed09dfbe879",
+      "review_key": "1741ab4b0fe5fd10",
       "verdict": "equivalent",
       "note": "src/modules/history/value-objects/history-operation.ts - brand is a type-level marker"
     },
     {
-      "review_key": "26e1c3e2ae4be71b",
+      "review_key": "b62d2f1b4ecc949f",
       "verdict": "equivalent",
       "note": "src/modules/history/value-objects/history-payload.ts - brand is a type-level marker"
     },
     {
-      "review_key": "37e113321a446f69",
+      "review_key": "7a52f93a1e67c341",
       "verdict": "equivalent",
       "note": "src/modules/history/value-objects/history-payload.ts - brand is a type-level marker"
     },
     {
-      "review_key": "007b24a45aa85265",
+      "review_key": "892476e2eda3231e",
       "verdict": "equivalent",
       "note": "src/modules/history/value-objects/history-subject.ts - brand is a type-level marker"
     },
     {
-      "review_key": "3e414ae0d6e01a7e",
+      "review_key": "738c30786b281ef4",
       "verdict": "equivalent",
       "note": "src/nonce-value.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "bca0da51c9270a86",
+      "review_key": "0ff83ac25180832d",
       "verdict": "equivalent",
       "note": "src/port.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "c067c9fd034108e7",
+      "review_key": "01d96e0ea4554c70",
       "verdict": "equivalent",
       "note": "src/probability.ts - brand is a type-level marker"
     },
     {
-      "review_key": "47c04d542ede8924",
+      "review_key": "8df71e57cb355958",
+      "verdict": "equivalent",
+      "note": "src/projection-rebuild.service.ts - page length never exceeds the batch limit"
+    },
+    {
+      "review_key": "ca1a9239e9455f2f",
       "verdict": "equivalent",
       "note": "src/recaptcha-secret-key.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "d570e55ded435afb",
+      "review_key": "86386f21fe5be234",
       "verdict": "equivalent",
       "note": "src/recaptcha-site-key.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "6831af49ee3a5882",
+      "review_key": "4f527d1e9bb0d378",
+      "verdict": "equivalent",
+      "note": "src/redactor-error-cause-depth-limit.strategy.ts - depth increments by one from zero, so it reaches max exactly"
+    },
+    {
+      "review_key": "bf2ad0fd11a0df2c",
+      "verdict": "equivalent",
+      "note": "src/retry.service.ts - loop always exits via the attempt === max break"
+    },
+    {
+      "review_key": "8392ed262409200c",
+      "verdict": "equivalent",
+      "note": "src/secure-key-generator-crypto.adapter.ts - extra iteration fills an empty subarray"
+    },
+    {
+      "review_key": "459fa7f6e92d908e",
       "verdict": "equivalent",
       "note": "src/security-countermeasure-name.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "b8c54c5b20a6fa64",
+      "review_key": "07e8f57a3217d0f5",
       "verdict": "equivalent",
       "note": "src/security-rule-name.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "b0a5c7c5559607e1",
+      "review_key": "e16783c8b51d1cde",
+      "verdict": "equivalent",
+      "note": "src/semaphore.service.ts - active count never exceeds the limit"
+    },
+    {
+      "review_key": "957227aa5d9e9449",
+      "verdict": "equivalent",
+      "note": "src/shield-basic-auth.strategy.ts - timingSafeEqual throws on unequal lengths, caught as false"
+    },
+    {
+      "review_key": "ec0a0864ec9f2880",
+      "verdict": "equivalent",
+      "note": "src/shield-basic-auth.strategy.ts - timingSafeEqual throws on unequal lengths, caught as false"
+    },
+    {
+      "review_key": "f1306700398a2dd6",
       "verdict": "equivalent",
       "note": "src/sitemap-priority.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "59e44ae4b334d072",
+      "review_key": "72d50ecea1e17ee7",
       "verdict": "equivalent",
       "note": "src/sitemap-url.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "473fdb2d8b9f5a76",
+      "review_key": "12bf01bef5a5dc89",
       "verdict": "equivalent",
       "note": "src/smtp-host.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "feacddd9ac8b2e0c",
+      "review_key": "5268159658bc22c4",
       "verdict": "equivalent",
       "note": "src/smtp-pass.vo.ts - brand is a type-level marker"
     },
@@ -282,9 +262,19 @@
       "note": "src/smtp-port.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "99ad5e4fe22c0cb7",
+      "review_key": "8f743dfc7e8cb05f",
       "verdict": "equivalent",
       "note": "src/smtp-user.vo.ts - brand is a type-level marker"
+    },
+    {
+      "review_key": "4e927e8e48d96656",
+      "verdict": "equivalent",
+      "note": "src/sse-registry-with-limit.adapter.ts - count never exceeds the limit"
+    },
+    {
+      "review_key": "3bbc49f724f814d2",
+      "verdict": "equivalent",
+      "note": "src/static-files-hono.service.ts - empty root and ./ resolve to the same directory"
     },
     {
       "review_key": "91c4c85602f61a29",
@@ -292,19 +282,29 @@
       "note": "src/uuid.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "37ac0f4782953e31",
+      "review_key": "99201a81c589c897",
       "verdict": "equivalent",
       "note": "src/webhook-id.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "bc9516286baf686a",
+      "review_key": "9cf938ce2ebbdce5",
       "verdict": "equivalent",
       "note": "src/webhook-secret.vo.ts - brand is a type-level marker"
     },
     {
-      "review_key": "36755b05069c9935",
+      "review_key": "c112742b07d9718a",
       "verdict": "equivalent",
       "note": "src/webhook-signature.vo.ts - brand is a type-level marker"
+    },
+    {
+      "review_key": "d88d59e857925fc5",
+      "verdict": "equivalent",
+      "note": "src/woodchopper-sampling-every-nth.strategy.ts - negative counter yields the same modulo zero cadence"
+    },
+    {
+      "review_key": "0b2b044c3552c221",
+      "verdict": "equivalent",
+      "note": "src/woodchopper-sink-buffered.strategy.ts - buffer is flushed when it reaches the cap, never exceeds it"
     }
   ]
 }
