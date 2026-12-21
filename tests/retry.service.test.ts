@@ -51,6 +51,13 @@ describe("Retry", () => {
     expect(action).toHaveBeenCalledTimes(3);
   });
 
+  test("retryWhen true", async () => {
+    using action = spyOn({ run: mocks.throwIntentionalErrorAsync }, "run");
+
+    expect(async () => retry.run(action, { max, backoff, when: () => true })).toThrow(mocks.IntentionalError);
+    expect(action).toHaveBeenCalledTimes(3);
+  });
+
   test("retryWhen false", async () => {
     using action = spyOn({ run: mocks.throwIntentionalErrorAsync }, "run");
 

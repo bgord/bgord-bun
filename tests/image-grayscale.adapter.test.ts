@@ -41,6 +41,7 @@ describe("ImageGrayscaleAdapter", () => {
   test("in_place - relative", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(Bun, "file").mockReturnValue({ image: () => image });
+    using png = spyOn(image, "png");
     using modulate = spyOn(image, "modulate");
     using write = spyOn(AtomicFileWriter, "write");
 
@@ -52,6 +53,7 @@ describe("ImageGrayscaleAdapter", () => {
     expect(await adapter.grayscale(recipe)).toEqual(testcase.images.in_place.relative.input);
     expect(modulate).toHaveBeenCalledWith({ saturation: 0 });
     expect(write).toHaveBeenCalledWith(testcase.images.in_place.relative.input, grayscaled);
+    expect(png).toHaveBeenCalledTimes(1);
   });
 
   test("output_path - absolute", async () => {

@@ -19,6 +19,12 @@ describe("RedactorMetadataCompactArray", () => {
     expect(redactor.redact(input)).toEqual(input);
   });
 
+  test("redact - below max items", () => {
+    const input = { metadata: [] };
+
+    expect(redactor.redact(input)).toEqual(input);
+  });
+
   test("redact - metadata array", () => {
     const input = { metadata: ["admin", "user"] };
 

@@ -40,6 +40,7 @@ describe("ImageFormatterAdapter", () => {
   test("in_place - relative", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(Bun, "file").mockReturnValue({ image: () => image });
+    using png = spyOn(image, "png");
     using write = spyOn(AtomicFileWriter, "write");
     using fileCleaner = spyOn(FileCleaner, "delete");
 
@@ -51,6 +52,7 @@ describe("ImageFormatterAdapter", () => {
     expect(await adapter.format(recipe)).toEqual(final);
     expect(write).toHaveBeenCalledWith(final, formatted);
     expect(fileCleaner).not.toHaveBeenCalled();
+    expect(png).toHaveBeenCalledTimes(1);
   });
 
   test("output_path - absolute", async () => {

@@ -38,6 +38,7 @@ describe("ImageExifClearAdapter", () => {
   test("in_place - relative", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(Bun, "file").mockReturnValue({ image: () => image });
+    using png = spyOn(image, "png");
     using write = spyOn(AtomicFileWriter, "write");
 
     const recipe: ImageExifClearInPlaceStrategy = {
@@ -47,6 +48,7 @@ describe("ImageExifClearAdapter", () => {
 
     expect(await adapter.clear(recipe)).toEqual(testcase.images.in_place.relative.input);
     expect(write).toHaveBeenCalledWith(testcase.images.in_place.relative.input, cleared);
+    expect(png).toHaveBeenCalledTimes(1);
   });
 
   test("output_path - absolute", async () => {

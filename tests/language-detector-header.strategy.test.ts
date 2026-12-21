@@ -41,6 +41,12 @@ describe("LanguageDetectorHeaderStrategy", () => {
     expect(strategy.detect(context, mocks.languages)).toEqual(null);
   });
 
+  test("invalid quality is not a candidate", () => {
+    const context = new RequestContextBuilder().withHeader(header, "en;q=abc").build();
+
+    expect(strategy.detect(context, mocks.languages)).toEqual(null);
+  });
+
   test("happy path - missing quality wins over explicit one", () => {
     const context = new RequestContextBuilder().withHeader(header, "pl;q=0.9,en").build();
 

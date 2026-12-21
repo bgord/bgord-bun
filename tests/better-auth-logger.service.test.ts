@@ -4,6 +4,15 @@ import { LoggerCollectingAdapter } from "../src/logger-collecting.adapter";
 import * as mocks from "./mocks";
 
 describe("BetterAuthLogger", () => {
+  test("attach", () => {
+    const Logger = new LoggerCollectingAdapter();
+
+    const service = new BetterAuthLogger({ Logger }).attach();
+
+    expect(service.disabled).toEqual(false);
+    expect(service.level).toEqual("debug");
+  });
+
   test("info", () => {
     const Logger = new LoggerCollectingAdapter();
     const service = new BetterAuthLogger({ Logger }).attach();

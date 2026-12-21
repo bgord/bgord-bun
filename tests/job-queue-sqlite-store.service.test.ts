@@ -1,4 +1,5 @@
-import { describe, expect, test } from "bun:test";
+import { Database } from "bun:sqlite";
+import { describe, expect, spyOn, test } from "bun:test";
 import { JobQueueSqliteStore } from "../src/job-queue-sqlite-store.service";
 
 const store = new JobQueueSqliteStore({ database: ":memory:" });
@@ -34,6 +35,14 @@ describe("JobQueueSqliteStore", () => {
       .all();
 
     expect(indexes).toEqual([{ name: "idx_jobs_claimable" }]);
+  });
+
+  test("journal mode", () => {
+    using run = spyOn(Database.prototype, "run");
+
+    new JobQueueSqliteStore({ database: ":memory:" });
+
+    expect(run).toHaveBeenCalledWith("PRAGMA journal_mode = WAL");
   });
 
   test("busy timeout", () => {

@@ -17,6 +17,16 @@ describe("WebPageFetcherWithSizeLimitAdapter", () => {
     expect(await response.text()).toEqual("abcd");
   });
 
+  test("fetch - below the limit", async () => {
+    const adapter = new WebPageFetcherWithSizeLimitAdapter(config, {
+      inner: new WebPageFetcherNoopAdapter(new Response(new Blob(["abc"]).stream())),
+    });
+
+    const response = await adapter.fetch(mocks.hostname);
+
+    expect(await response.text()).toEqual("abc");
+  });
+
   test("fetch - content length", async () => {
     const response = Response.json("abcde", { headers: { "content-length": "5" } });
     const adapter = new WebPageFetcherWithSizeLimitAdapter(config, {

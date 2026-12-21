@@ -45,6 +45,7 @@ describe("ImageResizerAdapter", () => {
   test("in_place - relative", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(Bun, "file").mockReturnValue({ image: () => image });
+    using png = spyOn(image, "png");
     using resize = spyOn(image, "resize");
     using write = spyOn(AtomicFileWriter, "write");
 
@@ -60,6 +61,7 @@ describe("ImageResizerAdapter", () => {
       withoutEnlargement: true,
     });
     expect(write).toHaveBeenCalledWith(testcase.images.in_place.relative.input, resized);
+    expect(png).toHaveBeenCalledTimes(1);
   });
 
   test("output_path - absolute", async () => {
