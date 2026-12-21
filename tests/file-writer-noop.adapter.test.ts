@@ -8,18 +8,18 @@ describe("FileWriterNoopAdapter", () => {
   test("happy path - string", async () => {
     const content = "data";
 
-    expect(async () => adapter.write(testcases.file.input.string, content)).not.toThrow();
+    await expect(async () => adapter.write(testcases.file.input.string, content)).not.toThrow();
   });
 
   test("happy path - relative", async () => {
     const content = new Uint8Array([1, 2, 3]);
 
-    expect(async () => adapter.write(testcases.file.input.relative, content)).not.toThrow();
+    await expect(async () => adapter.write(testcases.file.input.relative, content)).not.toThrow();
   });
 
   test("happy path - absolute", async () => {
     const content = new ArrayBuffer(8);
 
-    expect(async () => adapter.write(testcases.file.input.absolute, content)).not.toThrow();
+    await expect(async () => adapter.write(testcases.file.input.absolute, content)).not.toThrow();
   });
 });

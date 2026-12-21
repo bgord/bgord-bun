@@ -22,7 +22,7 @@ describe("ImageGrayscaleWithSemaphoreAdapter", () => {
   test("grayscale - failure", async () => {
     using _ = spyOn(inner, "grayscale").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.grayscale(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.grayscale(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("grayscale - uses semaphore", async () => {

@@ -23,8 +23,12 @@ describe("HandlerWithLoggerSafeStrategy", () => {
     const Logger = new LoggerCollectingAdapter();
     const handler = new HandlerWithLoggerSafeStrategy({ Clock, Logger });
 
-    await CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => handler.handle(mocks.throwIntentionalErrorAsync)(mocks.message)).not.toThrow(),
+    await CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () =>
+          handler.handle(mocks.throwIntentionalErrorAsync)(mocks.message),
+        ).not.toThrow(),
     );
 
     expect(Logger.entries).toEqual([

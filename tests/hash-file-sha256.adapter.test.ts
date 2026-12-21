@@ -43,7 +43,7 @@ describe("HashFileSha256Adapter", () => {
     const FileReaderRaw = new FileReaderRawNoopAdapter(mocks.rawHello);
     const adapter = new HashFileSha256Adapter({ FileReaderRaw, ...deps });
 
-    expect(async () => adapter.hash(input)).toThrow(tools.MimeRegistryError.MimeNotFound);
+    await expect(async () => adapter.hash(input)).toThrow(tools.MimeRegistryError.MimeNotFound);
   });
 
   test("absolute path - size error", async () => {
@@ -53,7 +53,7 @@ describe("HashFileSha256Adapter", () => {
     const FileReaderRaw = new FileReaderRawNoopAdapter(mocks.rawHello);
     const adapter = new HashFileSha256Adapter({ ...deps, FileReaderRaw, FileInspection });
 
-    expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
   });
 
   test("absolute path - last modified error", async () => {
@@ -63,7 +63,7 @@ describe("HashFileSha256Adapter", () => {
     const FileReaderRaw = new FileReaderRawNoopAdapter(mocks.rawHello);
     const adapter = new HashFileSha256Adapter({ ...deps, FileReaderRaw, FileInspection });
 
-    expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
   });
 
   test("absolute path - read error", async () => {
@@ -72,7 +72,7 @@ describe("HashFileSha256Adapter", () => {
     const adapter = new HashFileSha256Adapter({ FileReaderRaw, ...deps });
     const input = tools.FilePathAbsolute.fromString("/var/data/hello.jpg");
 
-    expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
   });
 
   test("relative path", async () => {
@@ -95,7 +95,7 @@ describe("HashFileSha256Adapter", () => {
     const FileReaderRaw = new FileReaderRawNoopAdapter(mocks.rawAbc);
     const adapter = new HashFileSha256Adapter({ FileReaderRaw, ...deps });
 
-    expect(async () => adapter.hash(input)).toThrow(tools.MimeRegistryError.MimeNotFound);
+    await expect(async () => adapter.hash(input)).toThrow(tools.MimeRegistryError.MimeNotFound);
   });
 
   test("relative path - size error", async () => {
@@ -105,7 +105,7 @@ describe("HashFileSha256Adapter", () => {
     const FileReaderRaw = new FileReaderRawNoopAdapter(mocks.rawAbc);
     const adapter = new HashFileSha256Adapter({ ...deps, FileReaderRaw, FileInspection });
 
-    expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
   });
 
   test("relative path - last modified error", async () => {
@@ -115,7 +115,7 @@ describe("HashFileSha256Adapter", () => {
     const FileReaderRaw = new FileReaderRawNoopAdapter(mocks.rawAbc);
     const adapter = new HashFileSha256Adapter({ ...deps, FileReaderRaw, FileInspection });
 
-    expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
   });
 
   test("relative path - read error", async () => {
@@ -124,7 +124,7 @@ describe("HashFileSha256Adapter", () => {
     const input = tools.FilePathRelative.fromString("images/payload.jpeg");
     const adapter = new HashFileSha256Adapter({ FileReaderRaw, ...deps });
 
-    expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
   });
 
   test("absolute path - binary content", async () => {

@@ -37,7 +37,7 @@ describe("MessageBusStrictAdapter", () => {
     using innerEmit = spyOn(inner, "emit");
     const bus = new MessageBusStrictAdapter<mocks.MessageType>({ inner });
 
-    expect(async () => bus.emit(mocks.message)).toThrow("message.bus.strict.adapter.no.handler");
+    await expect(async () => bus.emit(mocks.message)).toThrow("message.bus.strict.adapter.no.handler");
     expect(innerEmit).not.toHaveBeenCalled();
   });
 
@@ -46,7 +46,7 @@ describe("MessageBusStrictAdapter", () => {
     const bus = new MessageBusStrictAdapter<mocks.MessageType | mocks.AnotherMessageType>({ inner });
     bus.on("ANOTHER_MESSAGE", jest.fn());
 
-    expect(async () => bus.emit(mocks.message)).toThrow("message.bus.strict.adapter.no.handler");
+    await expect(async () => bus.emit(mocks.message)).toThrow("message.bus.strict.adapter.no.handler");
   });
 
   test("duplicate handler", () => {
@@ -63,6 +63,6 @@ describe("MessageBusStrictAdapter", () => {
     const bus = new MessageBusStrictAdapter<mocks.MessageType>({ inner });
     bus.on("TEST_MESSAGE", mocks.throwIntentionalErrorAsync);
 
-    expect(async () => bus.emit(mocks.message)).toThrow(mocks.IntentionalError);
+    await expect(async () => bus.emit(mocks.message)).toThrow(mocks.IntentionalError);
   });
 });

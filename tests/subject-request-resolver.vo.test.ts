@@ -170,7 +170,7 @@ describe("SubjectRequestResolver", () => {
   test("segments - empty", async () => {
     const context = new RequestContextBuilder().build();
 
-    expect(async () => new SubjectRequestResolver([], deps).resolve(context)).toThrow(
+    await expect(async () => new SubjectRequestResolver([], deps).resolve(context)).toThrow(
       "subject.request.no.segments",
     );
   });
@@ -178,7 +178,7 @@ describe("SubjectRequestResolver", () => {
   test("segments - too many", async () => {
     const context = new RequestContextBuilder().build();
 
-    expect(async () =>
+    await expect(async () =>
       new SubjectRequestResolver(
         [fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed],
         deps,
@@ -189,7 +189,7 @@ describe("SubjectRequestResolver", () => {
   test("segments - at the limit", async () => {
     const context = new RequestContextBuilder().build();
 
-    expect(async () =>
+    await expect(async () =>
       new SubjectRequestResolver(
         [fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed],
         deps,

@@ -25,7 +25,7 @@ describe("EnvironmentLoaderProcessSafe", () => {
       cases.subjects.config,
     );
 
-    expect(async () => adapter.load()).toThrow(cases.failure.output);
+    await expect(async () => adapter.load()).toThrow(cases.failure.output);
   });
 
   test(cases.failureAsyncSchema.name, async () => {
@@ -34,6 +34,6 @@ describe("EnvironmentLoaderProcessSafe", () => {
       cases.subjects.asyncConfig,
     );
 
-    expect(async () => adapter.load()).toThrow(cases.failureAsyncSchema.output);
+    await expect(async () => adapter.load()).toThrow(cases.failureAsyncSchema.output);
   });
 });

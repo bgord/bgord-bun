@@ -62,7 +62,7 @@ describe("HCaptchaService", () => {
   test("verify - failure - http error", async () => {
     using _ = spyOn(globalThis, "fetch").mockResolvedValue(new Response("error", { status: 500 }));
 
-    expect(async () =>
+    await expect(async () =>
       service.verify(
         ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"],
         ShieldHcaptchaLocalHonoStrategy["TOKEN_LOCAL"],
@@ -73,7 +73,7 @@ describe("HCaptchaService", () => {
   test("verify - failure - network error", async () => {
     using _ = spyOn(globalThis, "fetch").mockRejectedValue(mocks.IntentionalError);
 
-    expect(async () =>
+    await expect(async () =>
       service.verify(
         ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"],
         ShieldHcaptchaLocalHonoStrategy["TOKEN_LOCAL"],

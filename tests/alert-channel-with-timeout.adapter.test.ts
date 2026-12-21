@@ -17,13 +17,13 @@ const adapter = new AlertChannelWithTimeoutAdapter({ timeout }, { inner, Timeout
 
 describe("AlertChannelWithTimeoutAdapter", () => {
   test("send - success", async () => {
-    expect(async () => adapter.send(mocks.alert)).not.toThrow();
+    await expect(async () => adapter.send(mocks.alert)).not.toThrow();
   });
 
   test("send - failure", async () => {
     using _ = spyOn(inner, "send").mockImplementation(mocks.throwIntentionalError);
 
-    expect(async () => adapter.send(mocks.alert)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.send(mocks.alert)).toThrow(mocks.IntentionalError);
   });
 
   test("send - timeout", async () => {
@@ -37,7 +37,7 @@ describe("AlertChannelWithTimeoutAdapter", () => {
     const result = mailer.send(mocks.alert);
     jest.runAllTimers();
 
-    expect(result).rejects.toThrow("timeout.exceeded");
+    await expect(result).rejects.toThrow("timeout.exceeded");
 
     jest.useRealTimers();
   });

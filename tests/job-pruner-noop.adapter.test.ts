@@ -7,6 +7,6 @@ const pruner = new JobPrunerNoopAdapter();
 
 describe("JobPrunerNoopAdapter", () => {
   test("prune", async () => {
-    expect(async () => pruner.prune(cutoff)).not.toThrow();
+    await expect(async () => pruner.prune(cutoff)).not.toThrow();
   });
 });

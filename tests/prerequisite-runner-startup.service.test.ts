@@ -28,7 +28,7 @@ describe("PrerequisiteRunnerStartup", () => {
     const Logger = new LoggerCollectingAdapter();
     const runner = new PrerequisiteRunnerStartup({ Logger, Clock });
 
-    expect(async () => runner.check([mocks.PrerequisiteOk, mocks.PrerequisiteFail])).toThrow(
+    await expect(async () => runner.check([mocks.PrerequisiteOk, mocks.PrerequisiteFail])).toThrow(
       "prerequisites.failure",
     );
     expect(Logger.entries).toEqual([
@@ -83,7 +83,7 @@ describe("PrerequisiteRunnerStartup", () => {
     const Logger = new LoggerCollectingAdapter();
     const runner = new PrerequisiteRunnerStartup({ Logger, Clock });
 
-    expect(async () => runner.check([PrerequisiteError])).toThrow("prerequisites.failure");
+    await expect(async () => runner.check([PrerequisiteError])).toThrow("prerequisites.failure");
     expect(Logger.entries).toEqual([
       {
         component: "infra",

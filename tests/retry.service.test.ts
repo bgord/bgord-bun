@@ -47,21 +47,23 @@ describe("Retry", () => {
   test("fail after max", async () => {
     using action = spyOn({ run: mocks.throwIntentionalErrorAsync }, "run");
 
-    expect(async () => retry.run(action, { max, backoff })).toThrow(mocks.IntentionalError);
+    await expect(async () => retry.run(action, { max, backoff })).toThrow(mocks.IntentionalError);
     expect(action).toHaveBeenCalledTimes(3);
   });
 
   test("retryWhen true", async () => {
     using action = spyOn({ run: mocks.throwIntentionalErrorAsync }, "run");
 
-    expect(async () => retry.run(action, { max, backoff, when: () => true })).toThrow(mocks.IntentionalError);
+    await expect(async () => retry.run(action, { max, backoff, when: () => true })).toThrow(
+      mocks.IntentionalError,
+    );
     expect(action).toHaveBeenCalledTimes(3);
   });
 
   test("retryWhen false", async () => {
     using action = spyOn({ run: mocks.throwIntentionalErrorAsync }, "run");
 
-    expect(async () =>
+    await expect(async () =>
       retry.run(action, { max: tools.Int.positive(5), backoff: backoff, when: () => false }),
     ).toThrow(mocks.IntentionalError);
     expect(action).toHaveBeenCalledTimes(1);

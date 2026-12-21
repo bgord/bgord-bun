@@ -91,7 +91,7 @@ describe("JobQueueWithLoggerAdapter", () => {
     using _ = spyOn(inner, "enqueue").mockImplementation(mocks.throwIntentionalErrorAsync);
     const queue = new JobQueueWithLoggerAdapter<SendEmailJobType>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.GenericSendEmailJob.correlationId, async () =>
         queue.enqueue(mocks.GenericSendEmailJob),
       ),
@@ -146,7 +146,7 @@ describe("JobQueueWithLoggerAdapter", () => {
     using _ = spyOn(inner, "claim").mockImplementation(mocks.throwIntentionalErrorAsync);
     const queue = new JobQueueWithLoggerAdapter<SendEmailJobType>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.GenericSendEmailJob.correlationId, async () => queue.claim(limit)),
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([
@@ -197,7 +197,7 @@ describe("JobQueueWithLoggerAdapter", () => {
     using _ = spyOn(inner, "complete").mockImplementation(mocks.throwIntentionalErrorAsync);
     const queue = new JobQueueWithLoggerAdapter<SendEmailJobType>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.GenericSendEmailJob.correlationId, async () =>
         queue.complete(mocks.GenericSendEmailJob.id),
       ),
@@ -250,7 +250,7 @@ describe("JobQueueWithLoggerAdapter", () => {
     using _ = spyOn(inner, "fail").mockImplementation(mocks.throwIntentionalErrorAsync);
     const queue = new JobQueueWithLoggerAdapter<SendEmailJobType>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.GenericSendEmailJob.correlationId, async () =>
         queue.fail(mocks.GenericSendEmailJob.id),
       ),
@@ -308,7 +308,7 @@ describe("JobQueueWithLoggerAdapter", () => {
     using _ = spyOn(inner, "requeue").mockImplementation(mocks.throwIntentionalErrorAsync);
     const queue = new JobQueueWithLoggerAdapter<SendEmailJobType>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.GenericSendEmailJob.correlationId, async () =>
         queue.requeue(mocks.GenericSendEmailJob.id, revision, tools.Duration.ZERO),
       ),

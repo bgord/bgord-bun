@@ -17,7 +17,7 @@ describe("Preferences.HTTP.RemoveProfileAvatar", () => {
     const endpoint = Preferences.HTTP.RemoveProfileAvatar({ IdProvider, Clock, CommandBus });
     const context = new RequestContextBuilder().build();
 
-    expect(async () => endpoint(context)).toThrow("shield.auth.rejected");
+    await expect(async () => endpoint(context)).toThrow("shield.auth.rejected");
   });
 
   test("happy path", async () => {

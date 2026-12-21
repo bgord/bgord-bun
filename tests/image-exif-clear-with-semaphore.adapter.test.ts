@@ -22,7 +22,7 @@ describe("ImageExifClearWithSemaphoreAdapter", () => {
   test("clear - failure", async () => {
     using _ = spyOn(inner, "clear").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.clear(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.clear(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("clear - uses semaphore", async () => {

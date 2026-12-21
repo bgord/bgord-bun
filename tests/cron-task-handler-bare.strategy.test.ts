@@ -12,7 +12,7 @@ describe("CronTaskHandlerBareStrategy", () => {
   test("happy path", async () => {
     using task = spyOn(mocks.task, "handler");
 
-    expect(async () => handler.handle(mocks.task).handler()).not.toThrow();
+    await expect(async () => handler.handle(mocks.task).handler()).not.toThrow();
     expect(task).toHaveBeenCalled();
   });
 
@@ -29,6 +29,6 @@ describe("CronTaskHandlerBareStrategy", () => {
   test("failure", async () => {
     using _ = spyOn(mocks.task, "handler").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => handler.handle(mocks.task).handler()).toThrow(mocks.IntentionalError);
+    await expect(async () => handler.handle(mocks.task).handler()).toThrow(mocks.IntentionalError);
   });
 });

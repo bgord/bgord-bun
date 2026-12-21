@@ -42,7 +42,7 @@ describe("PdfGeneratorWithLoggerAdapter", () => {
     const Logger = new LoggerCollectingAdapter();
     const adapter = new PdfGeneratorWithLoggerAdapter({ Logger, Clock, inner });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => adapter.request("welcome", {})),
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([

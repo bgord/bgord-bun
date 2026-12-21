@@ -22,15 +22,15 @@ describe("JobQueueAdapter", () => {
   });
 
   test("complete", async () => {
-    expect(async () => queue.complete(mocks.GenericSendEmailJob.id)).not.toThrow();
+    await expect(async () => queue.complete(mocks.GenericSendEmailJob.id)).not.toThrow();
   });
 
   test("fail", async () => {
-    expect(async () => queue.fail(mocks.GenericSendEmailJob.id)).not.toThrow();
+    await expect(async () => queue.fail(mocks.GenericSendEmailJob.id)).not.toThrow();
   });
 
   test("requeue", async () => {
-    expect(async () =>
+    await expect(async () =>
       queue.requeue(mocks.GenericSendEmailJob.id, v.parse(tools.RevisionValue, 1), tools.Duration.Seconds(5)),
     ).not.toThrow();
   });

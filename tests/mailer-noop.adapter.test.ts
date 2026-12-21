@@ -8,7 +8,7 @@ const mailer = new MailerNoopAdapter();
 
 describe("MailerNoopAdapter", () => {
   test(cases.send.name, async () => {
-    expect(async () => mailer.send(cases.send.input)).not.toThrow();
+    await expect(async () => mailer.send(cases.send.input)).not.toThrow();
   });
 
   test(cases.verify.name, async () => {

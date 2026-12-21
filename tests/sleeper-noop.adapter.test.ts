@@ -6,6 +6,6 @@ const provider = new SleeperNoopAdapter();
 
 describe("SleeperNoopAdapter", () => {
   test("wait", async () => {
-    expect(async () => provider.wait(tools.Duration.ZERO)).not.toThrow();
+    await expect(async () => provider.wait(tools.Duration.ZERO)).not.toThrow();
   });
 });

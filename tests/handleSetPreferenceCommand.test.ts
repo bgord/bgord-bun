@@ -82,7 +82,7 @@ describe("handleSetPreferenceCommand", () => {
       PreferenceReader: mocks.PreferenceReader,
     });
 
-    expect(async () =>
+    await expect(async () =>
       handler({
         ...mocks.GenericSetPreferenceCommand,
         payload: { ...mocks.GenericSetPreferenceCommand.payload, preference: "unknown" },
@@ -102,7 +102,7 @@ describe("handleSetPreferenceCommand", () => {
       PreferenceReader: mocks.PreferenceReader,
     });
 
-    expect(async () =>
+    await expect(async () =>
       handler({
         ...mocks.GenericSetPreferenceCommand,
         payload: { ...mocks.GenericSetPreferenceCommand.payload, value: "maybe" },

@@ -43,11 +43,11 @@ describe("SealerAesGcmAdapter", () => {
   });
 
   test("seal - undefined", async () => {
-    expect(async () => adapter.seal(undefined)).toThrow("sealer.aes.gcm.adapter.undefined.value");
+    await expect(async () => adapter.seal(undefined)).toThrow("sealer.aes.gcm.adapter.undefined.value");
   });
 
   test("seal - function", async () => {
-    expect(async () => adapter.seal(() => {})).toThrow("sealer.aes.gcm.adapter.undefined.value");
+    await expect(async () => adapter.seal(() => {})).toThrow("sealer.aes.gcm.adapter.undefined.value");
   });
 
   test("seal - null", async () => {
@@ -60,18 +60,20 @@ describe("SealerAesGcmAdapter", () => {
   test("unseal - invalid payload", async () => {
     using cryptoAesGcmDecrypt = spyOn(CryptoAesGcm, "decrypt").mockResolvedValue(plaintext.buffer);
 
-    expect(async () => adapter.unseal(`notsealed::${Buffer.from(encrypted).toString("base64")}`)).toThrow(
-      "sealer.aes.gcm.adapter.invalid.payload",
-    );
+    await expect(async () =>
+      adapter.unseal(`notsealed::${Buffer.from(encrypted).toString("base64")}`),
+    ).toThrow("sealer.aes.gcm.adapter.invalid.payload");
     expect(cryptoAesGcmDecrypt).not.toHaveBeenCalled();
   });
 
   test("unseal - malformed base64", async () => {
-    expect(async () => adapter.unseal("sealed:gcm:!!!!")).toThrow("sealer.aes.gcm.adapter.invalid.payload");
+    await expect(async () => adapter.unseal("sealed:gcm:!!!!")).toThrow(
+      "sealer.aes.gcm.adapter.invalid.payload",
+    );
   });
 
   test("unseal - payload shorter than the IV", async () => {
-    expect(async () =>
+    await expect(async () =>
       adapter.unseal(`sealed:gcm:${Buffer.from(new Uint8Array(5)).toString("base64")}`),
     ).toThrow("sealer.aes.gcm.adapter.invalid.payload");
   });
@@ -80,6 +82,6 @@ describe("SealerAesGcmAdapter", () => {
     const sealed = await adapter.seal(input);
     const tampered = `${sealed.slice(0, -4)}AAAA`;
 
-    expect(async () => adapter.unseal(tampered)).toThrow("sealer.aes.gcm.adapter.invalid.payload");
+    await expect(async () => adapter.unseal(tampered)).toThrow("sealer.aes.gcm.adapter.invalid.payload");
   });
 });

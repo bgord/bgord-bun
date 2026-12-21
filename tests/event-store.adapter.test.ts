@@ -153,7 +153,7 @@ describe("EventStoreAdapter", () => {
   test("save - unique stream", async () => {
     const event = { ...mocks.GenericMinuteHasPassedEvent, stream: v.parse(EventStream, "unique_stream") };
 
-    expect(() => store.save([mocks.GenericHourHasPassedEvent, event])).toThrow(
+    await expect(async () => store.save([mocks.GenericHourHasPassedEvent, event])).toThrow(
       "event.store.adapter.error.unique.stream",
     );
   });

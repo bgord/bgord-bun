@@ -74,7 +74,7 @@ describe("EventStoreWithLoggerAdapter", () => {
     using _ = spyOn(inner, "find").mockImplementation(mocks.throwIntentionalErrorAsync);
     const store = new EventStoreWithLoggerAdapter<PassageOfTimeEvent>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () =>
         store.find(registry, mocks.GenericHourHasPassedEvent.stream),
       ),
@@ -175,7 +175,7 @@ describe("EventStoreWithLoggerAdapter", () => {
     using _ = spyOn(inner, "findLast").mockImplementation(mocks.throwIntentionalErrorAsync);
     const store = new EventStoreWithLoggerAdapter<PassageOfTimeEvent>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () =>
         store.findLast(registry, mocks.GenericHourHasPassedEvent.stream),
       ),
@@ -266,7 +266,7 @@ describe("EventStoreWithLoggerAdapter", () => {
     using _ = spyOn(inner, "save").mockImplementation(mocks.throwIntentionalErrorAsync);
     const store = new EventStoreWithLoggerAdapter<PassageOfTimeEvent>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => store.save([mocks.GenericHourHasPassedEvent])),
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([

@@ -54,7 +54,7 @@ describe("CryptoKeyProviderFileAdapter", () => {
       FileReaderText,
     });
 
-    expect(async () => adapter.get()).toThrow("crypto.key.provider.file.adapter.missing.file");
+    await expect(async () => adapter.get()).toThrow("crypto.key.provider.file.adapter.missing.file");
   });
 
   test("empty content", async () => {
@@ -64,7 +64,7 @@ describe("CryptoKeyProviderFileAdapter", () => {
       FileReaderText,
     });
 
-    expect(async () => adapter.get()).toThrow("encryption.key.value.invalid.hex");
+    await expect(async () => adapter.get()).toThrow("encryption.key.value.invalid.hex");
   });
 
   test("invalid content", async () => {
@@ -74,7 +74,7 @@ describe("CryptoKeyProviderFileAdapter", () => {
       FileReaderText,
     });
 
-    expect(async () => adapter.get()).toThrow("encryption.key.value.invalid.hex");
+    await expect(async () => adapter.get()).toThrow("encryption.key.value.invalid.hex");
   });
 
   test("read error", async () => {
@@ -85,6 +85,6 @@ describe("CryptoKeyProviderFileAdapter", () => {
       FileReaderText,
     });
 
-    expect(async () => adapter.get()).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.get()).toThrow(mocks.IntentionalError);
   });
 });

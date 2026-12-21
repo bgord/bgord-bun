@@ -11,7 +11,7 @@ describe("Preferences.HTTP.GetPreference", () => {
   test("validation - unauthenticated", async () => {
     const context = new RequestContextBuilder().build();
 
-    expect(async () => endpoint(context)).toThrow("shield.auth.rejected");
+    await expect(async () => endpoint(context)).toThrow("shield.auth.rejected");
   });
 
   test("default", async () => {

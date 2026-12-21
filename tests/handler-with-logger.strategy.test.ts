@@ -23,7 +23,7 @@ describe("HandlerWithLoggerStrategy", () => {
     const Logger = new LoggerCollectingAdapter();
     const handler = new HandlerWithLoggerStrategy({ Clock, Logger });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () =>
         handler.handle(mocks.throwIntentionalErrorAsync)(mocks.message),
       ),

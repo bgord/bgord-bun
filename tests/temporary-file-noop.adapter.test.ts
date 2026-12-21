@@ -16,7 +16,7 @@ describe("TemporaryFileNoopAdapter", () => {
   });
 
   test("cleanup", async () => {
-    expect(async () => adapter.cleanup()).not.toThrow();
+    await expect(async () => adapter.cleanup()).not.toThrow();
   });
 
   test("get root", () => {

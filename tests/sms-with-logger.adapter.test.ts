@@ -43,7 +43,7 @@ describe("SmsWithLoggerAdapter", () => {
     using sendSpy = spyOn(inner, "send").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new SmsWithLoggerAdapter({ Logger, Clock, inner });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => adapter.send(mocks.sms)),
     ).toThrow(mocks.IntentionalError);
     expect(sendSpy).toHaveBeenCalledWith(mocks.sms);

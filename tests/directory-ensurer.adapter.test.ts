@@ -26,10 +26,10 @@ describe("DirectoryEnsurerAdapter", () => {
     expect(fsMkdir).toHaveBeenCalledWith(path, { recursive: true });
   });
 
-  test("throw an error", () => {
+  test("throw an error", async () => {
     const path = v.parse(tools.DirectoryPathAbsoluteSchema, "/users/uploads");
     using _ = spyOn(fs, "mkdir").mockImplementation(mocks.throwIntentionalError);
 
-    expect(async () => adapter.ensure(path)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.ensure(path)).toThrow(mocks.IntentionalError);
   });
 });

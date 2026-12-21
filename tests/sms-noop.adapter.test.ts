@@ -6,7 +6,7 @@ const adapter = new SmsNoopAdapter();
 
 describe("SmsNoopAdapter", () => {
   test("send", async () => {
-    expect(async () => adapter.send(mocks.sms)).not.toThrow();
+    await expect(async () => adapter.send(mocks.sms)).not.toThrow();
   });
 
   test("verify", async () => {

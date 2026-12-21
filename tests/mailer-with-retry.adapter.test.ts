@@ -17,14 +17,14 @@ const adapter = new MailerWithRetryAdapter({ retry }, { inner, Sleeper });
 
 describe("MailerWithRetryAdapter", () => {
   test("send - success", async () => {
-    expect(async () => adapter.send(mocks.template)).not.toThrow();
+    await expect(async () => adapter.send(mocks.template)).not.toThrow();
   });
 
   test("send - retry", async () => {
     using sleeperWait = spyOn(Sleeper, "wait");
     using innerSend = spyOn(inner, "send").mockImplementation(mocks.throwIntentionalError);
 
-    expect(async () => adapter.send(mocks.template)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.send(mocks.template)).toThrow(mocks.IntentionalError);
     expect(innerSend).toHaveBeenCalledTimes(3);
     expect(sleeperWait).toHaveBeenCalledTimes(2);
   });
@@ -33,7 +33,7 @@ describe("MailerWithRetryAdapter", () => {
     using sleeperWait = spyOn(Sleeper, "wait");
     using innerSend = spyOn(inner, "send").mockImplementationOnce(mocks.throwIntentionalError);
 
-    expect(async () => adapter.send(mocks.template)).not.toThrow();
+    await expect(async () => adapter.send(mocks.template)).not.toThrow();
     expect(innerSend).toHaveBeenCalledTimes(2);
     expect(sleeperWait).toHaveBeenCalledTimes(1);
   });

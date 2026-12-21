@@ -49,9 +49,9 @@ describe("AlertChannelCompositeAdapter", () => {
     const failing = new AlertChannelCollectingAdapter();
     using _ = spyOn(failing, "send").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => new AlertChannelCompositeAdapter([failing, failing]).send(cases.send.input)).toThrow(
-      "alert.channel.composite.all.failed",
-    );
+    await expect(async () =>
+      new AlertChannelCompositeAdapter([failing, failing]).send(cases.send.input),
+    ).toThrow("alert.channel.composite.all.failed");
   });
 
   test("send - all failures - multiple reasons", async () => {

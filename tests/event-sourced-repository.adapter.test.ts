@@ -31,7 +31,7 @@ describe("EventSourcedRepositoryAdapter", () => {
       { Clock, EventStore },
     );
 
-    expect(async () => repository.load(mocks.userId)).toThrow("sample.aggregate.missing");
+    await expect(async () => repository.load(mocks.userId)).toThrow("sample.aggregate.missing");
   });
 
   test("save", async () => {

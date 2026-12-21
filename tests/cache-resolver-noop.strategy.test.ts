@@ -25,9 +25,9 @@ describe("CacheResolverNoopStrategy", async () => {
   test("failure - error propagation", async () => {
     const CacheResolver = new CacheResolverNoopStrategy();
 
-    expect(async () => CacheResolver.resolve(subject.hex, mocks.throwIntentionalErrorAsync, codec)).toThrow(
-      mocks.IntentionalError,
-    );
+    await expect(async () =>
+      CacheResolver.resolve(subject.hex, mocks.throwIntentionalErrorAsync, codec),
+    ).toThrow(mocks.IntentionalError);
   });
 
   test("flush", async () => {

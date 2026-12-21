@@ -93,6 +93,6 @@ describe("TimingMiddleware", () => {
       throw new Error(mocks.IntentionalError);
     };
 
-    expect(async () => middleware.measure(context, action)).toThrow(mocks.IntentionalError);
+    await expect(async () => middleware.measure(context, action)).toThrow(mocks.IntentionalError);
   });
 });

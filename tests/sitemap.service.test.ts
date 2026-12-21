@@ -66,6 +66,6 @@ describe("Sitemap", () => {
 
     const sitemap = new Sitemap([new SitemapEntriesProviderStaticAdapter([first]), failure]);
 
-    expect(async () => sitemap.toXml()).toThrow(mocks.IntentionalError);
+    await expect(async () => sitemap.toXml()).toThrow(mocks.IntentionalError);
   });
 });

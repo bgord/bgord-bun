@@ -22,14 +22,14 @@ describe("EnvironmentLoaderProcess", () => {
     expect(Object.isFrozen(second)).toEqual(true);
   });
 
-  test(cases.failure.name, () => {
+  test(cases.failure.name, async () => {
     const adapter = new EnvironmentLoaderProcessAdapter(
       // @ts-expect-error Changed schema assertion
       { ...process.env, ...cases.failure.input },
       cases.subjects.config,
     );
 
-    expect(async () => adapter.load()).toThrow(cases.failure.output);
+    await expect(async () => adapter.load()).toThrow(cases.failure.output);
   });
 
   test(cases.failureAsyncSchema.name, async () => {
@@ -38,6 +38,6 @@ describe("EnvironmentLoaderProcess", () => {
       cases.subjects.asyncConfig,
     );
 
-    expect(async () => adapter.load()).toThrow(cases.failureAsyncSchema.output);
+    await expect(async () => adapter.load()).toThrow(cases.failureAsyncSchema.output);
   });
 });

@@ -98,7 +98,7 @@ describe("CacheRepositoryRedisAdapter", async () => {
     using del = spyOn(client, "del").mockImplementation(mocks.throwIntentionalError);
     const adapter = new CacheRepositoryRedisAdapter(client, config);
 
-    expect(async () => adapter.delete(cases.subjects.primary)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.delete(cases.subjects.primary)).toThrow(mocks.IntentionalError);
     expect(del).toHaveBeenCalled();
   });
 

@@ -31,7 +31,7 @@ describe("CryptoKeyProviderWithMemoAdapter", () => {
     using innerGet = spyOn(inner, "get").mockRejectedValueOnce(new Error(mocks.IntentionalError));
     const adapter = new CryptoKeyProviderWithMemoAdapter({ inner });
 
-    expect(async () => adapter.get()).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.get()).toThrow(mocks.IntentionalError);
 
     const result = await adapter.get();
 

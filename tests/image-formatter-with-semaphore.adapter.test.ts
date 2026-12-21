@@ -23,7 +23,7 @@ describe("ImageFormatterWithSemaphoreAdapter", () => {
   test("format - failure", async () => {
     using _ = spyOn(inner, "format").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.format(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.format(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("format - uses semaphore", async () => {

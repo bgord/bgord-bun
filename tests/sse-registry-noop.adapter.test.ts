@@ -26,7 +26,7 @@ describe("SseRegistryNoopAdapter", async () => {
   });
 
   test("emit", async () => {
-    expect(async () => registry.emit(subject.hex.get(), mocks.message)).not.toThrow();
+    await expect(async () => registry.emit(subject.hex.get(), mocks.message)).not.toThrow();
   });
 
   test("count", () => {

@@ -17,14 +17,14 @@ const adapter = new AlertChannelWithRetryAdapter({ retry }, { inner, Sleeper });
 
 describe("AlertChannelWithRetryAdapter", () => {
   test("send - success", async () => {
-    expect(async () => adapter.send(mocks.alert)).not.toThrow();
+    await expect(async () => adapter.send(mocks.alert)).not.toThrow();
   });
 
   test("send - retry", async () => {
     using sleeperWait = spyOn(Sleeper, "wait");
     using innerSend = spyOn(inner, "send").mockImplementation(mocks.throwIntentionalError);
 
-    expect(async () => adapter.send(mocks.alert)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.send(mocks.alert)).toThrow(mocks.IntentionalError);
     expect(innerSend).toHaveBeenCalledTimes(3);
     expect(sleeperWait).toHaveBeenCalledTimes(2);
   });
@@ -33,7 +33,7 @@ describe("AlertChannelWithRetryAdapter", () => {
     using sleeperWait = spyOn(Sleeper, "wait");
     using innerSend = spyOn(inner, "send").mockImplementationOnce(mocks.throwIntentionalError);
 
-    expect(async () => adapter.send(mocks.alert)).not.toThrow();
+    await expect(async () => adapter.send(mocks.alert)).not.toThrow();
     expect(innerSend).toHaveBeenCalledTimes(2);
     expect(sleeperWait).toHaveBeenCalledTimes(1);
   });

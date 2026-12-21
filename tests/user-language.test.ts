@@ -31,7 +31,7 @@ describe("UserLanguageOHQ", () => {
       new Preferences.Ports.UserLanguageResolverThrowIfMissing(),
     );
 
-    expect(async () => UserLanguageOHQ.get(mocks.userId)).toThrow("user.language.preference.missing");
+    await expect(async () => UserLanguageOHQ.get(mocks.userId)).toThrow("user.language.preference.missing");
   });
 
   test("UserLanguageResolverSystemDefaultFallback", async () => {
@@ -53,6 +53,6 @@ describe("UserLanguageOHQ", () => {
       new Preferences.Ports.UserLanguageResolverSystemDefaultFallback(mocks.languages),
     );
 
-    expect(async () => UserLanguageOHQ.get(mocks.userId)).toThrow("user.language.ohq.error.missing");
+    await expect(async () => UserLanguageOHQ.get(mocks.userId)).toThrow("user.language.ohq.error.missing");
   });
 });

@@ -8,7 +8,7 @@ const adapter = new AlertChannelNoopAdapter();
 
 describe("AlertChannelNoopAdapter", () => {
   test(cases.send.name, async () => {
-    expect(async () => adapter.send(cases.send.input)).not.toThrow();
+    await expect(async () => adapter.send(cases.send.input)).not.toThrow();
   });
 
   test(cases.verify.name, async () => {

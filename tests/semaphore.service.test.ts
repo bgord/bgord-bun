@@ -18,13 +18,13 @@ describe("Semaphore", () => {
   test("error", async () => {
     const semaphore = new Semaphore({ limit });
 
-    expect(async () => semaphore.run(mocks.throwIntentionalErrorAsync)).toThrow(mocks.IntentionalError);
+    await expect(async () => semaphore.run(mocks.throwIntentionalErrorAsync)).toThrow(mocks.IntentionalError);
   });
 
   test("slot release", async () => {
     const semaphore = new Semaphore({ limit: tools.Int.positive(1) });
 
-    expect(async () => semaphore.run(mocks.throwIntentionalErrorAsync)).toThrow(mocks.IntentionalError);
+    await expect(async () => semaphore.run(mocks.throwIntentionalErrorAsync)).toThrow(mocks.IntentionalError);
     expect(await semaphore.run(async () => "ok")).toEqual("ok");
   });
 

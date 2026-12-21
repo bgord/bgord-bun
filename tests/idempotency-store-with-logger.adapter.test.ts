@@ -70,7 +70,7 @@ describe("IdempotencyStoreWithLoggerAdapter", () => {
     using _ = spyOn(inner, "claim").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new IdempotencyStoreWithLoggerAdapter({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => adapter.claim(subject)),
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([
@@ -114,7 +114,7 @@ describe("IdempotencyStoreWithLoggerAdapter", () => {
     using _ = spyOn(inner, "release").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new IdempotencyStoreWithLoggerAdapter({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => adapter.release(subject)),
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([

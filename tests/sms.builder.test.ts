@@ -42,7 +42,7 @@ describe("SmsBuilder", () => {
     using _ = spyOn(inner, "send").mockImplementation(mocks.throwIntentionalError);
     const sms = SmsBuilder.of(inner).withRetry({ retry }, { Sleeper }).build();
 
-    expect(async () => sms.send(mocks.sms)).toThrow(mocks.IntentionalError);
+    await expect(async () => sms.send(mocks.sms)).toThrow(mocks.IntentionalError);
     expect(sleeperWait).toHaveBeenCalledTimes(2);
   });
 

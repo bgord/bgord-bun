@@ -38,7 +38,7 @@ describe("TimeoutCancellableRunnerBare", () => {
     await runner.catch(() => {});
     jest.runAllTimers();
 
-    expect(runner).rejects.toThrow(mocks.IntentionalError);
+    await expect(runner).rejects.toThrow(mocks.IntentionalError);
     expect(signal?.aborted).toEqual(false);
 
     jest.useRealTimers();
@@ -51,10 +51,11 @@ describe("TimeoutCancellableRunnerBare", () => {
     );
 
     const runner = adapter.cancellable(action, timeout);
+    await Promise.resolve();
     jest.runAllTimers();
 
     const signal = action.mock.calls[0]?.[0];
-    expect(runner).rejects.toThrow("timeout.cancellable.exceeded");
+    await expect(runner).rejects.toThrow("timeout.cancellable.exceeded");
     expect(signal?.aborted).toEqual(true);
     expect(signal?.reason.message).toEqual("timeout.cancellable.exceeded");
 

@@ -72,9 +72,9 @@ describe("CacheResolverReadThroughStrategy", async () => {
     using cacheRepositorySet = spyOn(CacheRepository, "set");
     const CacheResolver = new CacheResolverReadThroughStrategy({ CacheRepository });
 
-    expect(async () => CacheResolver.resolve(subject.hex, mocks.throwIntentionalErrorAsync, codec)).toThrow(
-      mocks.IntentionalError,
-    );
+    await expect(async () =>
+      CacheResolver.resolve(subject.hex, mocks.throwIntentionalErrorAsync, codec),
+    ).toThrow(mocks.IntentionalError);
     expect(cacheRepositorySet).not.toHaveBeenCalled();
   });
 

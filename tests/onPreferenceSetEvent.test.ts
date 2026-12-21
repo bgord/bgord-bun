@@ -23,7 +23,7 @@ describe("onPreferenceSetEvent", () => {
     using preferenceWriterSet = spyOn(mocks.PreferenceWriter, "set");
     const handler = Preferences.EventHandlers.onPreferenceSetEvent(definitions, mocks.PreferenceWriter);
 
-    expect(async () =>
+    await expect(async () =>
       handler({
         ...mocks.GenericPreferenceSetEvent,
         payload: { ...mocks.GenericPreferenceSetEvent.payload, preference: "unknown" },

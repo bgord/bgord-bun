@@ -22,7 +22,7 @@ describe("ImageCompressorWithSemaphoreAdapter", () => {
   test("compress - failure", async () => {
     using _ = spyOn(inner, "compress").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.compress(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.compress(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("compress - uses semaphore", async () => {

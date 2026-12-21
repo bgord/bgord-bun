@@ -41,7 +41,7 @@ describe("AlertChannelWithLoggerAdapter", () => {
     using _ = spyOn(inner, "send").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new AlertChannelWithLoggerAdapter({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => adapter.send(mocks.alert)),
     ).toThrow(mocks.IntentionalError);
 

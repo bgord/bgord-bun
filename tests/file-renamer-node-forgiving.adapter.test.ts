@@ -14,7 +14,7 @@ describe("FileRenamerNodeForgivingAdapter", () => {
     using fsRename = spyOn(fs, "rename").mockImplementation(renamer);
     const output = "package-lock.json";
 
-    expect(async () => adapter.rename(testcases.file.input.string, output)).not.toThrow();
+    await expect(async () => adapter.rename(testcases.file.input.string, output)).not.toThrow();
     expect(fsRename).toHaveBeenCalledWith(testcases.file.input.string, output);
   });
 
@@ -22,7 +22,7 @@ describe("FileRenamerNodeForgivingAdapter", () => {
     using fsRename = spyOn(fs, "rename").mockImplementation(renamer);
     const output = tools.FilePathRelative.fromString("users/package-lock.json");
 
-    expect(async () => adapter.rename(testcases.file.input.relative, output)).not.toThrow();
+    await expect(async () => adapter.rename(testcases.file.input.relative, output)).not.toThrow();
     expect(fsRename).toHaveBeenCalledWith(testcases.file.input.relative.get(), output.get());
   });
 
@@ -30,14 +30,14 @@ describe("FileRenamerNodeForgivingAdapter", () => {
     using fsRename = spyOn(fs, "rename").mockImplementation(renamer);
     const output = tools.FilePathAbsolute.fromString("/users/package-lock.json");
 
-    expect(async () => adapter.rename(testcases.file.input.absolute, output)).not.toThrow();
+    await expect(async () => adapter.rename(testcases.file.input.absolute, output)).not.toThrow();
     expect(fsRename).toHaveBeenCalledWith(testcases.file.input.absolute.get(), output.get());
   });
 
-  test("throw an error", () => {
+  test("throw an error", async () => {
     using _fsRename = spyOn(fs, "rename").mockImplementation(mocks.throwIntentionalErrorAsync);
     const output = tools.FilePathAbsolute.fromString("/users/package-lock.json");
 
-    expect(async () => adapter.rename(testcases.file.input.absolute, output)).not.toThrow();
+    await expect(async () => adapter.rename(testcases.file.input.absolute, output)).not.toThrow();
   });
 });

@@ -89,7 +89,7 @@ describe("CacheRepositoryInMemoryAdapter", async () => {
 
     await adapter.set(cases.subjects.primary, cases.deleteFailure.input);
 
-    expect(async () => adapter.delete(cases.subjects.primary)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.delete(cases.subjects.primary)).toThrow(mocks.IntentionalError);
     expect(storeDel).toHaveBeenCalled();
   });
 

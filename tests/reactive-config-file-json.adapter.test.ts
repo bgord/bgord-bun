@@ -35,13 +35,13 @@ describe("ReactiveConfigFileJsonAdapter", () => {
     const FileReaderJson = new FileReaderJsonNoopAdapter({ maxRetries: "oops", enabled: true });
     const adapter = new ReactiveConfigFileJsonAdapter(path, schema, { FileReaderJson });
 
-    expect(async () => adapter.get()).toThrow("max.retries.invalid");
+    await expect(async () => adapter.get()).toThrow("max.retries.invalid");
   });
 
   test("failure - async schema", async () => {
     const FileReaderJson = new FileReaderJsonNoopAdapter(config);
     const adapter = new ReactiveConfigFileJsonAdapter(path, mocks.asyncSchema, { FileReaderJson });
 
-    expect(async () => adapter.get()).toThrow("standard.schema.validate.error.no.async.schema");
+    await expect(async () => adapter.get()).toThrow("standard.schema.validate.error.no.async.schema");
   });
 });

@@ -42,10 +42,10 @@ describe("FileCopierAdapter", () => {
     expect(bunWrite).toHaveBeenCalledWith("/users/package.json.gz", content);
   });
 
-  test("throw an error", () => {
+  test("throw an error", async () => {
     using _ = spyOn(Bun, "file").mockImplementation(mocks.throwIntentionalError);
     const output = tools.FilePathAbsolute.fromString("/users/package.json");
 
-    expect(async () => FileCopier.copy(testcases.file.input.absolute, output)).toThrow();
+    await expect(async () => FileCopier.copy(testcases.file.input.absolute, output)).toThrow();
   });
 });

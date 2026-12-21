@@ -30,13 +30,15 @@ describe("AlertChannelLobbygowAdapter", () => {
   test("send - rejected", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(new Response(null, { status: 500 }));
 
-    expect(async () => adapter.send(cases.send.input)).toThrow("alert.channel.lobbygow.adapter.rejected");
+    await expect(async () => adapter.send(cases.send.input)).toThrow(
+      "alert.channel.lobbygow.adapter.rejected",
+    );
   });
 
   test("send - network error", async () => {
     using _ = spyOn(global, "fetch").mockRejectedValue(new Error(mocks.IntentionalError));
 
-    expect(async () => adapter.send(cases.send.input)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.send(cases.send.input)).toThrow(mocks.IntentionalError);
   });
 
   test(cases.verify.name, async () => {

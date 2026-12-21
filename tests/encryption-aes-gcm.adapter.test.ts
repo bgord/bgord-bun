@@ -50,7 +50,7 @@ describe("EncryptionAesGcmAdapter", () => {
       AtomicFileWriter,
     });
 
-    expect(async () => adapter.encrypt(recipe)).toThrow("encryption.aes.gcm.adapter.missing.file");
+    await expect(async () => adapter.encrypt(recipe)).toThrow("encryption.aes.gcm.adapter.missing.file");
   });
 
   test("encrypt - failure - read file", async () => {
@@ -66,7 +66,7 @@ describe("EncryptionAesGcmAdapter", () => {
       AtomicFileWriter,
     });
 
-    expect(async () => adapter.encrypt(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.encrypt(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("encrypt - failure - write error", async () => {
@@ -76,7 +76,7 @@ describe("EncryptionAesGcmAdapter", () => {
       mocks.throwIntentionalErrorAsync,
     );
 
-    expect(async () => adapter.encrypt(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.encrypt(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("decrypt", async () => {
@@ -105,7 +105,7 @@ describe("EncryptionAesGcmAdapter", () => {
       AtomicFileWriter,
     });
 
-    expect(async () => adapter.decrypt(recipe)).toThrow("aes.gcm.crypto.invalid.payload");
+    await expect(async () => adapter.decrypt(recipe)).toThrow("aes.gcm.crypto.invalid.payload");
   });
 
   test("decrypt - failure - missing file", async () => {
@@ -117,7 +117,7 @@ describe("EncryptionAesGcmAdapter", () => {
       AtomicFileWriter,
     });
 
-    expect(async () => adapter.decrypt(recipe)).toThrow("encryption.aes.gcm.adapter.missing.file");
+    await expect(async () => adapter.decrypt(recipe)).toThrow("encryption.aes.gcm.adapter.missing.file");
   });
 
   test("decrypt - failure - read error", async () => {
@@ -130,7 +130,7 @@ describe("EncryptionAesGcmAdapter", () => {
     });
     using _ = spyOn(FileInspection, "exists").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.decrypt(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.decrypt(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("decrypt - failure - write error", async () => {
@@ -147,7 +147,7 @@ describe("EncryptionAesGcmAdapter", () => {
       AtomicFileWriter,
     });
 
-    expect(async () => adapter.decrypt(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.decrypt(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("view", async () => {
@@ -172,7 +172,7 @@ describe("EncryptionAesGcmAdapter", () => {
       AtomicFileWriter,
     });
 
-    expect(async () => adapter.view(recipe.input)).toThrow("aes.gcm.crypto.invalid.payload");
+    await expect(async () => adapter.view(recipe.input)).toThrow("aes.gcm.crypto.invalid.payload");
   });
 
   test("view - failure - missing file", async () => {
@@ -184,6 +184,6 @@ describe("EncryptionAesGcmAdapter", () => {
       AtomicFileWriter,
     });
 
-    expect(async () => adapter.view(recipe.input)).toThrow("encryption.aes.gcm.adapter.missing.file");
+    await expect(async () => adapter.view(recipe.input)).toThrow("encryption.aes.gcm.adapter.missing.file");
   });
 });

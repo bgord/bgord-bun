@@ -63,7 +63,7 @@ describe("Instrumentation", () => {
     const Logger = new LoggerCollectingAdapter();
     const service = new Instrumentation({ Clock, Logger });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () =>
         service.measureAsync(label, mocks.throwIntentionalErrorAsync),
       ),

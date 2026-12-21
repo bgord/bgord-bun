@@ -14,13 +14,13 @@ const adapter = new ImageInfoWithSemaphoreAdapter({ inner, semaphore });
 
 describe("ImageInfoWithSemaphoreAdapter", () => {
   test("inspect - success", async () => {
-    expect(async () => adapter.inspect(input)).not.toThrow();
+    await expect(async () => adapter.inspect(input)).not.toThrow();
   });
 
   test("inspect - failure", async () => {
     using _ = spyOn(inner, "inspect").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.inspect(input)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.inspect(input)).toThrow(mocks.IntentionalError);
   });
 
   test("inspect - uses semaphore", async () => {

@@ -46,7 +46,7 @@ describe("MailerWithLoggerAdapter", () => {
     using _ = spyOn(inner, "send").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new MailerWithLoggerAdapter({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => adapter.send(mocks.template)),
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([

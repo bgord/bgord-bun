@@ -10,7 +10,7 @@ describe("FileWriterForgivingAdapter", () => {
     using bunWrite = spyOn(Bun, "write").mockResolvedValue(0);
     const content = "data";
 
-    expect(async () => FileWriter.write(testcases.file.input.string, content)).not.toThrow();
+    await expect(async () => FileWriter.write(testcases.file.input.string, content)).not.toThrow();
     expect(bunWrite).toHaveBeenCalledWith(testcases.file.input.string, content);
   });
 
@@ -18,7 +18,7 @@ describe("FileWriterForgivingAdapter", () => {
     using bunWrite = spyOn(Bun, "write").mockResolvedValue(0);
     const content = new Uint8Array([1, 2, 3]);
 
-    expect(async () => FileWriter.write(testcases.file.input.relative, content)).not.toThrow();
+    await expect(async () => FileWriter.write(testcases.file.input.relative, content)).not.toThrow();
     expect(bunWrite).toHaveBeenCalledWith(testcases.file.input.relative.get(), content);
   });
 
@@ -26,14 +26,14 @@ describe("FileWriterForgivingAdapter", () => {
     using bunWrite = spyOn(Bun, "write").mockResolvedValue(0);
     const content = new ArrayBuffer(4);
 
-    expect(async () => FileWriter.write(testcases.file.input.absolute, content)).not.toThrow();
+    await expect(async () => FileWriter.write(testcases.file.input.absolute, content)).not.toThrow();
     expect(bunWrite).toHaveBeenCalledWith(testcases.file.input.absolute.get(), content);
   });
 
-  test("swallows an error", () => {
+  test("swallows an error", async () => {
     using _ = spyOn(Bun, "write").mockImplementation(mocks.throwIntentionalError);
     const content = "data";
 
-    expect(async () => FileWriter.write(testcases.file.input.string, content)).not.toThrow();
+    await expect(async () => FileWriter.write(testcases.file.input.string, content)).not.toThrow();
   });
 });

@@ -51,7 +51,7 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     using _ = spyOn(inner, "putFromPath").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new RemoteFileStorageWithLoggerAdapter({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () =>
         adapter.putFromPath(cases.putFromPathFailure.input),
       ),
@@ -107,7 +107,7 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     using _ = spyOn(inner, "head").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new RemoteFileStorageWithLoggerAdapter({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => adapter.head(cases.headFailure.input)),
     ).toThrow(cases.headFailure.output);
     expect(Logger.entries).toEqual([
@@ -163,7 +163,7 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     using _ = spyOn(inner, "getStream").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new RemoteFileStorageWithLoggerAdapter({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () =>
         adapter.getStream(cases.getStreamFailure.input),
       ),
@@ -220,7 +220,7 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     using _ = spyOn(inner, "delete").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new RemoteFileStorageWithLoggerAdapter({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => adapter.delete(cases.deleteFailure.input)),
     ).toThrow(cases.deleteFailure.output);
     expect(Logger.entries).toEqual([

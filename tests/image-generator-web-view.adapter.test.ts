@@ -33,7 +33,7 @@ describe("ImageGeneratorWebViewAdapter", () => {
     );
     using screenshot = spyOn(Bun.WebView.prototype, "screenshot").mockResolvedValue(image);
 
-    expect(async () => adapter.generate(config)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.generate(config)).toThrow(mocks.IntentionalError);
 
     expect(navigate).toHaveBeenCalledWith(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
     expect(screenshot).not.toHaveBeenCalled();
@@ -45,7 +45,7 @@ describe("ImageGeneratorWebViewAdapter", () => {
       mocks.throwIntentionalErrorAsync,
     );
 
-    expect(async () => adapter.generate(config)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.generate(config)).toThrow(mocks.IntentionalError);
 
     expect(navigate).toHaveBeenCalledWith(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
     expect(screenshot).toHaveBeenCalledWith({ encoding: "buffer", format: filename.getExtension() });

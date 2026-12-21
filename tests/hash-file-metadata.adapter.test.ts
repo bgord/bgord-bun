@@ -69,7 +69,7 @@ describe("HashFileMetadataAdapter", () => {
   test("mime not found", async () => {
     const input = tools.FilePathAbsolute.fromString("/var/data/hello.pdf");
 
-    expect(async () => adapter.hash(input)).toThrow(tools.MimeRegistryError.MimeNotFound);
+    await expect(async () => adapter.hash(input)).toThrow(tools.MimeRegistryError.MimeNotFound);
   });
 
   test("size error", async () => {
@@ -78,7 +78,7 @@ describe("HashFileMetadataAdapter", () => {
     const adapter = new HashFileMetadataAdapter({ ...deps, FileInspection });
     const input = tools.FilePathAbsolute.fromString("/var/data/hello.jpg");
 
-    expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
   });
 
   test("last modified error", async () => {
@@ -87,6 +87,6 @@ describe("HashFileMetadataAdapter", () => {
     const adapter = new HashFileMetadataAdapter({ ...deps, FileInspection });
     const input = tools.FilePathAbsolute.fromString("/var/data/hello.jpg");
 
-    expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.hash(input)).toThrow(mocks.IntentionalError);
   });
 });

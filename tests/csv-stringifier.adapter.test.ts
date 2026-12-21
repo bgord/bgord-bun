@@ -76,7 +76,7 @@ describe("CsvStringifierAdapter", () => {
   test("process - symbol", async () => {
     const data = [{ id: 1, name: Symbol("Anne") }];
 
-    expect(async () => adapter.process(["id", "name"], data)).toThrow(
+    await expect(async () => adapter.process(["id", "name"], data)).toThrow(
       "csv.stringifier.adapter.invalid.value",
     );
   });
@@ -84,7 +84,7 @@ describe("CsvStringifierAdapter", () => {
   test("process - function", async () => {
     const data = [{ id: 1, name: () => "Anne" }];
 
-    expect(async () => adapter.process(["id", "name"], data)).toThrow(
+    await expect(async () => adapter.process(["id", "name"], data)).toThrow(
       "csv.stringifier.adapter.invalid.value",
     );
   });

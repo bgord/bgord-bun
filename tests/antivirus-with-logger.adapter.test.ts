@@ -69,7 +69,7 @@ describe("AntivirusWithLoggerAdapter", () => {
     using _ = spyOn(inner, "scan").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new AntivirusWithLoggerAdapter({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => adapter.scan(mocks.cleanFile)),
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([

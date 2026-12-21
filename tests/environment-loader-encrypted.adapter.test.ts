@@ -22,12 +22,12 @@ describe("EnvironmentLoaderEncryptedAdapter", () => {
     expect(Object.isFrozen(second)).toEqual(true);
   });
 
-  test(cases.failureEmpty.name, () => {
+  test(cases.failureEmpty.name, async () => {
     const adapter = new EnvironmentLoaderEncryptedAdapter(cases.subjects.path, cases.subjects.config, {
       Encryption: new EncryptionNoopAdapter(),
     });
 
-    expect(async () => adapter.load()).toThrow(cases.failureEmpty.output);
+    await expect(async () => adapter.load()).toThrow(cases.failureEmpty.output);
   });
 
   test(cases.failureAsyncSchema.name, async () => {
@@ -35,6 +35,6 @@ describe("EnvironmentLoaderEncryptedAdapter", () => {
       Encryption: new EncryptionNoopAdapter(cases.subjects.encoded),
     });
 
-    expect(async () => adapter.load()).toThrow(cases.failureAsyncSchema.output);
+    await expect(async () => adapter.load()).toThrow(cases.failureAsyncSchema.output);
   });
 });

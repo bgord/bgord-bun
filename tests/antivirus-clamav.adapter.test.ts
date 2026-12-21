@@ -61,7 +61,7 @@ describe("AntivirusClamavAdapter", () => {
     // @ts-expect-error Partial access
     using _ = spyOn(Bun, "spawn").mockImplementation(() => ({ exitCode: null }));
 
-    expect(async () => adapter.scan(mocks.virusFile)).toThrow("antivirus.scan.failed");
+    await expect(async () => adapter.scan(mocks.virusFile)).toThrow("antivirus.scan.failed");
   });
 
   test("scan - failure - exit code", async () => {
@@ -71,7 +71,7 @@ describe("AntivirusClamavAdapter", () => {
       stderr: mocks.stringToStream("can't open database"),
     }));
 
-    expect(async () => adapter.scan(mocks.virusFile)).toThrow(
+    await expect(async () => adapter.scan(mocks.virusFile)).toThrow(
       expect.objectContaining({ message: "antivirus.scan.failed", cause: "can't open database" }),
     );
   });

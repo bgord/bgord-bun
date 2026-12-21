@@ -53,7 +53,7 @@ describe("SitemapEntriesProviderDynamicAdapter", () => {
     const adapter = new SitemapEntriesProviderDynamicAdapter(config);
     const sitemap = new Sitemap([adapter]);
 
-    expect(async () => sitemap.toXml()).toThrow(mocks.IntentionalError);
+    await expect(async () => sitemap.toXml()).toThrow(mocks.IntentionalError);
   });
 
   test("mapper failure", async () => {
@@ -63,6 +63,6 @@ describe("SitemapEntriesProviderDynamicAdapter", () => {
     });
     const sitemap = new Sitemap([adapter]);
 
-    expect(async () => sitemap.toXml()).toThrow(mocks.IntentionalError);
+    await expect(async () => sitemap.toXml()).toThrow(mocks.IntentionalError);
   });
 });

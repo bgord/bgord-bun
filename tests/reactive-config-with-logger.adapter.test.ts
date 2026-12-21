@@ -42,7 +42,7 @@ describe("ReactiveConfigWithLoggerAdapter", () => {
     using _ = spyOn(inner, "get").mockImplementation(mocks.throwIntentionalErrorAsync);
     const adapter = new ReactiveConfigWithLoggerAdapter({ inner, Logger, Clock });
 
-    expect(async () => CorrelationStorage.run(mocks.correlationId, async () => adapter.get())).toThrow(
+    await expect(async () => CorrelationStorage.run(mocks.correlationId, async () => adapter.get())).toThrow(
       mocks.IntentionalError,
     );
     expect(Logger.entries).toEqual([

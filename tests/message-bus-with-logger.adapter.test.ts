@@ -61,7 +61,7 @@ describe("MessageBusWithLoggerAdapter", () => {
     using _ = spyOn(inner, "emit").mockImplementation(mocks.throwIntentionalErrorAsync);
     const bus = new MessageBusWithLoggerAdapter<mocks.MessageType>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => bus.emit(mocks.message)),
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([

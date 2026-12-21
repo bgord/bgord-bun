@@ -72,7 +72,7 @@ describe("FileDraftTarGz", () => {
   test("create - failure", async () => {
     const archive = new FileDraftTarGz(bundle, [new FailingDraft()]);
 
-    expect(async () => archive.create()).toThrow(mocks.IntentionalError);
+    await expect(async () => archive.create()).toThrow(mocks.IntentionalError);
   });
 
   test("getHeaders", async () => {

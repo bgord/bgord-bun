@@ -37,7 +37,7 @@ describe("GzipAdapter", () => {
     using _ = spyOn(FileReaderRaw, "read").mockImplementation(mocks.throwIntentionalErrorAsync);
     using bunGzipSync = spyOn(Bun, "gzipSync");
 
-    expect(async () => adapter.pack({ input, output })).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.pack({ input, output })).toThrow(mocks.IntentionalError);
     expect(bunGzipSync).not.toHaveBeenCalled();
   });
 
@@ -45,6 +45,6 @@ describe("GzipAdapter", () => {
     using _bunGzipSync = spyOn(Bun, "gzipSync").mockReturnValue(gzipped);
     using _atomicFileWriterWrite = spyOn(AtomicFileWriter, "write").mockRejectedValue(mocks.IntentionalError);
 
-    expect(async () => adapter.pack({ input, output })).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.pack({ input, output })).toThrow(mocks.IntentionalError);
   });
 });

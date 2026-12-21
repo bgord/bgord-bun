@@ -41,7 +41,7 @@ describe("AesGcmCrypto", () => {
   });
 
   test("decrypt - invalid payload", async () => {
-    expect(async () => CryptoAesGcm.decrypt(cryptoKey, new Uint8Array(EncryptionIV.LENGTH))).toThrow(
+    await expect(async () => CryptoAesGcm.decrypt(cryptoKey, new Uint8Array(EncryptionIV.LENGTH))).toThrow(
       "aes.gcm.crypto.invalid.payload",
     );
   });
@@ -49,7 +49,7 @@ describe("AesGcmCrypto", () => {
   test("decrypt - minimum valid payload", async () => {
     using _ = spyOn(crypto.subtle, "decrypt").mockResolvedValue(new ArrayBuffer(1));
 
-    expect(async () =>
+    await expect(async () =>
       CryptoAesGcm.decrypt(cryptoKey, new Uint8Array(EncryptionIV.LENGTH + 1)),
     ).not.toThrow();
   });

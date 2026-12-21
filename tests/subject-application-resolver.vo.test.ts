@@ -66,13 +66,13 @@ describe("SubjectApplicationResolver", () => {
   });
 
   test("segments - empty", async () => {
-    expect(async () => new SubjectApplicationResolver([], deps).resolve()).toThrow(
+    await expect(async () => new SubjectApplicationResolver([], deps).resolve()).toThrow(
       "subject.application.no.segments",
     );
   });
 
   test("segments - too many", async () => {
-    expect(async () =>
+    await expect(async () =>
       new SubjectApplicationResolver(
         [
           response,
@@ -93,7 +93,7 @@ describe("SubjectApplicationResolver", () => {
   });
 
   test("segments - at the limit", async () => {
-    expect(async () =>
+    await expect(async () =>
       new SubjectApplicationResolver(
         [response, response, response, response, response, response, response, response, response, response],
         deps,

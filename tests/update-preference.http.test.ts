@@ -21,7 +21,7 @@ describe("Preferences.HTTP.UpdatePreference", () => {
     });
     const context = new RequestContextBuilder().withJson({ notification: "off" }).build();
 
-    expect(async () => endpoint(context)).toThrow("shield.auth.rejected");
+    await expect(async () => endpoint(context)).toThrow("shield.auth.rejected");
   });
 
   test("validation - invalid", async () => {
@@ -31,9 +31,12 @@ describe("Preferences.HTTP.UpdatePreference", () => {
       Clock,
       CommandBus,
     });
-    const context = new RequestContextBuilder().withUserId(mocks.userId).withJson({ notification: "maybe" }).build();
+    const context = new RequestContextBuilder()
+      .withUserId(mocks.userId)
+      .withJson({ notification: "maybe" })
+      .build();
 
-    expect(async () => endpoint(context)).toThrow("notification.invalid");
+    await expect(async () => endpoint(context)).toThrow("notification.invalid");
   });
 
   test("happy path", async () => {
@@ -43,7 +46,10 @@ describe("Preferences.HTTP.UpdatePreference", () => {
       Clock,
       CommandBus,
     });
-    const context = new RequestContextBuilder().withUserId(mocks.userId).withJson({ notification: "off" }).build();
+    const context = new RequestContextBuilder()
+      .withUserId(mocks.userId)
+      .withJson({ notification: "off" })
+      .build();
 
     const response = await CorrelationStorage.run(mocks.correlationId, async () => endpoint(context));
 

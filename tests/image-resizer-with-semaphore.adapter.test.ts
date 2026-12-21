@@ -23,7 +23,7 @@ describe("ImageResizerWithSemaphoreAdapter", () => {
   test("resize - failure", async () => {
     using _ = spyOn(inner, "resize").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.resize(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.resize(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("resize - uses semaphore", async () => {

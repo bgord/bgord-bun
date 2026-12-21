@@ -11,7 +11,7 @@ describe("Invariant", () => {
   });
 
   test("ensure - success", async () => {
-    expect(async () => invariant.enforce({ threshold: 5 })).not.toThrow();
+    await expect(async () => invariant.enforce({ threshold: 5 })).not.toThrow();
   });
 
   test("ensure - returns the config", async () => {
@@ -23,11 +23,11 @@ describe("Invariant", () => {
   });
 
   test("ensure - failure", async () => {
-    expect(async () => invariant.enforce({ threshold: 15 })).toThrow(invariant.error);
+    await expect(async () => invariant.enforce({ threshold: 15 })).toThrow(invariant.error);
   });
 
   test("ensure - failure carries the message", async () => {
-    expect(async () => invariant.enforce({ threshold: 15 })).toThrow("SampleInvariant failed");
+    await expect(async () => invariant.enforce({ threshold: 15 })).toThrow("SampleInvariant failed");
   });
 
   test("throw - carries the message", async () => {

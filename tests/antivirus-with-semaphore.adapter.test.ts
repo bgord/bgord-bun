@@ -19,7 +19,7 @@ describe("AntivirusWithSemaphoreAdapter", () => {
   test("scan - failure", async () => {
     using _ = spyOn(inner, "scan").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.scan(mocks.cleanFile)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.scan(mocks.cleanFile)).toThrow(mocks.IntentionalError);
   });
 
   test("scan - uses semaphore", async () => {

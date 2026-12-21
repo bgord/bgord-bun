@@ -89,7 +89,7 @@ describe("handleSetUserLanguageCommand", async () => {
     } satisfies Preferences.Commands.SetUserLanguageCommandType);
 
     await CorrelationStorage.run(mocks.correlationId, async () => {
-      expect(async () => handler(command)).toThrow("handle.set.user.language.command.error.missing");
+      await expect(async () => handler(command)).toThrow("handle.set.user.language.command.error.missing");
       expect(EventStore.saved).toEqual([]);
     });
   });

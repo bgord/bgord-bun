@@ -32,7 +32,7 @@ describe("TemporaryFileAbsoluteAdapter", () => {
   test("write - error", async () => {
     using _ = spyOn(AtomicFileWriter, "write").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.write(filename, content)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.write(filename, content)).toThrow(mocks.IntentionalError);
   });
 
   test("cleanup", async () => {

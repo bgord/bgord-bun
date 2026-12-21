@@ -100,14 +100,14 @@ describe("MessageBusInMemoryAdapter", () => {
     const bus = new MessageBusInMemoryAdapter<mocks.MessageType>();
     bus.on("TEST_MESSAGE", mocks.throwIntentionalError);
 
-    expect(async () => bus.emit(mocks.message)).toThrow(mocks.IntentionalError);
+    await expect(async () => bus.emit(mocks.message)).toThrow(mocks.IntentionalError);
   });
 
   test("error propagation - async", async () => {
     const bus = new MessageBusInMemoryAdapter<mocks.MessageType>();
     bus.on("TEST_MESSAGE", mocks.throwIntentionalErrorAsync);
 
-    expect(async () => bus.emit(mocks.message)).toThrow(mocks.IntentionalError);
+    await expect(async () => bus.emit(mocks.message)).toThrow(mocks.IntentionalError);
   });
 
   test("error propagation - stops later handlers", async () => {

@@ -265,40 +265,40 @@ describe("FileInspectionAdapter", () => {
   test("size - error - string", async () => {
     using _ = spyOn(fs, "stat").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.size(string)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.size(string)).toThrow(mocks.IntentionalError);
   });
 
   test("size - error - relative", async () => {
     using _ = spyOn(fs, "stat").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.size(relative)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.size(relative)).toThrow(mocks.IntentionalError);
   });
 
   test("size - error - absolute", async () => {
     using _ = spyOn(fs, "stat").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.size(absolute)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.size(absolute)).toThrow(mocks.IntentionalError);
   });
 
   test("size - invalid value - string", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(fs, "stat").mockImplementation(async () => ({ size: "invalid" }));
 
-    expect(async () => adapter.size(string)).toThrow("size.bytes.type");
+    await expect(async () => adapter.size(string)).toThrow("size.bytes.type");
   });
 
   test("size - invalid value - relative", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(fs, "stat").mockImplementation(async () => ({ size: "invalid" }));
 
-    expect(async () => adapter.size(string)).toThrow("size.bytes.type");
+    await expect(async () => adapter.size(string)).toThrow("size.bytes.type");
   });
 
   test("size - invalid value - absolute", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(fs, "stat").mockImplementation(async () => ({ size: "invalid" }));
 
-    expect(async () => adapter.size(string)).toThrow("size.bytes.type");
+    await expect(async () => adapter.size(string)).toThrow("size.bytes.type");
   });
 
   test("lastModified - string", async () => {
@@ -328,39 +328,39 @@ describe("FileInspectionAdapter", () => {
   test("lastModified - error - string", async () => {
     using _ = spyOn(fs, "stat").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.lastModified(string)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.lastModified(string)).toThrow(mocks.IntentionalError);
   });
 
   test("lastModified - error - relative", async () => {
     using _ = spyOn(fs, "stat").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.lastModified(relative)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.lastModified(relative)).toThrow(mocks.IntentionalError);
   });
 
   test("lastModified - error - absolute", async () => {
     using _ = spyOn(fs, "stat").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.lastModified(absolute)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.lastModified(absolute)).toThrow(mocks.IntentionalError);
   });
 
   test("lastModified - invalid value - string", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(fs, "stat").mockImplementation(async () => ({ mtimeMs: "invalid" }));
 
-    expect(async () => adapter.lastModified(string)).toThrow("timestamp.type");
+    await expect(async () => adapter.lastModified(string)).toThrow("timestamp.type");
   });
 
   test("lastModified - invalid value - relative", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(fs, "stat").mockImplementation(async () => ({ mtimeMs: "invalid" }));
 
-    expect(async () => adapter.lastModified(string)).toThrow("timestamp.type");
+    await expect(async () => adapter.lastModified(string)).toThrow("timestamp.type");
   });
 
   test("lastModified - invalid value - absolute", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(fs, "stat").mockImplementation(async () => ({ mtimeMs: "invalid" }));
 
-    expect(async () => adapter.lastModified(string)).toThrow("timestamp.type");
+    await expect(async () => adapter.lastModified(string)).toThrow("timestamp.type");
   });
 });

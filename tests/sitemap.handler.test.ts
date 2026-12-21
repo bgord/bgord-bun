@@ -68,6 +68,6 @@ describe("SitemapHandler", () => {
     using _ = spyOn(failure, "produce").mockImplementation(mocks.throwIntentionalErrorAsync);
     const sitemap = new Sitemap([new SitemapEntriesProviderStaticAdapter([first]), failure]);
 
-    expect(async () => new SitemapHandler({ sitemap }).generate()).toThrow(mocks.IntentionalError);
+    await expect(async () => new SitemapHandler({ sitemap }).generate()).toThrow(mocks.IntentionalError);
   });
 });

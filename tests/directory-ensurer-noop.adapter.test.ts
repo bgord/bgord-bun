@@ -9,12 +9,12 @@ describe("DirectoryEnsurerNoopAdapter", () => {
   test("happy path - relative", async () => {
     const path = v.parse(tools.DirectoryPathRelativeSchema, "users/uploads");
 
-    expect(async () => adapter.ensure(path)).not.toThrow();
+    await expect(async () => adapter.ensure(path)).not.toThrow();
   });
 
   test("happy path - absolute", async () => {
     const path = v.parse(tools.DirectoryPathAbsoluteSchema, "/users/uploads");
 
-    expect(async () => adapter.ensure(path)).not.toThrow();
+    await expect(async () => adapter.ensure(path)).not.toThrow();
   });
 });

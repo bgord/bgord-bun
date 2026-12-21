@@ -42,7 +42,7 @@ describe("MailerBuilder", () => {
     using _ = spyOn(inner, "send").mockImplementation(mocks.throwIntentionalError);
     const mailer = MailerBuilder.of(inner).withRetry({ retry }, { Sleeper }).build();
 
-    expect(async () => mailer.send(mocks.template)).toThrow(mocks.IntentionalError);
+    await expect(async () => mailer.send(mocks.template)).toThrow(mocks.IntentionalError);
     expect(sleeperWait).toHaveBeenCalledTimes(2);
   });
 

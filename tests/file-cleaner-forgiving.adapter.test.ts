@@ -12,7 +12,7 @@ describe("FileCleanerForgivingAdapter", () => {
     // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockReturnValue(deleter);
 
-    expect(async () => FileCleaner.delete(testcases.file.input.string)).not.toThrow();
+    await expect(async () => FileCleaner.delete(testcases.file.input.string)).not.toThrow();
     expect(bunFile).toHaveBeenCalledWith(testcases.file.input.string);
   });
 
@@ -20,7 +20,7 @@ describe("FileCleanerForgivingAdapter", () => {
     // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockReturnValue(deleter);
 
-    expect(async () => FileCleaner.delete(testcases.file.input.relative)).not.toThrow();
+    await expect(async () => FileCleaner.delete(testcases.file.input.relative)).not.toThrow();
     expect(bunFile).toHaveBeenCalledWith(testcases.file.input.relative.get());
   });
 
@@ -28,13 +28,13 @@ describe("FileCleanerForgivingAdapter", () => {
     // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockReturnValue(deleter);
 
-    expect(async () => FileCleaner.delete(testcases.file.input.absolute)).not.toThrow();
+    await expect(async () => FileCleaner.delete(testcases.file.input.absolute)).not.toThrow();
     expect(bunFile).toHaveBeenCalledWith(testcases.file.input.absolute.get());
   });
 
-  test("swallows an error", () => {
+  test("swallows an error", async () => {
     using _ = spyOn(Bun, "file").mockImplementation(mocks.throwIntentionalError);
 
-    expect(async () => FileCleaner.delete(testcases.file.input.absolute)).not.toThrow();
+    await expect(async () => FileCleaner.delete(testcases.file.input.absolute)).not.toThrow();
   });
 });

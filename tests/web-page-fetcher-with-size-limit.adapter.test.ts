@@ -33,7 +33,7 @@ describe("WebPageFetcherWithSizeLimitAdapter", () => {
       inner: new WebPageFetcherNoopAdapter(response),
     });
 
-    expect(async () => adapter.fetch(mocks.hostname)).toThrow("web.page.fetcher.too.large");
+    await expect(async () => adapter.fetch(mocks.hostname)).toThrow("web.page.fetcher.too.large");
   });
 
   test("fetch - body too large", async () => {
@@ -44,7 +44,7 @@ describe("WebPageFetcherWithSizeLimitAdapter", () => {
 
     const response = await adapter.fetch(mocks.hostname);
 
-    expect(async () => response.text()).toThrow("web.page.fetcher.too.large");
+    await expect(async () => response.text()).toThrow("web.page.fetcher.too.large");
   });
 
   test("fetch - headers", async () => {

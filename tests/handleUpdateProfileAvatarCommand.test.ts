@@ -78,7 +78,7 @@ describe("handleUpdateProfileAvatarCommand", () => {
       EventStore,
     });
 
-    expect(async () => handler(mocks.GenericUpdateProfileAvatarCommand)).toThrow(
+    await expect(async () => handler(mocks.GenericUpdateProfileAvatarCommand)).toThrow(
       Preferences.Invariants.ProfileAvatarConstraints.error,
     );
 

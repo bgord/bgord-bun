@@ -52,7 +52,7 @@ describe("AtomicFileWriterAdapter", () => {
     const fileRenamerRename = spies.use(spyOn(FileRenamer, "rename"));
     const fileCleanerDelete = spies.use(spyOn(FileCleaner, "delete"));
 
-    expect(async () => adapter.write(absolute, content)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.write(absolute, content)).toThrow(mocks.IntentionalError);
     expect(fileRenamerRename).not.toHaveBeenCalled();
     expect(fileCleanerDelete).toHaveBeenCalledWith(absoluteTemporary);
   });
@@ -62,7 +62,7 @@ describe("AtomicFileWriterAdapter", () => {
     spies.use(spyOn(FileRenamer, "rename").mockImplementation(mocks.throwIntentionalErrorAsync));
     const fileCleanerDelete = spies.use(spyOn(FileCleaner, "delete"));
 
-    expect(async () => adapter.write(absolute, content)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.write(absolute, content)).toThrow(mocks.IntentionalError);
     expect(fileCleanerDelete).toHaveBeenCalledWith(absoluteTemporary);
   });
 
@@ -71,6 +71,6 @@ describe("AtomicFileWriterAdapter", () => {
     spies.use(spyOn(FileRenamer, "rename").mockImplementation(mocks.throwIntentionalErrorAsync));
     spies.use(spyOn(FileCleaner, "delete").mockRejectedValue(new Error("cleanup")));
 
-    expect(async () => adapter.write(absolute, content)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.write(absolute, content)).toThrow(mocks.IntentionalError);
   });
 });

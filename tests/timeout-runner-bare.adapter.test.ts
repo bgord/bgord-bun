@@ -22,7 +22,7 @@ describe("TimeoutRunnerBareAdapter", () => {
   test("run - failure", async () => {
     using clear = spyOn(globalThis, "clearTimeout");
 
-    expect(async () => adapter.run(mocks.throwIntentionalErrorAsync(), timeout)).toThrow(
+    await expect(async () => adapter.run(mocks.throwIntentionalErrorAsync(), timeout)).toThrow(
       mocks.IntentionalError,
     );
     expect(clear).toHaveBeenCalledTimes(1);
@@ -35,7 +35,7 @@ describe("TimeoutRunnerBareAdapter", () => {
     const runner = adapter.run(action, timeout);
     jest.runAllTimers();
 
-    expect(runner).rejects.toThrow("timeout.exceeded");
+    await expect(runner).rejects.toThrow("timeout.exceeded");
 
     jest.useRealTimers();
   });

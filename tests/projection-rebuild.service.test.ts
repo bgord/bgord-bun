@@ -239,7 +239,7 @@ describe("ProjectionRebuild", () => {
       Logger,
     });
 
-    expect(async () => rebuild.run()).toThrow(mocks.IntentionalError);
+    await expect(async () => rebuild.run()).toThrow(mocks.IntentionalError);
 
     expect(calls).toEqual([]);
     expect(Logger.entries).toEqual([
@@ -270,7 +270,7 @@ describe("ProjectionRebuild", () => {
       Logger,
     });
 
-    expect(async () => rebuild.run()).toThrow();
+    await expect(async () => rebuild.run()).toThrow();
 
     expect(EventBus.messages).toEqual([]);
     expect(Logger.entries).toEqual([
@@ -301,7 +301,7 @@ describe("ProjectionRebuild", () => {
       Logger,
     });
 
-    expect(async () => rebuild.run()).toThrow();
+    await expect(async () => rebuild.run()).toThrow();
 
     expect(EventBus.messages).toEqual([]);
     expect(Logger.entries).toEqual([

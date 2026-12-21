@@ -6,6 +6,6 @@ const failer = new JobFailerNoopAdapter();
 
 describe("JobFailerNoopAdapter", () => {
   test("fail", async () => {
-    expect(async () => failer.fail(mocks.correlationId)).not.toThrow();
+    await expect(async () => failer.fail(mocks.correlationId)).not.toThrow();
   });
 });

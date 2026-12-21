@@ -23,7 +23,7 @@ describe("ImageBlurWithSemaphoreAdapter", () => {
   test("blur - failure", async () => {
     using _ = spyOn(inner, "blur").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.blur(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.blur(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("blur - uses semaphore", async () => {

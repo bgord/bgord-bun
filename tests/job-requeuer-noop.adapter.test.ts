@@ -7,7 +7,7 @@ const requeuer = new JobRequeuerNoopAdapter();
 
 describe("JobRequeuerNoopAdapter", () => {
   test("requeue", async () => {
-    expect(async () =>
+    await expect(async () =>
       requeuer.requeue(mocks.correlationId, mocks.revision, tools.Duration.Seconds(5)),
     ).not.toThrow();
   });

@@ -38,7 +38,7 @@ describe("RemoteFileStorageDiskAdapter", () => {
   test(cases.putFromPathFailure.name, async () => {
     using _ = spyOn(AtomicFileWriter, "write").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.putFromPath(cases.putFromPathFailure.input)).toThrow(
+    await expect(async () => adapter.putFromPath(cases.putFromPathFailure.input)).toThrow(
       cases.putFromPathFailure.output,
     );
   });
@@ -76,7 +76,7 @@ describe("RemoteFileStorageDiskAdapter", () => {
   test(cases.getStreamFailure.name, async () => {
     using _ = spyOn(FileInspection, "exists").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.getStream(cases.getStreamFailure.input)).toThrow(
+    await expect(async () => adapter.getStream(cases.getStreamFailure.input)).toThrow(
       cases.getStreamFailure.output,
     );
   });
@@ -91,7 +91,7 @@ describe("RemoteFileStorageDiskAdapter", () => {
   test(cases.deleteFailure.name, async () => {
     using _ = spyOn(FileCleaner, "delete").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.delete(cases.deleteFailure.input)).toThrow(cases.deleteFailure.output);
+    await expect(async () => adapter.delete(cases.deleteFailure.input)).toThrow(cases.deleteFailure.output);
   });
 
   test(cases.root.name, () => {

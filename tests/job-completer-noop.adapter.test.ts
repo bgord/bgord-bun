@@ -6,6 +6,6 @@ const completer = new JobCompleterNoopAdapter();
 
 describe("JobCompleterNoopAdapter", () => {
   test("complete", async () => {
-    expect(async () => completer.complete(mocks.correlationId)).not.toThrow();
+    await expect(async () => completer.complete(mocks.correlationId)).not.toThrow();
   });
 });

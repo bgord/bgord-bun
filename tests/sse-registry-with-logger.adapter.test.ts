@@ -92,7 +92,7 @@ describe("SseRegistryWithLoggerAdapter", async () => {
     using _ = spyOn(inner, "register").mockImplementation(mocks.throwIntentionalError);
     const registry = new SseRegistryWithLoggerAdapter<mocks.MessageType>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => registry.register(subject.hex.get(), sender)),
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([
@@ -147,7 +147,7 @@ describe("SseRegistryWithLoggerAdapter", async () => {
     using _ = spyOn(inner, "unregister").mockImplementation(mocks.throwIntentionalError);
     const registry = new SseRegistryWithLoggerAdapter<mocks.MessageType>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => registry.unregister(subject.hex.get(), sender)),
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([
@@ -206,7 +206,7 @@ describe("SseRegistryWithLoggerAdapter", async () => {
     using _ = spyOn(inner, "emit").mockImplementation(mocks.throwIntentionalErrorAsync);
     const registry = new SseRegistryWithLoggerAdapter<mocks.MessageType>({ inner, Logger, Clock });
 
-    expect(async () =>
+    await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () =>
         registry.emit(subject.hex.get(), mocks.message),
       ),

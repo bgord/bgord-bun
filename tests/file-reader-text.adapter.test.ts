@@ -36,7 +36,7 @@ describe("FileReaderTextAdapter", () => {
   test("happy path - error", async () => {
     using bunFile = spyOn(Bun, "file").mockImplementation(mocks.throwIntentionalError);
 
-    expect(async () => adapter.read(testcases.file.input.absolute)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.read(testcases.file.input.absolute)).toThrow(mocks.IntentionalError);
     expect(bunFile).toHaveBeenCalledWith(testcases.file.input.absolute.get());
   });
 });

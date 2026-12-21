@@ -17,7 +17,7 @@ describe("Preferences.HTTP.UpdateUserLanguage", () => {
     const endpoint = Preferences.HTTP.UpdateUserLanguage({ IdProvider, Clock, CommandBus });
     const context = new RequestContextBuilder().withJson({ language: mocks.languages.supported.pl }).build();
 
-    expect(async () => endpoint(context)).toThrow("shield.auth.rejected");
+    await expect(async () => endpoint(context)).toThrow("shield.auth.rejected");
   });
 
   test("validation - empty payload", async () => {
@@ -25,7 +25,7 @@ describe("Preferences.HTTP.UpdateUserLanguage", () => {
     const endpoint = Preferences.HTTP.UpdateUserLanguage({ IdProvider, Clock, CommandBus });
     const context = new RequestContextBuilder().withUserId(mocks.userId).build();
 
-    expect(async () => endpoint(context)).toThrow("language.type");
+    await expect(async () => endpoint(context)).toThrow("language.type");
   });
 
   test("happy path", async () => {

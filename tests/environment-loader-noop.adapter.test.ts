@@ -23,7 +23,7 @@ describe("EnvironmentLoaderNoopAdapter", () => {
     // @ts-expect-error Changed schema assertion
     const adapter = new EnvironmentLoaderNoopAdapter(cases.subjects.config, cases.failure.input);
 
-    expect(async () => adapter.load()).toThrow(cases.failure.output);
+    await expect(async () => adapter.load()).toThrow(cases.failure.output);
   });
 
   test(cases.failureAsyncSchema.name, async () => {
@@ -32,6 +32,6 @@ describe("EnvironmentLoaderNoopAdapter", () => {
       cases.failureAsyncSchema.input,
     );
 
-    expect(async () => adapter.load()).toThrow(cases.failureAsyncSchema.output);
+    await expect(async () => adapter.load()).toThrow(cases.failureAsyncSchema.output);
   });
 });

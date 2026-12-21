@@ -51,7 +51,7 @@ describe("EnvironmentLoaderWithMemoAdapter", () => {
     using innerLoad = spyOn(inner, "load").mockRejectedValueOnce(new Error(mocks.IntentionalError));
     const adapter = new EnvironmentLoaderWithMemoAdapter({ inner });
 
-    expect(async () => adapter.load()).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.load()).toThrow(mocks.IntentionalError);
 
     const result = await adapter.load();
 

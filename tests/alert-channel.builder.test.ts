@@ -46,7 +46,7 @@ describe("AlertChannelBuilder", () => {
     using _ = spyOn(inner, "send").mockImplementation(mocks.throwIntentionalError);
     const adapter = AlertChannelBuilder.of(inner).withRetry({ retry }, { Sleeper }).build();
 
-    expect(async () => adapter.send(mocks.alert)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.send(mocks.alert)).toThrow(mocks.IntentionalError);
     expect(sleeperWait).toHaveBeenCalledTimes(2);
   });
 

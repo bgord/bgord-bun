@@ -30,7 +30,7 @@ describe("ImageProcessorWithSemaphoreAdapter", () => {
   test("process - failure", async () => {
     using _ = spyOn(inner, "process").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    expect(async () => adapter.process(recipe)).toThrow(mocks.IntentionalError);
+    await expect(async () => adapter.process(recipe)).toThrow(mocks.IntentionalError);
   });
 
   test("process - uses semaphore", async () => {
