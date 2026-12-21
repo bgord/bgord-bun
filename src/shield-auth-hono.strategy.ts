@@ -1,4 +1,4 @@
-import type hono from "hono";
+import type * as hono from "hono";
 import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
 import type { AuthSessionReaderPort } from "./auth-session-reader.port";

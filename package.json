@@ -33,8 +33,8 @@
   },
   "dependencies": {
     "@bgord/tools": "1.7.1",
-    "@hono/bun": "1.0.1",
-    "hono": "4.13.19"
+    "@hono/bun": "1.0.2",
+    "hono": "5.0.3"
   },
   "peerDependencies": {
     "better-auth": "1.7.31",

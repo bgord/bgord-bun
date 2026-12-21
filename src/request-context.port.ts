@@ -12,8 +12,8 @@ export interface RequestContext {
     readonly method: string;
     url(): string;
     header(name: string): string | undefined;
-    query(): Record<string, string>;
-    queries(): Record<string, ReadonlyArray<string>>;
+    query(): Record<string, string | undefined>;
+    queries(): Record<string, ReadonlyArray<string> | undefined>;
     params(): Record<string, string>;
     param(name: string): string | undefined;
     cookie(name: string): string | undefined;
@@ -64,11 +64,11 @@ export interface HasRequestHeadersObject {
 }
 
 export interface HasRequestQuery {
-  readonly request: { query(): Record<string, string> };
+  readonly request: { query(): Record<string, string | undefined> };
 }
 
 export interface HasRequestQueries {
-  readonly request: { queries(): Record<string, ReadonlyArray<string>> };
+  readonly request: { queries(): Record<string, ReadonlyArray<string> | undefined> };
 }
 
 export interface HasRequestParams {
