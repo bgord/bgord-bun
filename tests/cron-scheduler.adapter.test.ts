@@ -4,13 +4,11 @@ import * as mocks from "./mocks";
 
 type BunCronSchedule = (schedule: string, handler: () => Promise<void>) => Bun.CronJob;
 
-const adapter = new CronSchedulerAdapter();
-
 describe("CronSchedulerAdapter", () => {
   test("schedule", async () => {
-    using bunCron = spyOn(Bun, "cron");
+    using bunCron = spyOn(Bun, "cron").mockReturnValue({} as Bun.CronJob);
 
-    expect(() => adapter.schedule(mocks.task)).not.toThrow();
+    expect(() => new CronSchedulerAdapter().schedule(mocks.task)).not.toThrow();
     expect(bunCron).toHaveBeenCalledWith(mocks.task.cron, expect.any(Function));
   });
 
@@ -39,6 +37,10 @@ describe("CronSchedulerAdapter", () => {
   });
 
   test("verify - true", async () => {
+    using _ = spyOn(Bun, "cron").mockReturnValue({} as Bun.CronJob);
+    const adapter = new CronSchedulerAdapter();
+    adapter.schedule(mocks.task);
+
     expect(await adapter.verify()).toEqual(true);
   });
 
