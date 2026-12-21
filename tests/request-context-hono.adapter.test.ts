@@ -188,6 +188,17 @@ describe("RequestContextHonoAdapter", () => {
     expect(await response.json()).toEqual({ text: "" });
   });
 
+  test("text - consumed", async () => {
+    const app = new Hono().post("/test", async (context) => {
+      await context.req.raw.text();
+      return Response.json({ text: await new RequestContextHonoAdapter(context).request.text() });
+    });
+
+    const response = await app.request("/test", { method: "POST", body: "abc" });
+
+    expect(await response.json()).toEqual({ text: "" });
+  });
+
   test("form", async () => {
     const app = new Hono().post("/test", async (context) =>
       Response.json({

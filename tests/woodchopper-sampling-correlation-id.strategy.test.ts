@@ -52,6 +52,18 @@ describe("WoodchopperSamplingCorrelationId", () => {
     expect(second).not.toEqual(undefined);
   });
 
+  test("decide - true", () => {
+    const strategy = new WoodchopperSamplingCorrelationId({ everyNth: two });
+
+    expect(strategy.decide(entryWithCorrelation)).toEqual(true);
+  });
+
+  test("decide - false", () => {
+    const strategy = new WoodchopperSamplingCorrelationId({ everyNth: two });
+
+    expect(strategy.decide(entryWithDifferentCorrelation)).toEqual(false);
+  });
+
   test("decide - false - no correlation id", () => {
     const strategy = new WoodchopperSamplingCorrelationId({ everyNth: two });
 

@@ -13,6 +13,18 @@ const EventBus = new EventBusCollectingAdapter<Auth.Events.AccountDeletedEventTy
 const EventHandler = new EventHandlerBareStrategy();
 
 describe("ProfileAvatarEraser", () => {
+  test("subscription", () => {
+    using eventBusOn = spyOn(EventBus, "on");
+
+    new Preferences.Policies.ProfileAvatarEraser(mocks.ProfileAvatar, {
+      EventBus,
+      EventHandler,
+      RemoteFileStorage,
+    });
+
+    expect(eventBusOn).toHaveBeenCalledWith("ACCOUNT_DELETED_EVENT", expect.any(Function));
+  });
+
   test("happy path", async () => {
     using remoteFileStorageDelete = spyOn(RemoteFileStorage, "delete");
     const policy = new Preferences.Policies.ProfileAvatarEraser(mocks.ProfileAvatar, {

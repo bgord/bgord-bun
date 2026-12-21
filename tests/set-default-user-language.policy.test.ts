@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { ClockFixedAdapter } from "../src/clock-fixed.adapter";
 import { CorrelationStorage } from "../src/correlation-storage.service";
@@ -19,6 +19,15 @@ const EventHandler = new EventHandlerBareStrategy();
 const deps = { IdProvider, Clock, EventBus, EventHandler };
 
 describe("SetDefaultUserLanguage", () => {
+  test("subscription", () => {
+    const CommandBus = new CommandBusCollectingAdapter<Preferences.Commands.SetUserLanguageCommandType>();
+    using eventBusOn = spyOn(EventBus, "on");
+
+    new Preferences.Policies.SetDefaultUserLanguage(mocks.languages.supported.pl, { ...deps, CommandBus });
+
+    expect(eventBusOn).toHaveBeenCalledWith("ACCOUNT_CREATED_EVENT", expect.any(Function));
+  });
+
   test("happy path", async () => {
     const CommandBus = new CommandBusCollectingAdapter<Preferences.Commands.SetUserLanguageCommandType>();
     const policy = new Preferences.Policies.SetDefaultUserLanguage(mocks.languages.supported.pl, {

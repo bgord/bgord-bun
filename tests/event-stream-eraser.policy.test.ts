@@ -10,6 +10,14 @@ const EventHandler = new EventHandlerBareStrategy();
 const EventStreamEraser = new EventStreamEraserNoopAdapter();
 
 describe("EventStreamEraser", () => {
+  test("subscription", () => {
+    using eventBusOn = spyOn(EventBus, "on");
+
+    new Auth.Policies.EventStreamEraser({ EventBus, EventHandler, EventStreamEraser });
+
+    expect(eventBusOn).toHaveBeenCalledWith("ACCOUNT_DELETED_EVENT", expect.any(Function));
+  });
+
   test("happy path", async () => {
     using eventStreamEraserErase = spyOn(EventStreamEraser, "erase");
     const policy = new Auth.Policies.EventStreamEraser({

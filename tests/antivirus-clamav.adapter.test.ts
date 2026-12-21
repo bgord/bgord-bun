@@ -34,6 +34,29 @@ describe("AntivirusClamavAdapter", () => {
     });
   });
 
+  test("scan - clean - false - irregular whitespace", async () => {
+    using _ = spyOn(Bun, "spawn").mockImplementation(() => ({
+      // @ts-expect-error Partial access
+      stdout: mocks.stringToStream("stream:  Eicar-Test-Signature FOUND"),
+      exitCode: 1,
+    }));
+
+    expect(await adapter.scan(mocks.virusFile)).toEqual({
+      clean: false,
+      signature: "Eicar-Test-Signature",
+    });
+  });
+
+  test("scan - clean - false - unrecognized output", async () => {
+    using _ = spyOn(Bun, "spawn").mockImplementation(() => ({
+      // @ts-expect-error Partial access
+      stdout: mocks.stringToStream("stream: Eicar-Test-Signature FOUND later\n"),
+      exitCode: 1,
+    }));
+
+    expect(await adapter.scan(mocks.virusFile)).toEqual({ clean: false, signature: "unknown" });
+  });
+
   test("scan - failure - killed", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(Bun, "spawn").mockImplementation(() => ({ exitCode: null }));
