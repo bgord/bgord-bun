@@ -10,4 +10,8 @@ describe("FeatureFlagEnabled", () => {
   test("error", () => {
     expect(() => FeatureFlagEnabled.enforce({ flag: FeatureFlagEnum.no })).toThrow(FeatureFlagEnabled.error);
   });
+
+  test("error - message", () => {
+    expect(() => FeatureFlagEnabled.enforce({ flag: FeatureFlagEnum.no })).toThrow("feature.flag.disabled");
+  });
 });
