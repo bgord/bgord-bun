@@ -19,6 +19,18 @@ function setup(cleanup: () => Promise<void> | void = tools.noop) {
 }
 
 describe("GracefulShutdown", () => {
+  test("exit - custom", async () => {
+    using exit = spyOn(process, "exit").mockImplementation(() => undefined as never);
+    const { server, gs, exitCalls } = setup();
+    gs.applyTo(server);
+
+    process.emit("SIGTERM");
+    await tick();
+
+    expect(exitCalls).toEqual([0]);
+    expect(exit).not.toHaveBeenCalled();
+  });
+
   test("handles SIGTERM correctly", async () => {
     using spies = new DisposableStack();
     const loggerInfo = spies.use(spyOn(Logger, "info"));
