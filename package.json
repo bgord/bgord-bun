@@ -27,7 +27,7 @@
     "@types/bun": "1.4.5",
     "@types/nodemailer": "8.0.2",
     "better-auth": "1.7.18",
-    "fallow": "3.42.0",
+    "fallow": "3.58.0",
     "lefthook": "2.3.3",
     "nodemailer": "10.6.1",
     "publint": "0.3.25",
