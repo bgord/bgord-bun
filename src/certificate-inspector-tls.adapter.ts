@@ -26,9 +26,6 @@ export class CertificateInspectorTLSAdapter implements CertificateInspectorPort 
 
             const certificate = socket.getPeerCertificate();
 
-            // Stryker disable next-line ConditionalExpression
-            if (!certificate.valid_to) return settle({ success: false });
-
             // biome-ignore lint: lint/style/noRestrictedGlobals
             const remaining = tools.Timestamp.fromNumber(new Date(certificate.valid_to).getTime()).difference(
               this.deps.Clock.now(),

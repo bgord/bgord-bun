@@ -20,19 +20,20 @@ const twoDaysAgo = Temporal.Instant.fromEpochMilliseconds(Clock.now().ms)
 
 describe("CertificateInspectorTLSAdapter", () => {
   test("success - remaining 30 days", async () => {
+    const socket: any = {
+      authorized: true,
+      once() {
+        return this;
+      },
+      getPeerCertificate() {
+        // biome-ignore lint: lint/style/noRestrictedGlobals
+        return { valid_to: new Date(month).toUTCString().replace("UTC", "GMT") };
+      },
+      end() {},
+      destroy() {},
+    };
+    using destroy = spyOn(socket, "destroy");
     using tlsConnect = spyOn(tls, "connect").mockImplementation((_: any, onSecure: any) => {
-      const socket: any = {
-        authorized: true,
-        once() {
-          return this;
-        },
-        getPeerCertificate() {
-          // biome-ignore lint: lint/style/noRestrictedGlobals
-          return { valid_to: new Date(month).toUTCString().replace("UTC", "GMT") };
-        },
-        end() {},
-        destroy() {},
-      };
       queueMicrotask(onSecure);
       return socket;
     });
@@ -45,6 +46,7 @@ describe("CertificateInspectorTLSAdapter", () => {
       { host: mocks.hostname, port: 443, rejectUnauthorized: false, servername: mocks.hostname },
       expect.any(Function),
     );
+    expect(destroy).toHaveBeenCalledTimes(1);
   });
 
   test("success - expired 2 days ago", async () => {
