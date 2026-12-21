@@ -1,4 +1,4 @@
-import { createMiddleware } from "hono/factory";
+import { defineMiddleware } from "hono/handler";
 import { HTTPException } from "hono/http-exception";
 import type { FileTypeDetectorStrategy } from "./file-type-detector.strategy";
 import { type FileUploaderConfig, FileUploaderMiddleware } from "./file-uploader.middleware";
@@ -15,7 +15,7 @@ export class FileUploaderHonoMiddleware implements MiddlewareHonoPort {
   }
 
   handle() {
-    return createMiddleware(async (c, next) => {
+    return defineMiddleware(async (c, next) => {
       const context = new RequestContextHonoAdapter(c);
 
       const result = await this.middleware.validate(context);

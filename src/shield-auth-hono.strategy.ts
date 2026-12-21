@@ -1,5 +1,5 @@
 import type * as hono from "hono";
-import { createMiddleware } from "hono/factory";
+import { defineMiddleware } from "hono/handler";
 import { HTTPException } from "hono/http-exception";
 import type { AuthSessionReaderPort } from "./auth-session-reader.port";
 import { RequestIdentityError } from "./request-context.port";
@@ -15,7 +15,7 @@ export class ShieldAuthHonoStrategy<User, Session> {
     this.strategy = new ShieldAuthStrategy(deps);
   }
 
-  attach = createMiddleware(async (c: hono.Context, next: hono.Next) => {
+  attach = defineMiddleware(async (c: hono.Context, next: hono.Next) => {
     const context = new RequestContextHonoAdapter(c);
     const auth = await this.strategy.attach(context);
 
@@ -24,14 +24,14 @@ export class ShieldAuthHonoStrategy<User, Session> {
     return next();
   });
 
-  verify = createMiddleware(async (c: hono.Context, next: hono.Next) => {
+  verify = defineMiddleware(async (c: hono.Context, next: hono.Next) => {
     const user = c.get("user");
 
     if (this.strategy.verify(user)) return next();
     throw new HTTPException(401, { message: RequestIdentityError.Rejected });
   });
 
-  reverse = createMiddleware(async (c: hono.Context, next: hono.Next) => {
+  reverse = defineMiddleware(async (c: hono.Context, next: hono.Next) => {
     const user = c.get("user");
 
     if (this.strategy.reverse(user)) return next();

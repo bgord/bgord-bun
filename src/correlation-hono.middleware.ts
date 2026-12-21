@@ -1,4 +1,4 @@
-import { createMiddleware } from "hono/factory";
+import { defineMiddleware } from "hono/handler";
 import { CorrelationMiddleware, type CorrelationMiddlewareDependencies } from "./correlation.middleware";
 import type { CorrelationIdType } from "./correlation-id.vo";
 import { CorrelationStorage } from "./correlation-storage.service";
@@ -15,7 +15,7 @@ export class CorrelationHonoMiddleware implements MiddlewareHonoPort {
   }
 
   handle() {
-    return createMiddleware<{ Variables: CorrelationVariables }>(async (c, next) => {
+    return defineMiddleware<{ Variables: CorrelationVariables }>(async (c, next) => {
       const context = new RequestContextHonoAdapter(c);
 
       const result = this.correlationId.evaluate(context);

@@ -1,4 +1,4 @@
-import { createMiddleware } from "hono/factory";
+import { defineMiddleware } from "hono/handler";
 import type { MiddlewareHonoPort } from "./middleware-hono.port";
 import { RequestContextHonoAdapter } from "./request-context-hono.adapter";
 import { TimingMiddleware, type TimingMiddlewareDependencies } from "./timing.middleware";
@@ -11,7 +11,7 @@ export class TimingHonoMiddleware implements MiddlewareHonoPort {
   }
 
   handle() {
-    return createMiddleware(async (c, next) => {
+    return defineMiddleware(async (c, next) => {
       const context = new RequestContextHonoAdapter(c);
 
       const timing = await this.middleware.measure(context, () => next());
