@@ -1,8 +1,6 @@
-import { createFactory } from "hono/factory";
+import type { Handler } from "hono";
 import type { HandlerHonoPort } from "./handler-hono.port";
 import { SitemapHandler, type SitemapHandlerConfig } from "./sitemap.handler";
-
-const factory = createFactory();
 
 export class SitemapHonoHandler implements HandlerHonoPort {
   private readonly handler: SitemapHandler;
@@ -11,12 +9,14 @@ export class SitemapHonoHandler implements HandlerHonoPort {
     this.handler = new SitemapHandler(config);
   }
 
-  handle() {
-    return factory.createHandlers(async (c) => {
-      const xml = await this.handler.generate();
+  handle(): [Handler] {
+    return [
+      async (c) => {
+        const xml = await this.handler.generate();
 
-      c.header("Content-Type", "application/xml");
-      return c.body(xml, 200);
-    });
+        c.header("Content-Type", "application/xml");
+        return c.body(xml, 200);
+      },
+    ];
   }
 }

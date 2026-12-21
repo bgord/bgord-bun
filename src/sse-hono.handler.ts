@@ -1,5 +1,5 @@
 import type * as tools from "@bgord/tools";
-import { createFactory } from "hono/factory";
+import type { Handler } from "hono";
 import { streamSSE } from "hono/streaming";
 import type { HandlerHonoPort } from "./handler-hono.port";
 import type { HashContentStrategy } from "./hash-content.strategy";
@@ -16,35 +16,35 @@ type Dependencies<Messages extends Message> = {
   HashContent: HashContentStrategy;
 };
 
-const factory = createFactory();
-
 export class SseHonoHandler<Messages extends Message> implements HandlerHonoPort {
   constructor(
     private readonly config: SseHonoHandlerConfig,
     private readonly deps: Dependencies<Messages>,
   ) {}
 
-  handle() {
-    return factory.createHandlers(async (c) => {
-      const context = new RequestContextHonoAdapter(c);
-      const subject = await this.deps.resolver.resolve(context);
+  handle(): [Handler] {
+    return [
+      async (c) => {
+        const context = new RequestContextHonoAdapter(c);
+        const subject = await this.deps.resolver.resolve(context);
 
-      return streamSSE(c, async (stream) => {
-        const send = async <M extends Messages>(message: M) => {
-          await stream.writeSSE({ event: message.name, data: JSON.stringify(message) });
-        };
+        return streamSSE(c, async (stream) => {
+          const send = async <M extends Messages>(message: M) => {
+            await stream.writeSSE({ event: message.name, data: JSON.stringify(message) });
+          };
 
-        const registered = this.deps.registry.register(subject.hex.get(), send);
+          const registered = this.deps.registry.register(subject.hex.get(), send);
 
-        if (!registered) return;
+          if (!registered) return;
 
-        stream.onAbort(() => this.deps.registry.unregister(subject.hex.get(), send));
+          stream.onAbort(() => this.deps.registry.unregister(subject.hex.get(), send));
 
-        while (!(stream.closed || stream.aborted)) {
-          await stream.sleep(this.config.keepalive.ms);
-          await stream.writeSSE({ event: "ping", data: JSON.stringify({ keepalive: true }) });
-        }
-      });
-    });
+          while (!(stream.closed || stream.aborted)) {
+            await stream.sleep(this.config.keepalive.ms);
+            await stream.writeSSE({ event: "ping", data: JSON.stringify({ keepalive: true }) });
+          }
+        });
+      },
+    ];
   }
 }

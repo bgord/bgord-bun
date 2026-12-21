@@ -1,12 +1,10 @@
-import { createFactory } from "hono/factory";
+import type { Handler } from "hono";
 import type { HandlerHonoPort } from "./handler-hono.port";
 import {
   type HealthcheckConfig,
   type HealthcheckDependencies,
   HealthcheckHandler,
 } from "./healthcheck.handler";
-
-const factory = createFactory();
 
 export class HealthcheckHonoHandler implements HandlerHonoPort {
   private readonly handler: HealthcheckHandler;
@@ -15,11 +13,13 @@ export class HealthcheckHonoHandler implements HandlerHonoPort {
     this.handler = new HealthcheckHandler(config, deps);
   }
 
-  handle() {
-    return factory.createHandlers(async () => {
-      const { headers, ...healthcheck } = await this.handler.check();
+  handle(): [Handler] {
+    return [
+      async () => {
+        const { headers, ...healthcheck } = await this.handler.check();
 
-      return Response.json(healthcheck, { status: healthcheck.code, headers });
-    });
+        return Response.json(healthcheck, { status: healthcheck.code, headers });
+      },
+    ];
   }
 }
