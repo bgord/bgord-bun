@@ -32,7 +32,7 @@ export abstract class FileDraft {
 
     return {
       filename: this.filename.get(),
-      content: body as MailerTemplateAttachmentType["content"],
+      content: Buffer.from(await new Response(body).arrayBuffer()),
       contentType: this.mime.toString(),
     };
   }

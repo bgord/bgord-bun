@@ -19,6 +19,16 @@ class AlphabetFile extends FileDraft {
   }
 }
 
+class BinaryFile extends FileDraft {
+  constructor() {
+    super(basename, extension, mime);
+  }
+
+  async create() {
+    return new TextEncoder().encode("abc").buffer;
+  }
+}
+
 describe("FileDraft", () => {
   test("getters", () => {
     const file = new AlphabetFile();
@@ -45,7 +55,15 @@ describe("FileDraft", () => {
     expect(await new AlphabetFile().toAttachment()).toEqual({
       filename: filename.get(),
       contentType: "text/plain",
-      content: "abc",
+      content: Buffer.from("abc"),
+    });
+  });
+
+  test("toAttachment - array buffer", async () => {
+    expect(await new BinaryFile().toAttachment()).toEqual({
+      filename: filename.get(),
+      contentType: "text/plain",
+      content: Buffer.from("abc"),
     });
   });
 });
