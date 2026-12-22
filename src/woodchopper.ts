@@ -115,7 +115,13 @@ export class Woodchopper implements LoggerPort, LoggerStatsProviderPort {
     if (this.state === LoggerState.closed) return;
 
     this.state = LoggerState.closed;
-    this.config.dispatcher.close();
+
+    try {
+      this.config.dispatcher.close();
+    } catch (error) {
+      this.stats.recordDeliveryFailure();
+      this.config.diagnostics?.handle({ kind: "sink", error });
+    }
   }
 
   getStats(): LoggerStatsSnapshot {

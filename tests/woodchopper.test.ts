@@ -578,6 +578,45 @@ describe("Woodchopper", async () => {
     );
   });
 
+  test("close - failure - diagnostics", () => {
+    const sink = new WoodchopperSinkNoop();
+    using _ = spyOn(sink, "close").mockImplementation(mocks.throwIntentionalError);
+    const diagnostics = new WoodchopperDiagnosticsCollecting();
+    const dispatcher = new WoodchopperDispatcherSync(sink);
+    const config = { app, level: LogLevelEnum.info, environment };
+    const woodchopper = new Woodchopper({ ...config, dispatcher, redactor, diagnostics }, deps);
+
+    woodchopper.close();
+
+    expect(woodchopper.getStats()).toEqual({
+      state: LoggerState.closed,
+      accepted: 0,
+      dropped: 0,
+      deliveryFailures: 1,
+    });
+    expect(diagnostics.entries[0]).toMatchObject({
+      kind: "sink",
+      error: { message: mocks.IntentionalError },
+    });
+  });
+
+  test("close - failure - no diagnostics", () => {
+    const sink = new WoodchopperSinkNoop();
+    using _ = spyOn(sink, "close").mockImplementation(mocks.throwIntentionalError);
+    const dispatcher = new WoodchopperDispatcherSync(sink);
+    const config = { app, level: LogLevelEnum.info, environment };
+    const woodchopper = new Woodchopper({ ...config, dispatcher, redactor }, deps);
+
+    woodchopper.close();
+
+    expect(woodchopper.getStats()).toEqual({
+      state: LoggerState.closed,
+      accepted: 0,
+      dropped: 0,
+      deliveryFailures: 1,
+    });
+  });
+
   test("getStats", () => {
     const sink = new WoodchopperSinkNoop();
     const dispatcher = new WoodchopperDispatcherSync(sink);
