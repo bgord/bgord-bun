@@ -22,6 +22,10 @@ export class MailerTemplate {
   ) {}
 
   toJSON() {
-    return { config: this.config, message: this.message, attachments: this.attachments?.length };
+    return {
+      config: this.config,
+      subject: this.message.subject,
+      attachments: this.attachments?.length,
+    };
   }
 }
