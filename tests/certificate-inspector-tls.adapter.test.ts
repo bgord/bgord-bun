@@ -26,7 +26,7 @@ describe("CertificateInspectorTLSAdapter", () => {
         return this;
       },
       getPeerCertificate() {
-        // biome-ignore lint: lint/style/noRestrictedGlobals
+        // eslint-disable-next-line no-restricted-globals
         return { valid_to: new Date(month).toUTCString().replace("UTC", "GMT") };
       },
       end() {},
@@ -57,7 +57,7 @@ describe("CertificateInspectorTLSAdapter", () => {
           return this;
         },
         getPeerCertificate() {
-          // biome-ignore lint: lint/style/noRestrictedGlobals
+          // eslint-disable-next-line no-restricted-globals
           return { valid_to: new Date(twoDaysAgo).toUTCString().replace("UTC", "GMT") };
         },
         end() {},
@@ -110,7 +110,7 @@ describe("CertificateInspectorTLSAdapter", () => {
           return this;
         },
         getPeerCertificate() {
-          // biome-ignore lint: lint/style/noRestrictedGlobals
+          // eslint-disable-next-line no-restricted-globals
           return { valid_to: new Date(month).toUTCString().replace("UTC", "GMT") };
         },
         end() {},

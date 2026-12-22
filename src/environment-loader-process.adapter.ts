@@ -7,7 +7,7 @@ import { StandardSchemaValidator } from "./standard-schema-validator.service";
 
 export class EnvironmentLoaderProcessAdapter<T extends object> implements EnvironmentLoaderPort<T> {
   constructor(
-    private env: NodeJS.ProcessEnv,
+    private readonly env: NodeJS.ProcessEnv,
     private readonly config: EnvironmentLoaderConfig<T>,
   ) {}
 

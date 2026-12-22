@@ -23,7 +23,7 @@ export class LanguageDetectorHeaderStrategy<
         };
       })
       .filter((candidate) => candidate.quality > 0)
-      .sort((first, second) => second.quality - first.quality)
+      .toSorted((first, second) => second.quality - first.quality)
       .map((candidate) => candidate.language);
 
     return incoming.find((language) => languages.isSupported(language)) ?? null;

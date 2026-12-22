@@ -14,7 +14,7 @@ export class ImageBlurAdapter implements ImageBlurPort {
     const final = recipe.output;
 
     const blurred = await Bun.file(recipe.input.get()).image().placeholder();
-    const bytes = Buffer.from(blurred.substring(blurred.indexOf(",") + 1), "base64");
+    const bytes = Buffer.from(blurred.slice(blurred.indexOf(",") + 1), "base64");
 
     await this.deps.AtomicFileWriter.write(final, bytes);
 

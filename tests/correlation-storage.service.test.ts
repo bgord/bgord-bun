@@ -35,7 +35,7 @@ describe("CorrelationStorage", () => {
   });
 
   test("global symbol", () => {
-    // @ts-expect-error
+    // @ts-expect-error Unique symbol comparison
     expect(CorrelationStorage.GLOBAL_KEY).toEqual(Symbol.for("bgord.CorrelationStorage"));
   });
 });

@@ -9,7 +9,7 @@ export class EnvironmentLoaderWithMemoAdapter<T extends object> implements Envir
 
   async load(): Promise<Readonly<EnvironmentResultType<T>>> {
     if (this.memoized === null) {
-      this.memoized = this.config.inner.load().catch((error) => {
+      this.memoized = this.config.inner.load().catch((error: unknown) => {
         this.memoized = null;
 
         throw error;

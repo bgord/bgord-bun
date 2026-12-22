@@ -20,7 +20,7 @@ export class FileUploaderHonoMiddleware implements MiddlewareHonoPort {
 
       const result = await this.middleware.validate(context);
 
-      if (result.valid === false) throw new HTTPException(400, { message: result.error });
+      if (!result.valid) throw new HTTPException(400, { message: result.error });
       return next();
     });
   }

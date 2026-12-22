@@ -1,6 +1,6 @@
 import type { HasRequestHeader } from "./request-context.port";
-import type { SubjectSegmentType } from "./subject-segment-request.strategy";
 import {
+  type SubjectSegmentType,
   SubjectSegmentRequestEmpty,
   type SubjectSegmentRequestStrategy,
 } from "./subject-segment-request.strategy";

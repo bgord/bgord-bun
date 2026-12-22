@@ -39,7 +39,7 @@ describe("ApiVersionHonoMiddleware", async () => {
 
     expect(second.status).toEqual(200);
     expect(second.headers.get(ApiVersionMiddleware.HEADER_NAME)).toEqual(mocks.version);
-    expect(buildInfoRepositoryGet).toBeCalledTimes(1);
+    expect(buildInfoRepositoryGet).toHaveBeenCalledTimes(1);
     expect(cacheRepositoryGet).toHaveBeenCalledWith(subject);
 
     await CacheRepository.flush();

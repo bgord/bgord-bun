@@ -11,7 +11,7 @@ export class TimekeeperGoogleAdapter implements TimekeeperPort {
       const date = response.headers.get("Date");
 
       if (!date) return null;
-      // biome-ignore lint: lint/style/noRestrictedGlobals
+      // eslint-disable-next-line no-restricted-globals
       return tools.Timestamp.fromNumber(new Date(date).getTime());
     } catch {
       return null;

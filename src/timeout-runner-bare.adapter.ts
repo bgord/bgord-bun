@@ -13,7 +13,7 @@ export class TimeoutRunnerBareAdapter implements TimeoutRunnerPort {
           clearTimeout(canceller);
           resolve(value);
         },
-        (error) => {
+        (error: unknown) => {
           clearTimeout(canceller);
           reject(error);
         },

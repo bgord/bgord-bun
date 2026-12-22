@@ -35,7 +35,7 @@ describe("StandardSchemaValidator", () => {
       "~standard": {
         version: 1 as const,
         vendor: "test",
-        // biome-ignore lint: lint/suspicious/noThenProperty
+        // eslint-disable-next-line unicorn/no-thenable
         validate: () => ({ then: () => {}, value: { name } }) as never,
       },
     };

@@ -7,7 +7,7 @@ import { StandardSchemaValidator } from "./standard-schema-validator.service";
 
 export class EnvironmentLoaderProcessSafeAdapter<T extends object> implements EnvironmentLoaderPort<T> {
   constructor(
-    private env: NodeJS.ProcessEnv,
+    private readonly env: NodeJS.ProcessEnv,
     private readonly config: EnvironmentLoaderConfig<T>,
   ) {}
 
@@ -19,6 +19,6 @@ export class EnvironmentLoaderProcessSafeAdapter<T extends object> implements En
       delete process.env[key];
     }
 
-    return Object.freeze(Object.assign({}, parsed, { type: this.config.type }));
+    return Object.freeze({ ...parsed, type: this.config.type });
   }
 }

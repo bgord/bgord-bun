@@ -8,7 +8,6 @@ export const CorrelationStorageError = { Missing: "correlation.storage.missing" 
 export class CorrelationStorage {
   static readonly GLOBAL_KEY = Symbol.for("bgord.CorrelationStorage");
 
-  // biome-ignore lint: lint/suspicious/noAssignInExpressions
   private static readonly als: AsyncLocalStorage<CorrelationContext> = ((globalThis as any)[
     this.GLOBAL_KEY
   ] ??= new AsyncLocalStorage<CorrelationContext>());

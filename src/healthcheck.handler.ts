@@ -122,6 +122,7 @@ export class HealthcheckHandler {
       (result) => result.outcome.outcome === PrerequisiteVerificationOutcome.undetermined,
     );
 
+    // eslint-disable-next-line no-nested-ternary
     const status = hasFailure
       ? HealthcheckStatusEnum.unhealthy
       : hasUndetermined

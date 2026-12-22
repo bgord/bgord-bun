@@ -9,7 +9,7 @@ export class CryptoKeyProviderWithMemoAdapter implements CryptoKeyProviderPort {
 
   async get(): Promise<CryptoKey> {
     if (this.memoized === null) {
-      this.memoized = this.config.inner.get().catch((error) => {
+      this.memoized = this.config.inner.get().catch((error: unknown) => {
         this.memoized = null;
 
         throw error;

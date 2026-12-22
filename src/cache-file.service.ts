@@ -15,7 +15,7 @@ export const CacheFileMustRevalidate: CacheFileHandler = {
       headers: new Headers({
         ETag: options.etag.get(),
         "Cache-Control": "private, max-age=0, must-revalidate",
-        // biome-ignore lint: lint/style/noRestrictedGlobals
+        // eslint-disable-next-line no-restricted-globals
         "Last-Modified": new Date(options.lastModified.ms).toUTCString(),
         Vary: "Authorization, Cookie",
         ...overrides,
@@ -29,7 +29,7 @@ export const CacheFileMustRevalidate: CacheFileHandler = {
       "Cache-Control": "private, max-age=0, must-revalidate",
       ETag: options.etag.get(),
       "Content-Length": options.size.toBytes().toString(),
-      // biome-ignore lint: lint/style/noRestrictedGlobals
+      // eslint-disable-next-line no-restricted-globals
       "Last-Modified": new Date(options.lastModified.ms).toUTCString(),
       Vary: "Authorization, Cookie",
       ...overrides,

@@ -54,7 +54,18 @@ export class SecurityCountermeasureBanStrategy implements SecurityCountermeasure
     });
 
     await this.deps.EventStore.save([
-      event(SecurityViolationDetectedEvent, "security", { action: action.kind, ...context }, this.deps),
+      event(
+        SecurityViolationDetectedEvent,
+        "security",
+        {
+          action: action.kind,
+          rule: context.rule,
+          countermeasure: context.countermeasure,
+          client: context.client,
+          userId: context.userId,
+        },
+        this.deps,
+      ),
     ]);
 
     return action;

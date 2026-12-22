@@ -5,6 +5,7 @@ import { EncryptionKeyValue } from "../src/encryption-key-value.vo";
 
 const HEX = v.parse(
   EncryptionKeyValue,
+  // eslint-disable-next-line no-useless-concat
   "000102030405060708090a0b0c0d0e0f" + "000102030405060708090a0b0c0d0e0f",
 );
 

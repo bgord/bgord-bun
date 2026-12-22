@@ -24,7 +24,7 @@ export class CertificateInspectorTLSAdapter implements CertificateInspectorPort 
 
             const certificate = socket.getPeerCertificate();
 
-            // biome-ignore lint: lint/style/noRestrictedGlobals
+            // eslint-disable-next-line no-restricted-globals
             const remaining = tools.Timestamp.fromNumber(new Date(certificate.valid_to).getTime()).difference(
               this.deps.Clock.now(),
             );

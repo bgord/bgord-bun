@@ -5,6 +5,7 @@ import { EncryptionKey } from "../src/encryption-key.vo";
 
 const hex = v.parse(
   EncryptionKeyValue,
+  // eslint-disable-next-line no-useless-concat
   "a1b2c3d4e5f60718293a4b5c6d7e8f90a" + "1b2c3d4e5f60718293a4b5c6d7e8f90",
 );
 const anotherHex = v.parse(

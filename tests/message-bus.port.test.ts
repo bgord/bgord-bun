@@ -11,7 +11,7 @@ describe("MessageBusPort", () => {
 
     const narrowed: MessageBusPort<mocks.MessageType> = bus;
 
-    expect<unknown>(narrowed).toBe(bus);
+    expect(narrowed).toBe(bus);
   });
 
   test("variance - message outside union", () => {
@@ -20,7 +20,7 @@ describe("MessageBusPort", () => {
     // @ts-expect-error AnotherMessageType is not in the bus's union
     const widened: MessageBusPort<mocks.MessageType | mocks.AnotherMessageType> = bus;
 
-    expect<unknown>(widened).toBe(bus);
+    expect(widened).toBe(bus);
   });
 
   test("variance - EventBusPort - message outside union", () => {
@@ -29,7 +29,7 @@ describe("MessageBusPort", () => {
     // @ts-expect-error AnotherMessageType is not in the bus's union
     const widened: EventBusPort<mocks.MessageType | mocks.AnotherMessageType> = EventBus;
 
-    expect<unknown>(widened).toBe(EventBus);
+    expect(widened).toBe(EventBus);
   });
 
   test("variance - CommandBusPort - message outside union", () => {
@@ -39,7 +39,7 @@ describe("MessageBusPort", () => {
     // @ts-expect-error AnotherMessageType is not in the bus's union
     const widened: CommandBusPort<mocks.MessageType | mocks.AnotherMessageType> = CommandBus;
 
-    expect<unknown>(widened).toBe(CommandBus);
+    expect(widened).toBe(CommandBus);
   });
 
   test("variance - adapter - message outside union", () => {
@@ -48,6 +48,6 @@ describe("MessageBusPort", () => {
     // @ts-expect-error AnotherMessageType is not in the bus's union
     const widened: MessageBusPort<mocks.MessageType | mocks.AnotherMessageType> = bus;
 
-    expect<unknown>(widened).toBe(bus);
+    expect(widened).toBe(bus);
   });
 });

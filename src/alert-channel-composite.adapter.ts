@@ -26,6 +26,6 @@ export class AlertChannelCompositeAdapter implements AlertChannelPort {
   async verify(): Promise<boolean> {
     const checks = await Promise.allSettled(this.channels.map((channel) => channel.verify()));
 
-    return checks.every((result) => result.status === "fulfilled" && result.value === true);
+    return checks.every((result) => result.status === "fulfilled" && result.value);
   }
 }

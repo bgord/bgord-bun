@@ -11,7 +11,7 @@ export class WoodchopperDiagnosticsConsoleError implements WoodchopperDiagnostic
   handle(diagnostic: WoodchopperDiagnosticType): void {
     const output = { ...diagnostic, error: tools.ErrorNormalizer.normalize(diagnostic.error) };
 
-    // biome-ignore lint: lint/suspicious/noConsole
+    // eslint-disable-next-line no-console
     console.error(this.redactor ? this.redactor.redact(output) : output);
   }
 }

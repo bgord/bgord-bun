@@ -14,7 +14,7 @@ describe("EventStorePort", () => {
 
     const narrowed: EventStorePort<HourHasPassed> = EventStore;
 
-    expect<unknown>(narrowed).toBe(EventStore);
+    expect(narrowed).toBe(EventStore);
   });
 
   test("variance - event outside union", () => {
@@ -23,7 +23,7 @@ describe("EventStorePort", () => {
     // @ts-expect-error MinuteHasPassed is not in the store's union
     const widened: EventStorePort<HourHasPassed | MinuteHasPassed> = EventStore;
 
-    expect<unknown>(widened).toBe(EventStore);
+    expect(widened).toBe(EventStore);
   });
 
   test("variance - adapter - event outside union", () => {
@@ -32,6 +32,6 @@ describe("EventStorePort", () => {
     // @ts-expect-error MinuteHasPassed is not in the store's union
     const widened: EventStorePort<HourHasPassed | MinuteHasPassed> = EventStore;
 
-    expect<unknown>(widened).toBe(EventStore);
+    expect(widened).toBe(EventStore);
   });
 });

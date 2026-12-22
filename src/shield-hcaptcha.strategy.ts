@@ -18,7 +18,9 @@ export class ShieldHcaptchaStrategy {
       const form = await context.request.form();
       const json = await context.request.json();
 
-      const fromForm = form.get(ShieldHcaptchaStrategyField)?.toString();
+      const field = form.get(ShieldHcaptchaStrategyField);
+
+      const fromForm = typeof field === "string" ? field : undefined;
       const fromJson = json[ShieldHcaptchaStrategyField];
 
       const token = fromForm ?? (typeof fromJson === "string" ? fromJson : undefined);

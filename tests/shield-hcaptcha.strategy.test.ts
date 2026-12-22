@@ -74,6 +74,19 @@ describe("ShieldHcaptchaStrategy", () => {
     expect(hcaptchaVerify).not.toHaveBeenCalled();
   });
 
+  test("failure - non-string form token", async () => {
+    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({
+      success: true,
+      hostname: ShieldHcaptchaLocalHonoStrategy["HOSTNAME_LOCAL"],
+    });
+    const form = new FormData();
+    form.set(ShieldHcaptchaStrategyField, new File([INVALID_TOKEN], "token.txt"));
+    const context = new RequestContextBuilder().withForm(form).build();
+
+    expect(await strategy.evaluate(context)).toEqual(false);
+    expect(hcaptchaVerify).not.toHaveBeenCalled();
+  });
+
   test("failure - missing token", async () => {
     using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({ success: false });
     const context = new RequestContextBuilder().withForm(new FormData()).build();

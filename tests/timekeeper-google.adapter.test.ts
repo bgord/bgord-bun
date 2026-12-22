@@ -4,7 +4,7 @@ import * as mocks from "./mocks";
 
 const adapter = new TimekeeperGoogleAdapter();
 
-// biome-ignore lint: lint/style/noRestrictedGlobals
+// eslint-disable-next-line no-restricted-globals
 const date = new Date(mocks.TIME_ZERO.ms).toUTCString().replace("UTC", "GMT");
 
 describe("TimekeeperGoogleAdapter", () => {

@@ -395,9 +395,9 @@ export async function turn() {
 
 export const user = {
   id: userId,
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   createdAt: new Date(),
-  // biome-ignore lint: lint/suspicious/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   updatedAt: new Date(),
   email: "a@b.c",
   emailVerified: true,
@@ -407,12 +407,12 @@ export const user = {
 
 export const session = {
   id: "session-1",
-  // biome-ignore lint: lint/suspicious/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   createdAt: new Date(),
-  // biome-ignore lint: lint/suspicious/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   updatedAt: new Date(),
   userId: "user-1",
-  // biome-ignore lint: lint/suspicious/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   expiresAt: new Date(),
   token: "token",
   ipAddress: null,

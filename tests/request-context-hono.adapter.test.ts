@@ -233,7 +233,7 @@ describe("RequestContextHonoAdapter", () => {
     const app = new Hono<Config>().get(
       "/test",
       async (context, next) => {
-        // @ts-expect-error
+        // @ts-expect-error Does not match the Config user
         context.set("user", { id: mocks.user.id });
         await next();
       },
@@ -249,7 +249,7 @@ describe("RequestContextHonoAdapter", () => {
     const app = new Hono<Config>().get(
       "/test",
       async (context, next) => {
-        // @ts-expect-error
+        // @ts-expect-error Does not match the Config user
         context.set("user", { id: mocks.user.id });
         await next();
       },
@@ -266,7 +266,7 @@ describe("RequestContextHonoAdapter", () => {
     const app = new Hono<Config>().get(
       "/test",
       async (context, next) => {
-        // @ts-expect-error
+        // @ts-expect-error Does not match the Config user
         context.set("user", null);
         await next();
       },

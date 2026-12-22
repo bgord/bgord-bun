@@ -32,7 +32,9 @@ export class ShieldRecaptchaStrategy {
       const form = await context.request.form();
       const json = await context.request.json();
 
-      const fromForm = form.get(ShieldRecaptchaStrategyField)?.toString();
+      const field = form.get(ShieldRecaptchaStrategyField);
+
+      const fromForm = typeof field === "string" ? field : undefined;
       const fromJson = json[ShieldRecaptchaStrategyField];
 
       const token = fromForm ?? (typeof fromJson === "string" ? fromJson : undefined);

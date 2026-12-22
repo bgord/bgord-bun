@@ -8,7 +8,7 @@ export class RequestContextBuilder {
   private path = "/";
   private method = "";
   private url = "/";
-  private headers = new Headers();
+  private readonly headers = new Headers();
   private rawHeaders: Record<string, string> = {};
   private queries: Record<string, Array<string>> = {};
   private params: Record<string, string> = {};
@@ -20,10 +20,10 @@ export class RequestContextBuilder {
   private ip: string | undefined = undefined;
   private remoteIp: string | undefined = undefined;
   private ua: string | undefined = undefined;
-  private weakETag: tools.WeakETag | null = null;
-  private etag: tools.ETag | null = null;
-  private timeZoneOffset: tools.Duration = Duration.ZERO;
-  private language: tools.LanguageType = "en";
+  private readonly weakETag: tools.WeakETag | null = null;
+  private readonly etag: tools.ETag | null = null;
+  private readonly timeZoneOffset: tools.Duration = Duration.ZERO;
+  private readonly language: tools.LanguageType = "en";
 
   withPath(path: string) {
     this.path = path;

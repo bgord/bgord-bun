@@ -7,7 +7,7 @@ export class MarkdownGeneratorAdapter implements MarkdownGeneratorPort {
   generate(template: string): string {
     const html = Bun.markdown.html(template, { tagFilter: true, noHtmlBlocks: true, noHtmlSpans: true });
 
-    return html.replace(/ href="([^"]*)"/g, (attribute, url: string) => {
+    return html.replaceAll(/ href="([^"]*)"/g, (attribute, url: string) => {
       const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(url)?.[1]?.toLowerCase();
 
       if (scheme === undefined || MarkdownGeneratorAdapter.ALLOWED_SCHEMES.includes(scheme)) return attribute;

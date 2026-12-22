@@ -17,7 +17,7 @@ export class EventUpcasterChainAdapter implements EventUpcasterPort {
     this.upcasters = Object.fromEntries(
       Object.entries(config).map(([name, chain]) => [
         name,
-        [...chain].sort((a, b) => a.config.fromVersion - b.config.fromVersion),
+        chain.toSorted((a, b) => a.config.fromVersion - b.config.fromVersion),
       ]),
     );
 

@@ -31,7 +31,7 @@ describe("ApiVersionMiddleware", async () => {
     expect(cacheRepositoryGet).toHaveBeenCalledWith(subject);
 
     expect(await middleware.evaluate()).toEqual(v.parse(BuildInfo.entries.version, mocks.version));
-    expect(buildInfoRepositoryGet).toBeCalledTimes(1);
+    expect(buildInfoRepositoryGet).toHaveBeenCalledTimes(1);
     expect(cacheRepositoryGet).toHaveBeenCalledWith(subject);
 
     await CacheRepository.flush();

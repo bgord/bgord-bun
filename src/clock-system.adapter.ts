@@ -3,7 +3,7 @@ import type { ClockPort } from "./clock.port";
 
 export class ClockSystemAdapter implements ClockPort {
   now(): tools.Timestamp {
-    // biome-ignore lint: lint/style/noRestrictedGlobals
+    // eslint-disable-next-line no-restricted-globals
     return tools.Timestamp.fromNumber(Date.now());
   }
 }

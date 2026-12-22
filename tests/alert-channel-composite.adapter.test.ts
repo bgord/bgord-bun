@@ -60,9 +60,12 @@ describe("AlertChannelCompositeAdapter", () => {
 
     const error = await new AlertChannelCompositeAdapter([failing, failing])
       .send(cases.send.input)
-      .catch((error) => error);
+      .catch((error: unknown) => error);
 
-    expect(error.errors).toEqual([new Error(mocks.IntentionalError), new Error(mocks.IntentionalError)]);
+    expect((error as AggregateError).errors).toEqual([
+      new Error(mocks.IntentionalError),
+      new Error(mocks.IntentionalError),
+    ]);
   });
 
   test(cases.verify.name, async () => {

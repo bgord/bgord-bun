@@ -3,7 +3,7 @@ import type * as tools from "@bgord/tools";
 import type { FileReaderTextPort } from "./file-reader-text.port";
 
 export class FileReaderTextForgivingAdapter implements FileReaderTextPort {
-  constructor(private readonly fallback: string = "") {}
+  constructor(private readonly fallback = "") {}
 
   async read(path: tools.FilePathRelative | tools.FilePathAbsolute | string): Promise<string> {
     try {

@@ -20,7 +20,7 @@ describe("RateLimiter", () => {
     const second = rateLimiter.verify(currentTimestampMs.add(duration).subtract(tools.Duration.MIN));
 
     expect(second.allowed).toEqual(false);
-    // @ts-expect-error
+    // @ts-expect-error Result is not narrowed
     expect(second.remaining).toEqual(tools.Duration.MIN);
   });
 
@@ -101,7 +101,7 @@ describe("RateLimiter", () => {
     const result = rateLimiter.verify(tools.Timestamp.fromNumber(1600));
 
     expect(result.allowed).toEqual(false);
-    // @ts-expect-error
+    // @ts-expect-error Result is not narrowed
     expect(result.remaining).toEqual(tools.Duration.Ms(900));
   });
 

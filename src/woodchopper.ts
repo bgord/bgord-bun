@@ -73,7 +73,7 @@ export class Woodchopper implements LoggerPort, LoggerStatsProviderPort {
     let withInjectedFields: LoggerEntry;
     try {
       withInjectedFields = {
-        // biome-ignore lint: lint/style/noRestrictedGlobals
+        // eslint-disable-next-line no-restricted-globals
         timestamp: new Date(this.deps.Clock.now().ms).toISOString(),
         level,
         app: this.config.app,

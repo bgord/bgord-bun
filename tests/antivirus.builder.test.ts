@@ -35,9 +35,12 @@ describe("AntivirusBuilder", () => {
   });
 
   test("build - with semaphore", async () => {
+    using semaphoreRun = spyOn(semaphore, "run");
     const antivirus = AntivirusBuilder.of(inner).withSemaphore({ semaphore }).build();
 
     await antivirus.scan(mocks.cleanFile);
+
+    expect(semaphoreRun).toHaveBeenCalledTimes(1);
   });
 
   test("build - all", async () => {

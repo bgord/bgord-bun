@@ -90,6 +90,18 @@ describe("ShieldRecaptchaStrategy", () => {
     expect(globalFetch).not.toHaveBeenCalled();
   });
 
+  test("failure - non-string form token", async () => {
+    using globalFetch = spyOn(global, "fetch").mockResolvedValue(
+      Response.json({ success: true, score: 0.9, hostname: HOSTNAME }),
+    );
+    const form = new FormData();
+    form.set(ShieldRecaptchaStrategyField, new File([VALID_TOKEN], "token.txt"));
+    const context = new RequestContextBuilder().withForm(form).build();
+
+    expect(await strategy.evaluate(context)).toEqual(false);
+    expect(globalFetch).not.toHaveBeenCalled();
+  });
+
   test("failure - missing token", async () => {
     using globalFetch = spyOn(global, "fetch").mockResolvedValue(
       Response.json({ success: true, score: 0.9, hostname: HOSTNAME }),
