@@ -1,10 +1,11 @@
 // [BUN DEPENDENCY]
 import * as tools from "@bgord/tools";
 import type { LoggerPort } from "./logger.port";
+import type { SleeperPort } from "./sleeper.port";
 
 export type ServerType = ReturnType<typeof Bun.serve>;
 
-type Dependencies = { Logger: LoggerPort };
+type Dependencies = { Logger: LoggerPort; Sleeper: SleeperPort };
 type Config = {
   cleanup: () => Promise<void> | void;
   exit?: (code: number) => never;
@@ -47,7 +48,7 @@ export class GracefulShutdown {
   // Open streams (SSE) never finish on their own, so a graceful stop is closed by force after the grace
   private async stop(server: ServerType) {
     const grace = this.config.grace ?? GracefulShutdown.DEFAULT_GRACE;
-    const outcome = await Promise.race([server.stop(), Bun.sleep(grace.ms).then(() => "exceeded")]);
+    const outcome = await Promise.race([server.stop(), this.deps.Sleeper.wait(grace).then(() => "exceeded")]);
 
     if (outcome !== "exceeded") return;
 

@@ -2,10 +2,13 @@ import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { GracefulShutdown, type ServerType } from "../src/graceful-shutdown.service";
 import { LoggerNoopAdapter } from "../src/logger-noop.adapter";
+import { SleeperNoopAdapter } from "../src/sleeper-noop.adapter";
+import { SleeperSystemAdapter } from "../src/sleeper-system.adapter";
 import * as mocks from "./mocks";
 
 const Logger = new LoggerNoopAdapter();
-const deps = { Logger };
+const Sleeper = new SleeperNoopAdapter();
+const deps = { Logger, Sleeper };
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -33,6 +36,7 @@ describe("GracefulShutdown", () => {
 
   test("handles SIGTERM correctly", async () => {
     using loggerInfo = spyOn(Logger, "info");
+    using sleeperWait = spyOn(Sleeper, "wait");
     const { server, gs, exitCalls } = setup();
 
     gs.applyTo(server);
@@ -40,6 +44,7 @@ describe("GracefulShutdown", () => {
     await tick();
 
     expect(server.stop).toHaveBeenCalled();
+    expect(sleeperWait).toHaveBeenCalledWith(tools.Duration.Seconds(5));
     expect(exitCalls[0]).toEqual(0);
     expect(loggerInfo).toHaveBeenCalledWith({
       message: "SIGTERM received",
@@ -211,11 +216,13 @@ describe("GracefulShutdown", () => {
       force ? Promise.resolve() : new Promise(() => {}),
     );
     using loggerWarn = spyOn(Logger, "warn");
+    using sleeperWait = spyOn(Sleeper, "wait");
     new GracefulShutdown(deps, { cleanup: tools.noop, exit, grace: tools.Duration.Ms(1) }).applyTo(server);
 
     process.emit("SIGTERM");
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    await tick();
 
+    expect(sleeperWait).toHaveBeenCalledWith(tools.Duration.Ms(1));
     expect(serverStop).toHaveBeenNthCalledWith(1);
     expect(serverStop).toHaveBeenNthCalledWith(2, true);
     expect(exitCalls).toEqual([0]);
@@ -231,7 +238,9 @@ describe("GracefulShutdown", () => {
     const cleanup = jest.fn(() => {
       order.push("cleanup");
     });
-    const { server, gs } = setup(cleanup);
+    const server = { stop: jest.fn() } as unknown as ServerType;
+    const exit = (() => undefined) as unknown as (code: number) => never;
+    const gs = new GracefulShutdown({ Logger, Sleeper: new SleeperSystemAdapter() }, { cleanup, exit });
     using _ = spyOn(server, "stop").mockImplementation(async () => {
       await tick();
       order.push("stop");
@@ -272,7 +281,7 @@ describe("GracefulShutdown", () => {
     using loggerError = spyOn(ownLogger, "error");
     const server = { stop: jest.fn() } as unknown as ServerType;
     const exit = (() => undefined) as unknown as (code: number) => never;
-    new GracefulShutdown({ Logger: ownLogger }, { cleanup: tools.noop, exit }).applyTo(server);
+    new GracefulShutdown({ Logger: ownLogger, Sleeper }, { cleanup: tools.noop, exit }).applyTo(server);
 
     process.emit("uncaughtException", new Error(mocks.IntentionalError));
     process.emit("uncaughtException", new Error(mocks.IntentionalError));
