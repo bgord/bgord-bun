@@ -18,14 +18,12 @@ export class BetterAuthLogger {
           message,
           metadata: { params },
         } as const;
+        const error = params.find((param) => param instanceof Error);
 
         if (level === "error") {
-          this.deps.Logger.error({
-            ...entry,
-            error: params.find((param) => param instanceof Error) ?? new Error(message),
-          });
+          this.deps.Logger.error({ ...entry, error: error ?? new Error(message) });
         } else if (level === "warn") {
-          this.deps.Logger.warn(entry);
+          this.deps.Logger.warn({ ...entry, error });
         } else if (level === "debug") {
           this.deps.Logger.debug(entry);
         } else {
