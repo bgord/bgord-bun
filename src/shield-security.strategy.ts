@@ -18,6 +18,8 @@ export class ShieldSecurityStrategy {
   async evaluate(
     context: RequestContext & HasIdentityIp & HasIdentityUa & HasIdentityUserId,
   ): Promise<SecurityAction | null> {
+    let outcome: SecurityAction | null = null;
+
     for (const policy of this.policies) {
       const violation = await policy.rule.isViolated(context);
 
@@ -30,9 +32,11 @@ export class ShieldSecurityStrategy {
         context.identity.userId(),
       );
 
-      return await policy.countermeasure.execute(securityContext);
+      outcome = await policy.countermeasure.execute(securityContext);
+
+      if (outcome.kind !== "allow") return outcome;
     }
 
-    return null;
+    return outcome;
   }
 }

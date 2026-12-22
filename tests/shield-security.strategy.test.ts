@@ -11,6 +11,7 @@ import type { SecurityViolationDetectedEventType } from "../src/modules/system/e
 import { SecurityCountermeasureBanStrategy } from "../src/security-countermeasure-ban.strategy";
 import { SecurityCountermeasureMirageStrategy } from "../src/security-countermeasure-mirage.strategy";
 import { SecurityCountermeasureNoopStrategy } from "../src/security-countermeasure-noop.strategy";
+import { SecurityCountermeasureReportStrategy } from "../src/security-countermeasure-report.strategy";
 import { SecurityCountermeasureTarpitStrategy } from "../src/security-countermeasure-tarpit.strategy";
 import { SecurityPolicy } from "../src/security-policy.vo";
 import { SecurityRuleFailStrategy } from "../src/security-rule-fail.strategy";
@@ -49,6 +50,39 @@ describe("ShieldSecurityStrategy", () => {
 
     expect(await strategy.evaluate(context)).toEqual({ kind: "allow" });
     expect(loggerInfo).not.toHaveBeenCalled();
+  });
+
+  test("allow - all violated policies are executed", async () => {
+    using loggerInfo = spyOn(Logger, "info");
+    const report = new SecurityCountermeasureReportStrategy(deps);
+    const strategy = new ShieldSecurityStrategy([
+      new SecurityPolicy(fail, report),
+      new SecurityPolicy(fail, report),
+    ]);
+
+    await CorrelationStorage.run(mocks.correlationId, async () => {
+      expect(await strategy.evaluate(context)).toEqual({ kind: "allow" });
+      expect(loggerInfo).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  test("allow - does not skip a later deny", async () => {
+    const EventStore = new EventStoreCollectingAdapter<SecurityViolationDetectedEventType>();
+    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
+    const report = new SecurityCountermeasureReportStrategy(deps);
+    const ban = new SecurityCountermeasureBanStrategy({ ...deps, EventStore, IdProvider });
+    const strategy = new ShieldSecurityStrategy([
+      new SecurityPolicy(fail, report),
+      new SecurityPolicy(fail, ban),
+    ]);
+
+    await CorrelationStorage.run(mocks.correlationId, async () => {
+      expect(await strategy.evaluate(context)).toEqual({
+        kind: "deny",
+        reason: "security.countermeasure.ban.strategy.executed",
+        response: { status: 403 },
+      });
+    });
   });
 
   test("deny", async () => {
