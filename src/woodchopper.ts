@@ -63,7 +63,9 @@ export class Woodchopper implements LoggerPort, LoggerStatsProviderPort {
     let withNormalization: LoggerEntryBare | LoggerEntryBareWithError;
     try {
       withNormalization =
-        "error" in entry ? { ...entry, error: tools.ErrorNormalizer.normalize(entry.error) } : entry;
+        "error" in entry && entry.error !== undefined
+          ? { ...entry, error: tools.ErrorNormalizer.normalize(entry.error) }
+          : entry;
     } catch (error) {
       this.stats.recordDropped();
       this.stats.recordDeliveryFailure();

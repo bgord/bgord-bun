@@ -106,6 +106,17 @@ describe("Woodchopper", async () => {
     });
   });
 
+  test("error - undefined", () => {
+    const sink = new WoodchopperSinkCollecting();
+    const dispatcher = new WoodchopperDispatcherSync(sink);
+    const config = { app, level: LogLevelEnum.error, environment };
+    const woodchopper = new Woodchopper({ ...config, dispatcher, redactor }, deps);
+
+    woodchopper.error({ ...entry, error: undefined });
+
+    expect(sink.entries[0]).toEqual({ ...config, ...entry, timestamp: mocks.TIME_ZERO_PLAIN_DATE_TIME });
+  });
+
   test("warn - no error", () => {
     const sink = new WoodchopperSinkCollecting();
     const dispatcher = new WoodchopperDispatcherSync(sink);
