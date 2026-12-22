@@ -39,6 +39,20 @@ describe("SecurityRuleBaitRoutesStrategy", () => {
     expect(await rule.isViolated(context)).toEqual(true);
   });
 
+  test("isViolated - true - uppercase route", async () => {
+    const rule = new SecurityRuleBaitRoutesStrategy(["/WP-Admin"]);
+    const context = new RequestContextBuilder().withPath("/wp-admin").build();
+
+    expect(await rule.isViolated(context)).toEqual(true);
+  });
+
+  test("isViolated - true - route with a trailing slash", async () => {
+    const rule = new SecurityRuleBaitRoutesStrategy(["/wp-admin/"]);
+    const context = new RequestContextBuilder().withPath("/wp-admin").build();
+
+    expect(await rule.isViolated(context)).toEqual(true);
+  });
+
   test("name", () => {
     expect(rule.name).toEqual(v.parse(SecurityRuleName, "bait_routes"));
   });

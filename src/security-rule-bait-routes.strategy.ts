@@ -4,10 +4,18 @@ import { SecurityRuleName, type SecurityRuleNameType } from "./security-rule-nam
 import type { SecurityRuleStrategy } from "./security-rule.strategy";
 
 export class SecurityRuleBaitRoutesStrategy implements SecurityRuleStrategy {
-  constructor(private readonly routes: ReadonlyArray<string>) {}
+  private readonly routes: ReadonlyArray<string>;
+
+  constructor(routes: ReadonlyArray<string>) {
+    this.routes = routes.map((route) => this.normalize(route));
+  }
 
   async isViolated(context: HasRequestPath): Promise<boolean> {
-    return this.routes.includes(context.request.path.toLowerCase().replace(/\/+$/, ""));
+    return this.routes.includes(this.normalize(context.request.path));
+  }
+
+  private normalize(path: string): string {
+    return path.toLowerCase().replace(/\/+$/, "");
   }
 
   get name(): SecurityRuleNameType {
