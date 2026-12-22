@@ -4,6 +4,7 @@ import {
   type WebPageFetcherOptions,
   type WebPageFetcherPort,
 } from "./web-page-fetcher.port";
+import { WebPageResponse } from "./web-page-response.service";
 
 export type WebPageFetcherWithSizeLimitAdapterDependencies = { inner: WebPageFetcherPort };
 export type WebPageFetcherWithSizeLimitAdapterConfig = { max: tools.Size };
@@ -37,6 +38,6 @@ export class WebPageFetcherWithSizeLimitAdapter implements WebPageFetcherPort {
       }),
     );
 
-    return new Response(body, response);
+    return WebPageResponse.from(response, body);
   }
 }

@@ -47,6 +47,17 @@ describe("WebPageFetcherWithSizeLimitAdapter", () => {
     await expect(async () => response.text()).toThrow("web.page.fetcher.too.large");
   });
 
+  test("fetch - keeps the final url", async () => {
+    const redirected = new Response("abc");
+    using _ = spyOn(redirected, "url", "get").mockReturnValue("https://example.com/final");
+    const inner = new WebPageFetcherNoopAdapter(redirected);
+    const adapter = new WebPageFetcherWithSizeLimitAdapter(config, { inner });
+
+    const response = await adapter.fetch(mocks.hostname);
+
+    expect(response.url).toEqual("https://example.com/final");
+  });
+
   test("fetch - headers", async () => {
     const inner = new WebPageFetcherNoopAdapter(new Response(null, { status: 304 }));
     const adapter = new WebPageFetcherWithSizeLimitAdapter(config, { inner });

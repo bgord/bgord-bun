@@ -624,6 +624,7 @@ export * from "./web-page-fetcher-bare.adapter";
 export * from "./web-page-fetcher-noop.adapter";
 export * from "./web-page-fetcher-with-size-limit.adapter";
 export * from "./web-page-fetcher-with-timeout.adapter";
+export * from "./web-page-response.service";
 export * from "./webhook-body-builder.strategy";
 export * from "./webhook-body-builder-signed-headers.strategy";
 export * from "./webhook-body-builder-text.strategy";
