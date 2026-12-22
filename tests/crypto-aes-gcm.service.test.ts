@@ -1,6 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { CryptoAesGcm } from "../src/crypto-aes-gcm.service";
 import { EncryptionIV } from "../src/encryption-iv.vo";
+import { EncryptionKey } from "../src/encryption-key.vo";
 
 const cryptoKey = {} as CryptoKey;
 
@@ -14,6 +15,22 @@ encryptedBytes.set(iv, 0);
 encryptedBytes.set(ciphertext, iv.length);
 
 describe("AesGcmCrypto", () => {
+  test("importKey", async () => {
+    const result = await CryptoAesGcm.importKey(EncryptionKey.fromBytes(new Uint8Array(32)));
+
+    expect({
+      type: result.type,
+      algorithm: result.algorithm,
+      usages: result.usages,
+      extractable: result.extractable,
+    }).toEqual({
+      type: "secret",
+      algorithm: { name: "AES-GCM", length: 256 },
+      usages: ["encrypt", "decrypt"],
+      extractable: false,
+    });
+  });
+
   test("encrypt", async () => {
     using cryptoSubtleEncrypt = spyOn(crypto.subtle, "encrypt").mockResolvedValue(ciphertext.buffer);
 

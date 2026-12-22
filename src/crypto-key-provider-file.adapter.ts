@@ -1,4 +1,5 @@
 import type * as tools from "@bgord/tools";
+import { CryptoAesGcm } from "./crypto-aes-gcm.service";
 import type { CryptoKeyProviderPort } from "./crypto-key-provider.port";
 import { EncryptionKey } from "./encryption-key.vo";
 import type { FileInspectionPort } from "./file-inspection.port";
@@ -23,11 +24,6 @@ export class CryptoKeyProviderFileAdapter implements CryptoKeyProviderPort {
 
     const content = await this.deps.FileReaderText.read(this.path);
 
-    const encryptionKey = EncryptionKey.fromString(content.trim());
-
-    return crypto.subtle.importKey("raw", encryptionKey.toBytes(), { name: "AES-GCM" }, false, [
-      "encrypt",
-      "decrypt",
-    ]);
+    return CryptoAesGcm.importKey(EncryptionKey.fromString(content.trim()));
   }
 }

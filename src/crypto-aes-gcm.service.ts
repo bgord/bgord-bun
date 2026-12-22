@@ -1,9 +1,17 @@
 import { EncryptionIV } from "./encryption-iv.vo";
+import type { EncryptionKey } from "./encryption-key.vo";
 
 export const CryptoAesGcmError = { InvalidPayload: "aes.gcm.crypto.invalid.payload" };
 
 export class CryptoAesGcm {
   static readonly ALGORITHM = "AES-GCM";
+
+  static async importKey(key: EncryptionKey): Promise<CryptoKey> {
+    return crypto.subtle.importKey("raw", key.toBytes(), { name: CryptoAesGcm.ALGORITHM }, false, [
+      "encrypt",
+      "decrypt",
+    ]);
+  }
 
   static async encrypt(
     key: CryptoKey,
