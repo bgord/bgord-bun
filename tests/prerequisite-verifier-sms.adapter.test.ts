@@ -20,6 +20,12 @@ describe("PrerequisiteVerifierSmsAdapter", () => {
     );
   });
 
+  test("failure - not verified", async () => {
+    using _ = spyOn(Sms, "verify").mockResolvedValue(false);
+
+    expect(await prerequisite.verify()).toEqual(PrerequisiteVerification.failure("SMS not verified"));
+  });
+
   test("kind", () => {
     expect(prerequisite.kind).toEqual("sms");
   });

@@ -12,9 +12,8 @@ export class PrerequisiteVerifierSmsAdapter implements PrerequisiteVerifierPort 
 
   async verify(): Promise<PrerequisiteVerificationResult> {
     try {
-      await this.deps.Sms.verify();
-
-      return PrerequisiteVerification.success;
+      if (await this.deps.Sms.verify()) return PrerequisiteVerification.success;
+      return PrerequisiteVerification.failure("SMS not verified");
     } catch (error) {
       return PrerequisiteVerification.failure(error);
     }

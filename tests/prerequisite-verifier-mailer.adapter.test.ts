@@ -20,6 +20,12 @@ describe("PrerequisiteVerifierMailerAdapter", () => {
     );
   });
 
+  test("failure - not verified", async () => {
+    using _ = spyOn(Mailer, "verify").mockResolvedValue(false);
+
+    expect(await prerequisite.verify()).toEqual(PrerequisiteVerification.failure("Mailer not verified"));
+  });
+
   test("kind", () => {
     expect(prerequisite.kind).toEqual("mailer");
   });

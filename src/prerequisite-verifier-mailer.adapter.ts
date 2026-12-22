@@ -12,9 +12,8 @@ export class PrerequisiteVerifierMailerAdapter implements PrerequisiteVerifierPo
 
   async verify(): Promise<PrerequisiteVerificationResult> {
     try {
-      await this.deps.Mailer.verify();
-
-      return PrerequisiteVerification.success;
+      if (await this.deps.Mailer.verify()) return PrerequisiteVerification.success;
+      return PrerequisiteVerification.failure("Mailer not verified");
     } catch (error) {
       return PrerequisiteVerification.failure(error);
     }
