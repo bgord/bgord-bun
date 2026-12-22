@@ -9,15 +9,22 @@ const deps = { AtomicFileWriter };
 
 const adapter = new ImageBlurAdapter(deps);
 
-const base64 = "bW9jay1kYXRh";
-const placeholder = `data:image/png;base64,${base64}`;
-const buffer = Buffer.from(base64, "base64");
-const image = { placeholder: async () => placeholder };
+const encoded = new TextEncoder().encode("encoded").buffer;
+
+const image = { placeholder: async () => "data:image/png;base64,bW9jay1kYXRh" };
+const placeholder = {
+  webp: () => ({ bytes: () => encoded }),
+  png: () => ({ bytes: () => encoded }),
+  jpeg: () => ({ bytes: () => encoded }),
+};
 
 describe("ImageBlurAdapter", () => {
   test("output_path - absolute", async () => {
     // @ts-expect-error Partial access
     using file = spyOn(Bun, "file").mockReturnValue({ image: () => image });
+    // @ts-expect-error Partial access
+    using reencode = spyOn(Blob.prototype, "image").mockReturnValue(placeholder);
+    using webp = spyOn(placeholder, "webp");
     using write = spyOn(AtomicFileWriter, "write");
 
     const recipe: ImageBlurStrategy = {
@@ -27,12 +34,17 @@ describe("ImageBlurAdapter", () => {
 
     expect(await adapter.blur(recipe)).toEqual(testcase.images.output_path.absolute.output);
     expect(file).toHaveBeenCalledWith(testcase.images.output_path.absolute.input.get());
-    expect(write).toHaveBeenCalledWith(testcase.images.output_path.absolute.output, buffer);
+    expect(reencode.mock.contexts[0]).toEqual(new Blob(["mock-data"]));
+    expect(webp).toHaveBeenCalledTimes(1);
+    expect(write).toHaveBeenCalledWith(testcase.images.output_path.absolute.output, encoded);
   });
 
   test("output_path - relative", async () => {
     // @ts-expect-error Partial access
     using file = spyOn(Bun, "file").mockReturnValue({ image: () => image });
+    // @ts-expect-error Partial access
+    using reencode = spyOn(Blob.prototype, "image").mockReturnValue(placeholder);
+    using png = spyOn(placeholder, "png");
     using write = spyOn(AtomicFileWriter, "write");
 
     const recipe: ImageBlurStrategy = {
@@ -42,12 +54,17 @@ describe("ImageBlurAdapter", () => {
 
     expect(await adapter.blur(recipe)).toEqual(testcase.images.output_path.relative.output);
     expect(file).toHaveBeenCalledWith(testcase.images.output_path.relative.input.get());
-    expect(write).toHaveBeenCalledWith(testcase.images.output_path.relative.output, buffer);
+    expect(reencode.mock.contexts[0]).toEqual(new Blob(["mock-data"]));
+    expect(png).toHaveBeenCalledTimes(1);
+    expect(write).toHaveBeenCalledWith(testcase.images.output_path.relative.output, encoded);
   });
 
   test("jpg_to_jpeg", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(Bun, "file").mockReturnValue({ image: () => image });
+    // @ts-expect-error Partial access
+    using reencode = spyOn(Blob.prototype, "image").mockReturnValue(placeholder);
+    using jpeg = spyOn(placeholder, "jpeg");
     using write = spyOn(AtomicFileWriter, "write");
 
     const recipe: ImageBlurStrategy = {
@@ -56,6 +73,8 @@ describe("ImageBlurAdapter", () => {
     };
 
     expect(await adapter.blur(recipe)).toEqual(testcase.images.jpg_to_jpeg.input);
-    expect(write).toHaveBeenCalledWith(testcase.images.jpg_to_jpeg.input, buffer);
+    expect(reencode.mock.contexts[0]).toEqual(new Blob(["mock-data"]));
+    expect(jpeg).toHaveBeenCalledTimes(1);
+    expect(write).toHaveBeenCalledWith(testcase.images.jpg_to_jpeg.input, encoded);
   });
 });
