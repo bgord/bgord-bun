@@ -1,16 +1,18 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { Hono } from "hono";
-import { HCaptchaService } from "../src/hcaptcha.service";
+import { HCaptchaVerifierAdapter } from "../src/hcaptcha-verifier.adapter";
 import { ShieldHcaptchaLocalHonoStrategy } from "../src/shield-hcaptcha-hono-local.strategy";
 import * as mocks from "./mocks";
 
-const shield = new ShieldHcaptchaLocalHonoStrategy();
+const HCaptchaVerifier = new HCaptchaVerifierAdapter();
+
+const shield = new ShieldHcaptchaLocalHonoStrategy({ HCaptchaVerifier });
 
 const app = new Hono().use("/secure", shield.handle()).post("/secure", () => new Response("OK"));
 
 describe("ShieldHcaptchaLocalStrategy", () => {
   test("happy path", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockResolvedValue({
       success: true,
       hostname: "local-pass",
     });
@@ -26,7 +28,7 @@ describe("ShieldHcaptchaLocalStrategy", () => {
   });
 
   test("failure - known error", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({ success: false });
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockResolvedValue({ success: false });
 
     const response = await app.request("/secure", { method: "POST", body: new FormData() });
 
@@ -39,7 +41,7 @@ describe("ShieldHcaptchaLocalStrategy", () => {
   });
 
   test("failure - unknown error", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockImplementation(
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockImplementation(
       mocks.throwIntentionalErrorAsync,
     );
 

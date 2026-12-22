@@ -1,17 +1,17 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { HCaptchaService } from "../src/hcaptcha.service";
+import { HCaptchaVerifierAdapter } from "../src/hcaptcha-verifier.adapter";
 import { ShieldHcaptchaLocalHonoStrategy } from "../src/shield-hcaptcha-hono-local.strategy";
 import * as mocks from "./mocks";
 
 const INVALID_TOKEN = "invalid-token";
 
-const service = new HCaptchaService();
+const adapter = new HCaptchaVerifierAdapter();
 
-describe("HCaptchaService", () => {
+describe("HCaptchaVerifierAdapter", () => {
   test("verify - happy path", async () => {
     using globalFetch = spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ success: true }));
 
-    const result = await service.verify(
+    const result = await adapter.verify(
       ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"],
       ShieldHcaptchaLocalHonoStrategy["TOKEN_LOCAL"],
     );
@@ -30,7 +30,7 @@ describe("HCaptchaService", () => {
   test("verify - failure - hcaptcha rejected token", async () => {
     using globalFetch = spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ success: false }));
 
-    const result = await service.verify(ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"], INVALID_TOKEN);
+    const result = await adapter.verify(ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"], INVALID_TOKEN);
 
     expect(result).toEqual({ success: false });
     expect(globalFetch).toHaveBeenCalledWith("https://hcaptcha.com/siteverify", {
@@ -46,7 +46,7 @@ describe("HCaptchaService", () => {
   test("verify - failure - empty token", async () => {
     using globalFetch = spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ success: false }));
 
-    const result = await service.verify(ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"], "");
+    const result = await adapter.verify(ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"], "");
 
     expect(result).toEqual({ success: false });
     expect(globalFetch).toHaveBeenCalledWith("https://hcaptcha.com/siteverify", {
@@ -63,18 +63,18 @@ describe("HCaptchaService", () => {
     using _ = spyOn(globalThis, "fetch").mockResolvedValue(new Response("error", { status: 500 }));
 
     await expect(async () =>
-      service.verify(
+      adapter.verify(
         ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"],
         ShieldHcaptchaLocalHonoStrategy["TOKEN_LOCAL"],
       ),
-    ).toThrow("hcaptcha.service.error");
+    ).toThrow("hcaptcha.verifier.adapter.error");
   });
 
   test("verify - failure - network error", async () => {
     using _ = spyOn(globalThis, "fetch").mockRejectedValue(mocks.IntentionalError);
 
     await expect(async () =>
-      service.verify(
+      adapter.verify(
         ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"],
         ShieldHcaptchaLocalHonoStrategy["TOKEN_LOCAL"],
       ),

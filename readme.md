@@ -265,7 +265,9 @@ src/
 ├── hash.vo.ts
 ├── hcaptcha-secret-key.vo.ts
 ├── hcaptcha-site-key.vo.ts
-├── hcaptcha.service.ts
+├── hcaptcha-verifier-with-logger.adapter.ts
+├── hcaptcha-verifier.adapter.ts
+├── hcaptcha-verifier.port.ts
 ├── healthcheck-hono.handler.ts
 ├── healthcheck.handler.ts
 ├── hostname.vo.ts

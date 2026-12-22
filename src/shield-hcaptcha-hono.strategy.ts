@@ -4,6 +4,7 @@ import type { MiddlewareHonoPort } from "./middleware-hono.port";
 import { RequestContextHonoAdapter } from "./request-context-hono.adapter";
 import {
   type ShieldHcaptchaConfig,
+  type ShieldHcaptchaDependencies,
   ShieldHcaptchaStrategy,
   ShieldHcaptchaStrategyError,
 } from "./shield-hcaptcha.strategy";
@@ -11,8 +12,8 @@ import {
 export class ShieldHcaptchaHonoStrategy implements MiddlewareHonoPort {
   private readonly strategy: ShieldHcaptchaStrategy;
 
-  constructor(config: ShieldHcaptchaConfig) {
-    this.strategy = new ShieldHcaptchaStrategy(config);
+  constructor(config: ShieldHcaptchaConfig, deps: ShieldHcaptchaDependencies) {
+    this.strategy = new ShieldHcaptchaStrategy(config, deps);
   }
 
   handle(): MiddlewareHandler {

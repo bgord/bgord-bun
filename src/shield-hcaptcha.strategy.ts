@@ -1,5 +1,5 @@
 import type { HCaptchaSecretKeyType } from "./hcaptcha-secret-key.vo";
-import { HCaptchaService } from "./hcaptcha.service";
+import type { HCaptchaVerifierPort } from "./hcaptcha-verifier.port";
 import type { HasRequestForm, HasRequestJson } from "./request-context.port";
 
 export const ShieldHcaptchaStrategyError = { Rejected: "shield.hcaptcha.rejected" };
@@ -8,10 +8,13 @@ export const ShieldHcaptchaStrategyField = "h-captcha-response";
 
 export type ShieldHcaptchaConfig = { secretKey: HCaptchaSecretKeyType; hostname: string };
 
-export class ShieldHcaptchaStrategy {
-  private readonly hcaptcha = new HCaptchaService();
+export type ShieldHcaptchaDependencies = { HCaptchaVerifier: HCaptchaVerifierPort };
 
-  constructor(private readonly config: ShieldHcaptchaConfig) {}
+export class ShieldHcaptchaStrategy {
+  constructor(
+    private readonly config: ShieldHcaptchaConfig,
+    private readonly deps: ShieldHcaptchaDependencies,
+  ) {}
 
   async evaluate(context: HasRequestForm & HasRequestJson): Promise<boolean> {
     try {
@@ -27,7 +30,7 @@ export class ShieldHcaptchaStrategy {
 
       if (!token) return false;
 
-      const result = await this.hcaptcha.verify(this.config.secretKey, token);
+      const result = await this.deps.HCaptchaVerifier.verify(this.config.secretKey, token);
 
       if (!result.success) return false;
       if (result.hostname !== this.config.hostname) return false;

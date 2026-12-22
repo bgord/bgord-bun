@@ -1,22 +1,27 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { Hono } from "hono";
-import { HCaptchaService } from "../src/hcaptcha.service";
+import { HCaptchaVerifierAdapter } from "../src/hcaptcha-verifier.adapter";
 import { ShieldHcaptchaLocalHonoStrategy } from "../src/shield-hcaptcha-hono-local.strategy";
 import { ShieldHcaptchaHonoStrategy } from "../src/shield-hcaptcha-hono.strategy";
 import * as mocks from "./mocks";
 
 const INVALID_TOKEN = "invalid-token";
 
-const shield = new ShieldHcaptchaHonoStrategy({
-  secretKey: ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"],
-  hostname: ShieldHcaptchaLocalHonoStrategy["HOSTNAME_LOCAL"],
-});
+const HCaptchaVerifier = new HCaptchaVerifierAdapter();
+
+const shield = new ShieldHcaptchaHonoStrategy(
+  {
+    secretKey: ShieldHcaptchaLocalHonoStrategy["SECRET_KEY_LOCAL"],
+    hostname: ShieldHcaptchaLocalHonoStrategy["HOSTNAME_LOCAL"],
+  },
+  { HCaptchaVerifier },
+);
 
 const app = new Hono().use("/secure", shield.handle()).post("/secure", () => new Response("OK"));
 
 describe("ShieldHcaptchaHonoStrategy", () => {
   test("happy path", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockResolvedValue({
       success: true,
       hostname: ShieldHcaptchaLocalHonoStrategy["HOSTNAME_LOCAL"],
     });
@@ -34,7 +39,7 @@ describe("ShieldHcaptchaHonoStrategy", () => {
   });
 
   test("failure - known error", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({ success: false });
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockResolvedValue({ success: false });
     const form = new FormData();
     form.set("h-captcha-response", INVALID_TOKEN);
 
@@ -49,7 +54,7 @@ describe("ShieldHcaptchaHonoStrategy", () => {
   });
 
   test("happy path - json body fallback", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockResolvedValue({
       success: true,
       hostname: ShieldHcaptchaLocalHonoStrategy["HOSTNAME_LOCAL"],
     });
@@ -68,7 +73,7 @@ describe("ShieldHcaptchaHonoStrategy", () => {
   });
 
   test("failure - non-string json token", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockResolvedValue({
       success: true,
       hostname: ShieldHcaptchaLocalHonoStrategy["HOSTNAME_LOCAL"],
     });
@@ -84,7 +89,7 @@ describe("ShieldHcaptchaHonoStrategy", () => {
   });
 
   test("failure - missing token", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({ success: false });
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockResolvedValue({ success: false });
 
     const response = await app.request("/secure", { method: "POST", body: new FormData() });
 
@@ -94,7 +99,7 @@ describe("ShieldHcaptchaHonoStrategy", () => {
   });
 
   test("failure - foreign hostname", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockResolvedValue({
       success: true,
       hostname: "evil.example",
     });
@@ -109,7 +114,7 @@ describe("ShieldHcaptchaHonoStrategy", () => {
   });
 
   test("failure - missing hostname", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockResolvedValue({ success: true });
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockResolvedValue({ success: true });
     const form = new FormData();
     form.set("h-captcha-response", ShieldHcaptchaLocalHonoStrategy["TOKEN_LOCAL"]);
 
@@ -121,9 +126,7 @@ describe("ShieldHcaptchaHonoStrategy", () => {
   });
 
   test("failure - unknown error", async () => {
-    using hcaptchaVerify = spyOn(HCaptchaService.prototype, "verify").mockImplementation(
-      mocks.throwIntentionalError,
-    );
+    using hcaptchaVerify = spyOn(HCaptchaVerifier, "verify").mockImplementation(mocks.throwIntentionalError);
     const form = new FormData();
     form.set("h-captcha-response", "any-token");
 

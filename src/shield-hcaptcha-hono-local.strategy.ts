@@ -4,7 +4,11 @@ import * as v from "valibot";
 import { HCaptchaSecretKey } from "./hcaptcha-secret-key.vo";
 import type { MiddlewareHonoPort } from "./middleware-hono.port";
 import type { HasRequestForm, HasRequestJson } from "./request-context.port";
-import { ShieldHcaptchaStrategy, ShieldHcaptchaStrategyField } from "./shield-hcaptcha.strategy";
+import {
+  type ShieldHcaptchaDependencies,
+  ShieldHcaptchaStrategy,
+  ShieldHcaptchaStrategyField,
+} from "./shield-hcaptcha.strategy";
 
 export const ShieldHcaptchaLocalStrategyError = { Rejected: "shield.hcaptcha.local.rejected" };
 
@@ -20,11 +24,14 @@ export class ShieldHcaptchaLocalHonoStrategy implements MiddlewareHonoPort {
 
   private static readonly HOSTNAME_LOCAL = "local-pass";
 
-  constructor() {
-    this.strategy = new ShieldHcaptchaStrategy({
-      secretKey: ShieldHcaptchaLocalHonoStrategy.SECRET_KEY_LOCAL,
-      hostname: ShieldHcaptchaLocalHonoStrategy.HOSTNAME_LOCAL,
-    });
+  constructor(deps: ShieldHcaptchaDependencies) {
+    this.strategy = new ShieldHcaptchaStrategy(
+      {
+        secretKey: ShieldHcaptchaLocalHonoStrategy.SECRET_KEY_LOCAL,
+        hostname: ShieldHcaptchaLocalHonoStrategy.HOSTNAME_LOCAL,
+      },
+      deps,
+    );
   }
 
   handle(): MiddlewareHandler {
