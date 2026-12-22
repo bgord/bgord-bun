@@ -11,6 +11,7 @@ const CHARS_WHITELIST = /^[a-fA-F0-9]{64}$/;
 export const EncryptionKeyValue = v.pipe(
   v.string(EncryptionKeyValueError.Type),
   v.regex(CHARS_WHITELIST, EncryptionKeyValueError.InvalidHex),
+  v.toLowerCase(),
   v.brand("EncryptionKeyValue"),
 );
 

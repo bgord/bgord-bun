@@ -53,6 +53,10 @@ describe("EncryptionKey", () => {
     expect(EncryptionKey.fromStringSafe(hex).equals(EncryptionKey.fromStringSafe(hex))).toEqual(true);
   });
 
+  test("equals - true - casing", () => {
+    expect(EncryptionKey.fromString(hex.toUpperCase()).equals(EncryptionKey.fromString(hex))).toEqual(true);
+  });
+
   test("equals - false", () => {
     expect(EncryptionKey.fromStringSafe(hex).equals(EncryptionKey.fromStringSafe(anotherHex))).toEqual(false);
   });
