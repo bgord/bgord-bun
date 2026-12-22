@@ -19,17 +19,18 @@ export class RedactorUrlQuery implements RedactorStrategy {
   }
 
   private mask(url: string): string {
-    const [base, query] = url.split("?");
+    const separator = url.indexOf("?");
+    const query = url.slice(separator + 1);
 
-    if (!query) return url;
+    if (separator === -1 || !query) return url;
 
     const masked = new URLSearchParams(
       Array.from(new URLSearchParams(query), ([key, value]) => [
         key,
-        this.keys.has(RedactorKey.fromString(key).get()) ? "***" : value,
+        this.keys.has(RedactorKey.fromString(key).get()) ? "***" : this.mask(value),
       ]),
     );
 
-    return `${base}?${masked.toString()}`;
+    return `${url.slice(0, separator)}?${masked.toString()}`;
   }
 }

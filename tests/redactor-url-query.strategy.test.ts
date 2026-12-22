@@ -34,6 +34,28 @@ describe("RedactorUrlQuery", () => {
     expect(redactor.redact(input)).toEqual({ url: "https://example.com/callback?" });
   });
 
+  test("redact - repeated separator", () => {
+    const input = { url: "/callback??code=oauth-code" };
+
+    expect(redactor.redact(input)).toEqual({ url: "/callback?code=***" });
+  });
+
+  test("redact - separator inside a value", () => {
+    const input = { url: "/callback?redirect=/login?step=1&code=oauth-code&page=2" };
+
+    expect(redactor.redact(input)).toEqual({
+      url: "/callback?redirect=%2Flogin%3Fstep%3D1&code=***&page=2",
+    });
+  });
+
+  test("redact - url inside a value", () => {
+    const input = { url: "/callback?next=https%3A%2F%2Fexample.com%2Freset%3Ftoken%3Dsecret" };
+
+    expect(redactor.redact(input)).toEqual({
+      url: "/callback?next=https%3A%2F%2Fexample.com%2Freset%3Ftoken%3D***",
+    });
+  });
+
   test("redact - relative url", () => {
     const input = { url: "/callback?code=oauth-code" };
 
