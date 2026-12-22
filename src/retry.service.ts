@@ -14,19 +14,13 @@ export class Retry {
   constructor(private readonly deps: Dependencies) {}
 
   async run<T>(action: () => Promise<T>, config: RetryConfig): Promise<T> {
-    let lastError: unknown;
-
-    for (let attempt = 1; attempt <= config.max; attempt++) {
+    for (let attempt = 1; ; attempt++) {
       try {
         return await action();
       } catch (error) {
-        lastError = error;
-
-        if (attempt === config.max || (config.when && !config.when(error))) break;
+        if (attempt === config.max || (config.when && !config.when(error))) throw error;
         await this.deps.Sleeper.wait(config.backoff.next(tools.Int.positive(attempt)));
       }
     }
-
-    throw lastError;
   }
 }

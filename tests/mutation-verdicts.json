@@ -27,11 +27,6 @@
       "note": "src/cron-scheduler.adapter.ts - length is never negative"
     },
     {
-      "review_key": "9571e7a66fea78cf",
-      "verdict": "equivalent",
-      "note": "src/event-upcaster-chain.adapter.ts - index is never negative"
-    },
-    {
       "review_key": "0e83d1cd55db3e2a",
       "verdict": "equivalent",
       "note": "src/file-type-detector-text.strategy.ts - file size is never below the prefix length"
@@ -40,11 +35,6 @@
       "review_key": "5d81df08ca262a6b",
       "verdict": "equivalent",
       "note": "src/fnv1a32.service.ts - index increments by one up to length"
-    },
-    {
-      "review_key": "b1ac51bc634b8074",
-      "verdict": "equivalent",
-      "note": "src/graceful-shutdown.service.ts - mutant calls the real process.exit, terminating the test run"
     },
     {
       "review_key": "3ba143f7d6d07a70",
@@ -62,11 +52,6 @@
       "note": "src/redactor-error-cause-depth-limit.strategy.ts - depth increments by one from zero, so it reaches max exactly"
     },
     {
-      "review_key": "bf2ad0fd11a0df2c",
-      "verdict": "equivalent",
-      "note": "src/retry.service.ts - loop always exits via the attempt === max break"
-    },
-    {
       "review_key": "8392ed262409200c",
       "verdict": "equivalent",
       "note": "src/secure-key-generator-crypto.adapter.ts - extra iteration fills an empty subarray"
@@ -77,24 +62,9 @@
       "note": "src/semaphore.service.ts - active count never exceeds the limit"
     },
     {
-      "review_key": "957227aa5d9e9449",
-      "verdict": "equivalent",
-      "note": "src/shield-basic-auth.strategy.ts - timingSafeEqual throws on unequal lengths, caught as false"
-    },
-    {
-      "review_key": "ec0a0864ec9f2880",
-      "verdict": "equivalent",
-      "note": "src/shield-basic-auth.strategy.ts - timingSafeEqual throws on unequal lengths, caught as false"
-    },
-    {
       "review_key": "4e927e8e48d96656",
       "verdict": "equivalent",
       "note": "src/sse-registry-with-limit.adapter.ts - count never exceeds the limit"
-    },
-    {
-      "review_key": "3bbc49f724f814d2",
-      "verdict": "equivalent",
-      "note": "src/static-files-hono.service.ts - empty root and ./ resolve to the same directory"
     },
     {
       "review_key": "d88d59e857925fc5",

@@ -55,8 +55,6 @@ type StaticFilesOptions = { root?: string };
 
 export class StaticFilesHono {
   static handle(path: string, strategy: CacheControlStrategy, options?: StaticFilesOptions) {
-    const root = options?.root ?? "./";
-
     return {
       [path]: new Hono().use(
         path,
@@ -70,7 +68,7 @@ export class StaticFilesHono {
         },
         etag(),
         serveStatic({
-          root,
+          root: options?.root,
           precompressed: true,
           onFound: (_, context) => {
             const value = strategy.resolve(new RequestContextHonoAdapter(context));
