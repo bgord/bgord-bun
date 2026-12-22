@@ -7,10 +7,12 @@ export const EventLoopLagError = { NotStarted: "event.loop.lag.not.started" };
 
 export class EventLoopLag {
   private static histogram: ReturnType<typeof perf_hooks.monitorEventLoopDelay> | null = null;
+  private static resolution = tools.Duration.Ms(20);
 
   static start(resolution: tools.Duration = tools.Duration.Ms(20)): void {
     if (EventLoopLag.histogram) return;
 
+    EventLoopLag.resolution = resolution;
     EventLoopLag.histogram = perf_hooks.monitorEventLoopDelay({ resolution: resolution.ms });
     EventLoopLag.histogram.enable();
   }
@@ -19,14 +21,19 @@ export class EventLoopLag {
     if (!EventLoopLag.histogram) throw new Error(EventLoopLagError.NotStarted);
 
     const snapshot = {
-      p50: tools.Duration.Ns(EventLoopLag.histogram.percentile(50)),
-      p95: tools.Duration.Ns(EventLoopLag.histogram.percentile(95)),
-      p99: tools.Duration.Ns(EventLoopLag.histogram.percentile(99)),
+      p50: EventLoopLag.lag(EventLoopLag.histogram.percentile(50)),
+      p95: EventLoopLag.lag(EventLoopLag.histogram.percentile(95)),
+      p99: EventLoopLag.lag(EventLoopLag.histogram.percentile(99)),
     };
 
     EventLoopLag.histogram.reset();
 
     return snapshot;
+  }
+
+  // The histogram measures the whole gap between samples, so an idle loop reads as the resolution
+  private static lag(gap: number): tools.Duration {
+    return tools.Duration.Ns(Math.max(0, gap - EventLoopLag.resolution.ms * 1_000_000));
   }
 
   /** @internal */

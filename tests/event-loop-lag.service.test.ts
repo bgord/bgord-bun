@@ -7,9 +7,9 @@ const histogram = {
   enable: () => {},
   reset: () => {},
   percentile: (value: number) => {
-    if (value === 50) return 1_000_000;
-    if (value === 95) return 5_000_000;
-    if (value === 99) return 9_000_000;
+    if (value === 50) return 19_000_000;
+    if (value === 95) return 25_000_000;
+    if (value === 99) return 29_000_000;
     return 0;
   },
 } as ReturnType<typeof perf_hooks.monitorEventLoopDelay>;
@@ -46,10 +46,22 @@ describe("EventLoopLag", () => {
 
     const snapshot = EventLoopLag.snapshot();
 
-    expect(snapshot.p50.equals(tools.Duration.Ms(1))).toEqual(true);
+    expect(snapshot.p50.equals(tools.Duration.Ms(0))).toEqual(true);
     expect(snapshot.p95.equals(tools.Duration.Ms(5))).toEqual(true);
     expect(snapshot.p99.equals(tools.Duration.Ms(9))).toEqual(true);
     expect(reset).toHaveBeenCalledTimes(1);
+  });
+
+  test("snapshot - custom resolution", () => {
+    using _ = spyOn(perf_hooks, "monitorEventLoopDelay").mockReturnValue(histogram);
+    EventLoopLag._resetForTest();
+    EventLoopLag.start(tools.Duration.Ms(10));
+
+    const snapshot = EventLoopLag.snapshot();
+
+    expect(snapshot.p50.equals(tools.Duration.Ms(9))).toEqual(true);
+    expect(snapshot.p95.equals(tools.Duration.Ms(15))).toEqual(true);
+    expect(snapshot.p99.equals(tools.Duration.Ms(19))).toEqual(true);
   });
 
   test("snapshot - not started", () => {
