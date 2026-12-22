@@ -21,7 +21,7 @@ describe("JobDispatcherPort", () => {
 
     const narrowed: JobDispatcherPort<SendEmailJobType> = JobDispatcher;
 
-    expect(narrowed).toBe(JobDispatcher);
+    expect<unknown>(narrowed).toBe(JobDispatcher);
   });
 
   test("variance - job outside union", () => {
@@ -30,7 +30,7 @@ describe("JobDispatcherPort", () => {
     // @ts-expect-error SendSmsJobType is not in the dispatcher's union
     const widened: JobDispatcherPort<SendEmailJobType | mocks.SendSmsJobType> = JobDispatcher;
 
-    expect(widened).toBe(JobDispatcher);
+    expect<unknown>(widened).toBe(JobDispatcher);
   });
 
   test("variance - JobQueuePort - job outside union - unchecked", () => {
@@ -38,6 +38,6 @@ describe("JobDispatcherPort", () => {
 
     const widened: JobDispatcherPort<SendEmailJobType | mocks.SendSmsJobType> = JobQueue;
 
-    expect(widened).toBe(JobQueue);
+    expect<unknown>(widened).toBe(JobQueue);
   });
 });
