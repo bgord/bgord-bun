@@ -1,7 +1,7 @@
 import type * as tools from "@bgord/tools";
-import type { GenericEvent } from "./event.types";
 import type { EventStreamType } from "./event-stream.vo";
 import type { EventValidatorRegistryPort } from "./event-validator-registry.port";
+import type { GenericEvent } from "./event.types";
 
 export type EventFinderConfig = { fromRevision?: tools.RevisionValueType };
 

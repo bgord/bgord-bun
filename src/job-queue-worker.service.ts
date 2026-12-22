@@ -2,8 +2,8 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { CorrelationStorage } from "./correlation-storage.service";
 import type { CronTask } from "./cron-task.vo";
-import type { GenericJob } from "./job.types";
 import type { JobQueuePort } from "./job-queue.port";
+import type { GenericJob } from "./job.types";
 
 type Config = { label: CronTask["label"]; cron: CronTask["cron"]; limit: tools.IntegerPositiveType };
 

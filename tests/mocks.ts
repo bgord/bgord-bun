@@ -3,9 +3,9 @@ import type os from "node:os";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { AlertMessage } from "../src/alert-message.vo";
-import { Client } from "../src/client.vo";
 import { ClientIp } from "../src/client-ip.vo";
 import { ClientUserAgent } from "../src/client-user-agent.vo";
+import { Client } from "../src/client.vo";
 import type { ClockPort } from "../src/clock.port";
 import { CommitSha } from "../src/commit-sha.vo";
 import { CorrelationId } from "../src/correlation-id.vo";
@@ -13,8 +13,8 @@ import { CronExpressionSchedules } from "../src/cron-expression.vo";
 import type { EventLogEntry } from "../src/event-log-reader.port";
 import { EventStream, type EventStreamType } from "../src/event-stream.vo";
 import { EventValidatorRegistryAdapter } from "../src/event-validator-registry.adapter";
-import { Hash } from "../src/hash.vo";
 import { HashValue } from "../src/hash-value.vo";
+import { Hash } from "../src/hash.vo";
 import { Hostname } from "../src/hostname.vo";
 import { Invariant, InvariantFailureKind } from "../src/invariant.service";
 import { JobEnvelopeSchema } from "../src/job-envelope";
@@ -27,12 +27,12 @@ import type * as Preferences from "../src/modules/preferences";
 import * as System from "../src/modules/system";
 import { SEND_EMAIL_JOB, type SendEmailJobType } from "../src/modules/system/jobs";
 import { NonceValue } from "../src/nonce-value.vo";
-import { Prerequisite } from "../src/prerequisite.vo";
 import {
   PrerequisiteVerification,
   type PrerequisiteVerificationResult,
   type PrerequisiteVerifierPort,
 } from "../src/prerequisite-verifier.port";
+import { Prerequisite } from "../src/prerequisite.vo";
 import { SecurityCountermeasureName } from "../src/security-countermeasure-name.vo";
 import { UUID, type UUIDType } from "../src/uuid.vo";
 

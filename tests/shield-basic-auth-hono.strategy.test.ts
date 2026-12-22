@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { Hono } from "hono";
 import * as v from "valibot";
-import { BasicAuth } from "../src/basic-auth.service";
 import { BasicAuthPassword } from "../src/basic-auth-password.vo";
 import { BasicAuthUsername } from "../src/basic-auth-username.vo";
+import { BasicAuth } from "../src/basic-auth.service";
 import { ShieldBasicAuthHonoStrategy } from "../src/shield-basic-auth-hono.strategy";
 
 const config = {

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import { ETagExtractorMiddleware } from "../src/etag-extractor.middleware";
 import { ETagExtractorHeaderStrategy } from "../src/etag-extractor-header.strategy";
+import { ETagExtractorMiddleware } from "../src/etag-extractor.middleware";
 import { RequestContextBuilder } from "./request-context-builder";
 
 const strategy = new ETagExtractorHeaderStrategy();

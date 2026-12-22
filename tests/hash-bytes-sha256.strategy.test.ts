@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { Hash } from "../src/hash.vo";
 import { HashBytesSha256Strategy } from "../src/hash-bytes-sha256.strategy";
+import { Hash } from "../src/hash.vo";
 import * as mocks from "./mocks";
 
 describe("HashBytesSha256Strategy", () => {

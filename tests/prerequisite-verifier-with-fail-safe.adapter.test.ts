@@ -1,10 +1,10 @@
 import { describe, expect, spyOn, test } from "bun:test";
+import { PrerequisiteVerifierWithFailSafeAdapter } from "../src/prerequisite-verifier-with-fail-safe.adapter";
 import {
   PrerequisiteVerification,
   PrerequisiteVerificationOutcome,
   type PrerequisiteVerificationResult,
 } from "../src/prerequisite-verifier.port";
-import { PrerequisiteVerifierWithFailSafeAdapter } from "../src/prerequisite-verifier-with-fail-safe.adapter";
 import * as mocks from "./mocks";
 
 const pass = new mocks.PrerequisiteVerifierPass();

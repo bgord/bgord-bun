@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { ClockFixedAdapter } from "../src/clock-fixed.adapter";
-import { LogLevelEnum } from "../src/logger.port";
 import { LoggerCollectingAdapter } from "../src/logger-collecting.adapter";
+import { LogLevelEnum } from "../src/logger.port";
 import { NodeEnvironmentEnum } from "../src/node-env.vo";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierWithLoggerAdapter } from "../src/prerequisite-verifier-with-logger.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { RedactorNoop } from "../src/redactor-noop.strategy";
 import { Woodchopper } from "../src/woodchopper";
 import { WoodchopperDispatcherSync } from "../src/woodchopper-dispatcher-sync.strategy";

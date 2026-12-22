@@ -1,10 +1,10 @@
-import type { SmsPort } from "./sms.port";
 import { SmsWithLoggerAdapter, type SmsWithLoggerAdapterDependencies } from "./sms-with-logger.adapter";
 import {
   SmsWithRetryAdapter,
   type SmsWithRetryAdapterConfig,
   type SmsWithRetryAdapterDependencies,
 } from "./sms-with-retry.adapter";
+import type { SmsPort } from "./sms.port";
 
 export class SmsBuilder {
   constructor(private readonly inner: SmsPort) {}

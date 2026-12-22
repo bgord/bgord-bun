@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
+import { ImageExifClearNoopAdapter } from "../src/image-exif-clear-noop.adapter";
 import type {
   ImageExifClearInPlaceStrategy,
   ImageExifClearOutputPathStrategy,
 } from "../src/image-exif-clear.port";
-import { ImageExifClearNoopAdapter } from "../src/image-exif-clear-noop.adapter";
 
 const adapter = new ImageExifClearNoopAdapter();
 

@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { MailerNoopAdapter } from "../src/mailer-noop.adapter";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierMailerAdapter } from "../src/prerequisite-verifier-mailer.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import * as mocks from "./mocks";
 
 const Mailer = new MailerNoopAdapter();

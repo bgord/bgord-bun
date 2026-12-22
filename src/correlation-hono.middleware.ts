@@ -1,7 +1,7 @@
 import { defineMiddleware } from "hono/handler";
-import { CorrelationMiddleware, type CorrelationMiddlewareDependencies } from "./correlation.middleware";
 import type { CorrelationIdType } from "./correlation-id.vo";
 import { CorrelationStorage } from "./correlation-storage.service";
+import { CorrelationMiddleware, type CorrelationMiddlewareDependencies } from "./correlation.middleware";
 import type { MiddlewareHonoPort } from "./middleware-hono.port";
 import { RequestContextHonoAdapter } from "./request-context-hono.adapter";
 

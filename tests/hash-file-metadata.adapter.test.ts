@@ -2,9 +2,9 @@ import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { FileInspectionNoopAdapter } from "../src/file-inspection-noop.adapter";
-import { Hash } from "../src/hash.vo";
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
 import { HashFileMetadataAdapter } from "../src/hash-file-metadata.adapter";
+import { Hash } from "../src/hash.vo";
 import * as mocks from "./mocks";
 
 const jpegMime = tools.Mime.fromString("image/jpeg");

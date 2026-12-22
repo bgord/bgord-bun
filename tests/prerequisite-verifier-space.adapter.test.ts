@@ -1,8 +1,8 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { DiskSpaceCheckerNoopAdapter } from "../src/disk-space-checker-noop.adapter";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierSpaceAdapter } from "../src/prerequisite-verifier-space.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import * as mocks from "./mocks";
 
 const minimum = tools.Size.fromMB(50);

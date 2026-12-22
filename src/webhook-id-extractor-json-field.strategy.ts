@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import type { HasRequestJson } from "./request-context.port";
-import { WebhookId, type WebhookIdType } from "./webhook-id.vo";
 import type { WebhookIdExtractorStrategy } from "./webhook-id-extractor.strategy";
+import { WebhookId, type WebhookIdType } from "./webhook-id.vo";
 
 export class WebhookIdExtractorJsonFieldStrategy implements WebhookIdExtractorStrategy {
   constructor(private readonly field: string) {}

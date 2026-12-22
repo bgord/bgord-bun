@@ -1,8 +1,8 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import type { ImageExifClearStrategy } from "../src/image-exif-clear.port";
 import { ImageExifClearNoopAdapter } from "../src/image-exif-clear-noop.adapter";
 import { ImageExifClearWithSemaphoreAdapter } from "../src/image-exif-clear-with-semaphore.adapter";
+import type { ImageExifClearStrategy } from "../src/image-exif-clear.port";
 import { Semaphore } from "../src/semaphore.service";
 import * as mocks from "./mocks";
 

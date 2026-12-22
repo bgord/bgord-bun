@@ -1,6 +1,6 @@
 import type * as tools from "@bgord/tools";
-import type { GenericJob, GenericJobSerialized } from "./job.types";
 import type { JobClaimerPort } from "./job-claimer.port";
+import type { GenericJob, GenericJobSerialized } from "./job.types";
 
 export class JobClaimerNoopAdapter implements JobClaimerPort {
   constructor(private readonly jobs: ReadonlyArray<GenericJobSerialized> = []) {}

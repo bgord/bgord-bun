@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { Hash } from "../src/hash.vo";
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
+import { Hash } from "../src/hash.vo";
 import { SubjectRequestResolver } from "../src/subject-request-resolver.vo";
 import { SubjectSegmentCookieStrategy } from "../src/subject-segment-cookie.strategy";
 import { SubjectSegmentFixedStrategy } from "../src/subject-segment-fixed.strategy";

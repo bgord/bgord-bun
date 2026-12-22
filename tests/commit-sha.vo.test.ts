@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { CommitSha } from "../src/commit-sha.vo";
 import { CommitShaValue } from "../src/commit-sha-value.vo";
+import { CommitSha } from "../src/commit-sha.vo";
 
 const value = "a".repeat(40);
 const sha = CommitSha.fromString(value);

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { LoggerState } from "../src/logger-stats-provider.port";
 import { LoggerStatsProviderNoopAdapter } from "../src/logger-stats-provider-noop.adapter";
+import { LoggerState } from "../src/logger-stats-provider.port";
 
 const adapter = new LoggerStatsProviderNoopAdapter();
 

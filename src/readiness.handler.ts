@@ -1,8 +1,8 @@
-import type { Prerequisite, PrerequisiteLabelType } from "./prerequisite.vo";
 import {
   PrerequisiteVerificationOutcome,
   type PrerequisiteVerificationResult,
 } from "./prerequisite-verifier.port";
+import type { Prerequisite, PrerequisiteLabelType } from "./prerequisite.vo";
 import type { RedactorStrategy } from "./redactor.strategy";
 
 export type ReadinessConfig = {

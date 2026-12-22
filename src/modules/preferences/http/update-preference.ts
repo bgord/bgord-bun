@@ -14,7 +14,10 @@ type Dependencies = {
 };
 
 export const UpdatePreference =
-  <D extends VO.PreferenceDefinitionType>(definition: VO.PreferenceDefinitionValidType<D>, deps: Dependencies): EndpointPort =>
+  <D extends VO.PreferenceDefinitionType>(
+    definition: VO.PreferenceDefinitionValidType<D>,
+    deps: Dependencies,
+  ): EndpointPort =>
   async (context) => {
     const body = await context.request.json();
 

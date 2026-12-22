@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { Hono } from "hono";
-import { ApiVersionMiddleware } from "../src/api-version.middleware";
 import { ApiVersionHonoMiddleware } from "../src/api-version-hono.middleware";
+import { ApiVersionMiddleware } from "../src/api-version.middleware";
 import { BuildInfo } from "../src/build-info.vo";
 import { CacheRepositoryInMemoryAdapter } from "../src/cache-repository-in-memory.adapter";
 import { CacheResolverReadThroughStrategy } from "../src/cache-resolver-read-through.strategy";

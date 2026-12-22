@@ -1,5 +1,5 @@
-import type { Hash } from "./hash.vo";
 import type { HashContentStrategy } from "./hash-content.strategy";
+import type { Hash } from "./hash.vo";
 import type { SubjectSegmentApplicationStrategy } from "./subject-segment-application.strategy";
 import type { SubjectSegmentsRawType } from "./subject-segment-request.strategy";
 

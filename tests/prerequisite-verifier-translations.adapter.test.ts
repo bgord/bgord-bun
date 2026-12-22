@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { Languages } from "../src/languages.vo";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierTranslationsAdapter } from "../src/prerequisite-verifier-translations.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { TranslationsProviderNoopAdapter } from "../src/translations-provider-noop.adapter";
 import * as mocks from "./mocks";
 

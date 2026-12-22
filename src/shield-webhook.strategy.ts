@@ -1,5 +1,5 @@
-import type { Hash } from "./hash.vo";
 import type { HashContentStrategy } from "./hash-content.strategy";
+import type { Hash } from "./hash.vo";
 import type { IdempotencyStorePort } from "./idempotency-store.port";
 import type { HasRequestHeader, HasRequestJson, HasRequestText } from "./request-context.port";
 import type { WebhookBodyBuilderStrategy } from "./webhook-body-builder.strategy";

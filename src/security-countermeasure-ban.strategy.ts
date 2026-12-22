@@ -11,11 +11,11 @@ import {
   type SecurityViolationDetectedEventType,
 } from "./modules/system/events/SECURITY_VIOLATION_DETECTED_EVENT";
 import type { SecurityContext } from "./security-context.vo";
-import type { SecurityAction, SecurityCountermeasureStrategy } from "./security-countermeasure.strategy";
 import {
   SecurityCountermeasureName,
   type SecurityCountermeasureNameType,
 } from "./security-countermeasure-name.vo";
+import type { SecurityAction, SecurityCountermeasureStrategy } from "./security-countermeasure.strategy";
 import type { StaticConfigPort } from "./static-config.port";
 
 export const SecurityCountermeasureBanStrategyError = {

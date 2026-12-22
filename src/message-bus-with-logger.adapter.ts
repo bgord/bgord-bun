@@ -1,8 +1,8 @@
 import type { ClockPort } from "./clock.port";
 import { CorrelationStorage } from "./correlation-storage.service";
 import type { LoggerPort } from "./logger.port";
-import type { Message, ToMessageMap } from "./message.types";
 import type { MessageBusPort } from "./message-bus.port";
+import type { Message, ToMessageMap } from "./message.types";
 import { Stopwatch } from "./stopwatch.service";
 
 type Dependencies<Messages extends Message> = {

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import type { JobDispatcherPort, JobQueuePort } from "../src/job-queue.port";
 import { JobQueueAdapterNoop } from "../src/job-queue-noop.adapter";
+import type { JobDispatcherPort, JobQueuePort } from "../src/job-queue.port";
 import { JobRegistryAdapter } from "../src/job-registry.adapter";
 import { JobRetryPolicyLimitStrategy } from "../src/job-retry-policy-limit.strategy";
 import { SEND_EMAIL_JOB, SendEmailJobSchema, type SendEmailJobType } from "../src/modules/system/jobs";

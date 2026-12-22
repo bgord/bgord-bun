@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { AbVariant } from "../src/ab-variant.vo";
 import { AbVariantName } from "../src/ab-variant-name.vo";
 import { AbVariantSelector } from "../src/ab-variant-selector.service";
 import { AbVariantWeight } from "../src/ab-variant-weight.vo";
+import { AbVariant } from "../src/ab-variant.vo";
 import { AbVariants } from "../src/ab-variants.vo";
 import { Hash } from "../src/hash.vo";
 

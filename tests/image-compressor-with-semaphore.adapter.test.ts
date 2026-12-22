@@ -1,8 +1,8 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import type { ImageCompressorStrategy } from "../src/image-compressor.port";
 import { ImageCompressorNoopAdapter } from "../src/image-compressor-noop.adapter";
 import { ImageCompressorWithSemaphoreAdapter } from "../src/image-compressor-with-semaphore.adapter";
+import type { ImageCompressorStrategy } from "../src/image-compressor.port";
 import { Semaphore } from "../src/semaphore.service";
 import * as mocks from "./mocks";
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Hono } from "hono";
-import type { EndpointPort } from "../src/endpoint.port";
 import { EndpointHonoAdapter } from "../src/endpoint-hono.adapter";
+import type { EndpointPort } from "../src/endpoint.port";
 import type { HasRequestJson } from "../src/request-context.port";
 import * as mocks from "./mocks";
 

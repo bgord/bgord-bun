@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { Hono } from "hono";
 import * as v from "valibot";
-import { FileDraft } from "../src/file-draft.service";
 import { FileDraftTarGz } from "../src/file-draft-tar-gz.service";
+import { FileDraft } from "../src/file-draft.service";
 import * as mocks from "./mocks";
 
 const bundle = v.parse(tools.Basename, "bundle");

@@ -1,5 +1,5 @@
-import type { GenericJob } from "./job.types";
 import type { JobFailerPort } from "./job-failer.port";
+import type { GenericJob } from "./job.types";
 
 export class JobFailerCollectingAdapter implements JobFailerPort {
   readonly failed: Array<GenericJob["id"]> = [];

@@ -1,4 +1,3 @@
-import type { MailerPort } from "./mailer.port";
 import {
   MailerWithLoggerAdapter,
   type MailerWithLoggerAdapterDependencies,
@@ -8,6 +7,7 @@ import {
   type MailerWithRetryAdapterConfig,
   type MailerWithRetryAdapterDependencies,
 } from "./mailer-with-retry.adapter";
+import type { MailerPort } from "./mailer.port";
 
 export class MailerBuilder {
   constructor(private readonly inner: MailerPort) {}

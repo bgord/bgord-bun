@@ -2,8 +2,8 @@ import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { ClockFixedAdapter } from "../src/clock-fixed.adapter";
 import { FileInspectionNoopAdapter } from "../src/file-inspection-noop.adapter";
-import { PrerequisiteVerification, PrerequisiteVerificationOutcome } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierBackupAdapter } from "../src/prerequisite-verifier-backup.adapter";
+import { PrerequisiteVerification, PrerequisiteVerificationOutcome } from "../src/prerequisite-verifier.port";
 import * as mocks from "./mocks";
 
 const file = tools.FilePathAbsolute.fromString("/var/backups/app/last-success.stamp");

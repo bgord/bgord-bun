@@ -1,11 +1,11 @@
-import type { GenericEvent } from "./event.types";
-import type { EventFinderPort } from "./event-finder.port";
 import type { EventFinderLastPort } from "./event-finder-last.port";
+import type { EventFinderPort } from "./event-finder.port";
 import type { EventInserterPort } from "./event-inserter.port";
 import type { EventFinderConfig, EventStorePort } from "./event-store.port";
 import type { EventStreamType } from "./event-stream.vo";
 import type { EventUpcasterPort } from "./event-upcaster.port";
 import type { EventValidatorRegistryPort } from "./event-validator-registry.port";
+import type { GenericEvent } from "./event.types";
 import type { PayloadSerializerPort } from "./payload-serializer.port";
 
 type Config = {

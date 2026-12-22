@@ -1,7 +1,7 @@
 import * as tools from "@bgord/tools";
-import type { RedactorStrategy } from "./redactor.strategy";
 import { RedactorKey } from "./redactor-key.vo";
 import { RedactorMask } from "./redactor-mask.strategy";
+import type { RedactorStrategy } from "./redactor.strategy";
 
 export class RedactorUrlQuery implements RedactorStrategy {
   private readonly keys: Set<string>;

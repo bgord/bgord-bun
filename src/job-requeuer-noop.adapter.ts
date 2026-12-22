@@ -1,6 +1,6 @@
 import type * as tools from "@bgord/tools";
-import type { GenericJob } from "./job.types";
 import type { JobRequeuerPort } from "./job-requeuer.port";
+import type { GenericJob } from "./job.types";
 
 export class JobRequeuerNoopAdapter implements JobRequeuerPort {
   async requeue(

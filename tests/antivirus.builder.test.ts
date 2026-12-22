@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import { AntivirusBuilder } from "../src/antivirus.builder";
 import { AntivirusNoopAdapter } from "../src/antivirus-noop.adapter";
+import { AntivirusBuilder } from "../src/antivirus.builder";
 import { ClockFixedAdapter } from "../src/clock-fixed.adapter";
 import { CorrelationStorage } from "../src/correlation-storage.service";
 import { LoggerCollectingAdapter } from "../src/logger-collecting.adapter";

@@ -1,8 +1,8 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import type { ImageGrayscaleStrategy } from "../src/image-grayscale.port";
 import { ImageGrayscaleNoopAdapter } from "../src/image-grayscale-noop.adapter";
 import { ImageGrayscaleWithSemaphoreAdapter } from "../src/image-grayscale-with-semaphore.adapter";
+import type { ImageGrayscaleStrategy } from "../src/image-grayscale.port";
 import { Semaphore } from "../src/semaphore.service";
 import * as mocks from "./mocks";
 

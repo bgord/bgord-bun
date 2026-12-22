@@ -17,8 +17,8 @@ import { ReactiveConfigNoopAdapter } from "../src/reactive-config-noop.adapter";
 import { ReactiveConfigWithLoggerAdapter } from "../src/reactive-config-with-logger.adapter";
 import { SetupHono } from "../src/setup-hono.service";
 import { Maintenance } from "../src/shield-maintenance.strategy";
-import { TimeZoneOffsetMiddleware } from "../src/time-zone-offset.middleware";
 import type { TimeZoneOffsetVariables } from "../src/time-zone-offset-hono.middleware";
+import { TimeZoneOffsetMiddleware } from "../src/time-zone-offset.middleware";
 import * as mocks from "./mocks";
 
 type Config = { Variables: TimeZoneOffsetVariables & CorrelationVariables & LanguageDetectorVariables };

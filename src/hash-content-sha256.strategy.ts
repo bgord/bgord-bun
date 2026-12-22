@@ -1,5 +1,5 @@
-import { Hash } from "./hash.vo";
 import type { HashContentStrategy } from "./hash-content.strategy";
+import { Hash } from "./hash.vo";
 
 export class HashContentSha256Strategy implements HashContentStrategy {
   async hash(content: string): Promise<Hash> {

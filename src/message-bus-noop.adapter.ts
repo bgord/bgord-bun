@@ -1,5 +1,5 @@
-import type { Message, ToMessageMap } from "./message.types";
 import type { MessageBusPort } from "./message-bus.port";
+import type { Message, ToMessageMap } from "./message.types";
 
 export class MessageBusNoopAdapter<Messages extends Message> implements MessageBusPort<Messages> {
   async emit<M extends Messages>(_message: M): Promise<void> {}

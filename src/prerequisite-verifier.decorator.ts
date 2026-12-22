@@ -3,7 +3,6 @@ import type { CacheResolverStrategy } from "./cache-resolver.strategy";
 import type { ClockPort } from "./clock.port";
 import type { HashContentStrategy } from "./hash-content.strategy";
 import type { LoggerPort } from "./logger.port";
-import type { PrerequisiteVerifierPort } from "./prerequisite-verifier.port";
 import { PrerequisiteVerifierWithCacheAdapter } from "./prerequisite-verifier-with-cache.adapter";
 import {
   PrerequisiteVerifierWithFailSafeAdapter,
@@ -12,6 +11,7 @@ import {
 import { PrerequisiteVerifierWithLoggerAdapter } from "./prerequisite-verifier-with-logger.adapter";
 import { PrerequisiteVerifierWithRetryAdapter } from "./prerequisite-verifier-with-retry.adapter";
 import { PrerequisiteVerifierWithTimeoutAdapter } from "./prerequisite-verifier-with-timeout.adapter";
+import type { PrerequisiteVerifierPort } from "./prerequisite-verifier.port";
 import type { RetryConfig } from "./retry.service";
 import type { SleeperPort } from "./sleeper.port";
 import type { TimeoutRunnerPort } from "./timeout-runner.port";

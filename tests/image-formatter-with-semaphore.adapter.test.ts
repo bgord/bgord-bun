@@ -1,8 +1,8 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import type { ImageFormatterStrategy } from "../src/image-formatter.port";
 import { ImageFormatterNoopAdapter } from "../src/image-formatter-noop.adapter";
 import { ImageFormatterWithSemaphoreAdapter } from "../src/image-formatter-with-semaphore.adapter";
+import type { ImageFormatterStrategy } from "../src/image-formatter.port";
 import { Semaphore } from "../src/semaphore.service";
 import * as mocks from "./mocks";
 

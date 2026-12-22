@@ -5,8 +5,8 @@ import { AuthSessionReaderNoopAdapter } from "../src/auth-session-reader-noop.ad
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
 import { ShieldAuthHonoStrategy } from "../src/shield-auth-hono.strategy";
 import { SseHonoHandler } from "../src/sse-hono.handler";
-import { SseRegistryAdapter } from "../src/sse-registry.adapter";
 import { SseRegistryWithLimitAdapter } from "../src/sse-registry-with-limit.adapter";
+import { SseRegistryAdapter } from "../src/sse-registry.adapter";
 import { SubjectRequestResolver } from "../src/subject-request-resolver.vo";
 import { SubjectSegmentUserStrategy } from "../src/subject-segment-user.strategy";
 import * as mocks from "./mocks";

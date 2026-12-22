@@ -1,6 +1,6 @@
 import type { CryptoKeyProviderPort } from "./crypto-key-provider.port";
-import { EncryptionKey } from "./encryption-key.vo";
 import type { EncryptionKeyValueType } from "./encryption-key-value.vo";
+import { EncryptionKey } from "./encryption-key.vo";
 
 export class CryptoKeyProviderMemoryAdapter implements CryptoKeyProviderPort {
   constructor(private readonly ENCRYPTION_KEY_VALUE: EncryptionKeyValueType) {}

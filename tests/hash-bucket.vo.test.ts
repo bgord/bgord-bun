@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import { Hash } from "../src/hash.vo";
 import { HashBucket } from "../src/hash-bucket.vo";
+import { Hash } from "../src/hash.vo";
 
 const a = Hash.fromString("a".repeat(64));
 const f = Hash.fromString("f".repeat(64));

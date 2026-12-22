@@ -2,8 +2,8 @@ import type * as hono from "hono";
 import { defineMiddleware } from "hono/handler";
 import { HTTPException } from "hono/http-exception";
 import type { AuthSessionReaderPort } from "./auth-session-reader.port";
-import { RequestIdentityError } from "./request-context.port";
 import { RequestContextHonoAdapter } from "./request-context-hono.adapter";
+import { RequestIdentityError } from "./request-context.port";
 import { ShieldAuthStrategy } from "./shield-auth.strategy";
 
 type Dependencies<User, Session> = { AuthSessionReader: AuthSessionReaderPort<User, Session> };

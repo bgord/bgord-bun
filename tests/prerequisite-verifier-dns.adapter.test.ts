@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import dns from "node:dns/promises";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierDnsAdapter } from "../src/prerequisite-verifier-dns.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import * as mocks from "./mocks";
 
 const result = { address: mocks.hostname, family: 4 };

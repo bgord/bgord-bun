@@ -1,6 +1,6 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
-import type { GenericEvent } from "./event.types";
 import type { EventValidatorRegistryPort } from "./event-validator-registry.port";
+import type { GenericEvent } from "./event.types";
 import { StandardSchemaValidator } from "./standard-schema-validator.service";
 
 export type GenericEventSchemaRegistry<Event> = Readonly<

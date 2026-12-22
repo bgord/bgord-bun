@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
-import type { WebhookSignatureType } from "./webhook-signature.vo";
 import type { WebhookSignatureCreatorStrategy } from "./webhook-signature-creator.strategy";
+import type { WebhookSignatureType } from "./webhook-signature.vo";
 import type { WebhookVerifierStrategy } from "./webhook-verifier.strategy";
 
 type Config = { WebhookSignatureCreator: WebhookSignatureCreatorStrategy };

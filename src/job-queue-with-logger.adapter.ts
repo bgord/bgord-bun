@@ -1,10 +1,10 @@
 import type * as tools from "@bgord/tools";
 import type { ClockPort } from "./clock.port";
 import { CorrelationStorage } from "./correlation-storage.service";
-import type { GenericJob } from "./job.types";
 import type { JobQueuePort } from "./job-queue.port";
 import type { JobHandler } from "./job-registry.port";
 import type { JobRetryPolicyStrategy } from "./job-retry-policy.strategy";
+import type { GenericJob } from "./job.types";
 import type { LoggerPort } from "./logger.port";
 import { Stopwatch } from "./stopwatch.service";
 

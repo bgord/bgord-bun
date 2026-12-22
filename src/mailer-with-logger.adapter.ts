@@ -1,8 +1,8 @@
 import type { ClockPort } from "./clock.port";
 import { CorrelationStorage } from "./correlation-storage.service";
 import type { LoggerPort } from "./logger.port";
-import type { MailerPort } from "./mailer.port";
 import type { MailerTemplate } from "./mailer-template.vo";
+import type { MailerPort } from "./mailer.port";
 import { Stopwatch } from "./stopwatch.service";
 
 export type MailerWithLoggerAdapterDependencies = { inner: MailerPort; Logger: LoggerPort; Clock: ClockPort };

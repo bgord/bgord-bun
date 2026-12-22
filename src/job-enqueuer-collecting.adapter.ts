@@ -1,6 +1,6 @@
 import type * as tools from "@bgord/tools";
-import type { GenericJobSerialized } from "./job.types";
 import type { JobEnqueuerPort } from "./job-enqueuer.port";
+import type { GenericJobSerialized } from "./job.types";
 
 export class JobEnqueuerCollectingAdapter implements JobEnqueuerPort {
   readonly enqueued: Array<{ job: GenericJobSerialized; delay?: tools.Duration }> = [];

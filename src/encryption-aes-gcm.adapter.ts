@@ -2,8 +2,8 @@ import type * as tools from "@bgord/tools";
 import type { AtomicFileWriterPort } from "./atomic-file-writer.port";
 import { CryptoAesGcm } from "./crypto-aes-gcm.service";
 import type { CryptoKeyProviderPort } from "./crypto-key-provider.port";
-import type { EncryptionPort, EncryptionRecipe } from "./encryption.port";
 import { EncryptionIV } from "./encryption-iv.vo";
+import type { EncryptionPort, EncryptionRecipe } from "./encryption.port";
 import type { FileInspectionPort } from "./file-inspection.port";
 import type { FileReaderRawPort } from "./file-reader-raw.port";
 

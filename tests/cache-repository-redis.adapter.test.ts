@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import type { CacheRepositoryTtlType } from "../src/cache-repository.port";
 import { CacheRepositoryRedisAdapter } from "../src/cache-repository-redis.adapter";
+import type { CacheRepositoryTtlType } from "../src/cache-repository.port";
 import * as mocks from "./mocks";
 import * as testcase from "./testcases";
 

@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import { LanguageDetectorMiddleware } from "../src/language-detector.middleware";
 import { LanguageDetectorCookieStrategy } from "../src/language-detector-cookie.strategy";
 import { LanguageDetectorHeaderStrategy } from "../src/language-detector-header.strategy";
 import { LanguageDetectorQueryStrategy } from "../src/language-detector-query.strategy";
+import { LanguageDetectorMiddleware } from "../src/language-detector.middleware";
 import * as mocks from "./mocks";
 import { RequestContextBuilder } from "./request-context-builder";
 

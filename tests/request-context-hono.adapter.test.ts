@@ -6,8 +6,8 @@ import { ETagExtractorHonoMiddleware } from "../src/etag-extractor-hono.middlewa
 import { LanguageDetectorHeaderStrategy } from "../src/language-detector-header.strategy";
 import { LanguageDetectorHonoMiddleware } from "../src/language-detector-hono.middleware";
 import { RequestContextHonoAdapter } from "../src/request-context-hono.adapter";
-import { TimeZoneOffsetMiddleware } from "../src/time-zone-offset.middleware";
 import { TimeZoneOffsetHonoMiddleware } from "../src/time-zone-offset-hono.middleware";
+import { TimeZoneOffsetMiddleware } from "../src/time-zone-offset.middleware";
 import { WeakETagExtractorHeaderStrategy } from "../src/weak-etag-extractor-header.strategy";
 import { WeakETagExtractorHonoMiddleware } from "../src/weak-etag-extractor-hono.middleware";
 import * as mocks from "./mocks";

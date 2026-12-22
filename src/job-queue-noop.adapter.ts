@@ -1,8 +1,8 @@
 import type * as tools from "@bgord/tools";
-import type { GenericJob } from "./job.types";
 import type { JobQueuePort } from "./job-queue.port";
 import type { JobHandler, JobRegistryPort } from "./job-registry.port";
 import type { JobRetryPolicyStrategy } from "./job-retry-policy.strategy";
+import type { GenericJob } from "./job.types";
 
 type Config<Job extends GenericJob> = { registry: JobRegistryPort<Job> };
 

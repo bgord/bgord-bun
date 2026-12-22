@@ -1,7 +1,7 @@
-import type { GenericEvent } from "./event.types";
 import type { EventFinderConfig, EventStorePort } from "./event-store.port";
 import type { EventStreamType } from "./event-stream.vo";
 import type { EventValidatorRegistryPort } from "./event-validator-registry.port";
+import type { GenericEvent } from "./event.types";
 import type { EventBusPort } from "./message-bus.port";
 
 type Dependencies<Event extends GenericEvent> = {

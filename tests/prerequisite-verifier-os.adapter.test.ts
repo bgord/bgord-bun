@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierOsAdapter } from "../src/prerequisite-verifier-os.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 
 const accepted = ["Darwin", "Linux"];
 

@@ -1,8 +1,8 @@
 // [BUN DEPENDENCY]
 import type { Database } from "bun:sqlite";
-import type { GenericJob } from "./job.types";
 import type { JobCompleterPort } from "./job-completer.port";
 import { JobStatusEnum } from "./job-status.vo";
+import type { GenericJob } from "./job.types";
 
 type Dependencies = { db: Database };
 

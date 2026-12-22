@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { NonceProviderDeterministicAdapter } from "../src/nonce-provider-deterministic.adapter";
-import { SSRService } from "../src/ssr.service";
 import { SsrCsp } from "../src/ssr-csp";
+import { SSRService } from "../src/ssr.service";
 import * as mocks from "./mocks";
 
 describe("SSRService", () => {

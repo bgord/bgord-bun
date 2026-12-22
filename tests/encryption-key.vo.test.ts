@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { EncryptionKey } from "../src/encryption-key.vo";
 import { EncryptionKeyValue } from "../src/encryption-key-value.vo";
+import { EncryptionKey } from "../src/encryption-key.vo";
 
 const hex = v.parse(
   EncryptionKeyValue,

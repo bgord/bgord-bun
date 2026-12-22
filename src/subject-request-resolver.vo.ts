@@ -1,5 +1,5 @@
-import type { Hash } from "./hash.vo";
 import type { HashContentStrategy } from "./hash-content.strategy";
+import type { Hash } from "./hash.vo";
 import type { RequestContext } from "./request-context.port";
 import type {
   SubjectSegmentRequestStrategy,

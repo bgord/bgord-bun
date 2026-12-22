@@ -1,8 +1,8 @@
 import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
-import { SseRegistryAdapter } from "../src/sse-registry.adapter";
 import { SseRegistryWithLimitAdapter } from "../src/sse-registry-with-limit.adapter";
+import { SseRegistryAdapter } from "../src/sse-registry.adapter";
 import { SubjectRequestResolver } from "../src/subject-request-resolver.vo";
 import { SubjectSegmentUserStrategy } from "../src/subject-segment-user.strategy";
 import * as mocks from "./mocks";

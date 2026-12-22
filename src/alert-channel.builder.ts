@@ -1,4 +1,3 @@
-import type { AlertChannelPort } from "./alert-channel.port";
 import {
   AlertChannelWithLoggerAdapter,
   type AlertChannelWithLoggerAdapterDependencies,
@@ -13,6 +12,7 @@ import {
   type AlertChannelWithTimeoutAdapterConfig,
   type AlertChannelWithTimeoutAdapterDependencies,
 } from "./alert-channel-with-timeout.adapter";
+import type { AlertChannelPort } from "./alert-channel.port";
 
 export class AlertChannelBuilder {
   constructor(private readonly inner: AlertChannelPort) {}

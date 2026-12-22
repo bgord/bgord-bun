@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { CertificateInspectorNoopAdapter } from "../src/certificate-inspector-noop.adapter";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierSSLCertificateExpiryAdapter } from "../src/prerequisite-verifier-ssl-certificate-expiry.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import * as mocks from "./mocks";
 
 class CertificateInspectorUnavailableAdapter {

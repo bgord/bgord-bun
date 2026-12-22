@@ -2,9 +2,9 @@
 import type { Database } from "bun:sqlite";
 import type * as tools from "@bgord/tools";
 import type { ClockPort } from "./clock.port";
-import type { GenericJob } from "./job.types";
 import type { JobRequeuerPort } from "./job-requeuer.port";
 import { JobStatusEnum } from "./job-status.vo";
+import type { GenericJob } from "./job.types";
 
 type Dependencies = { db: Database; Clock: ClockPort };
 

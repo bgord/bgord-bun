@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { CommandBusPort, EventBusPort, MessageBusPort } from "../src/message-bus.port";
 import { MessageBusCollectingAdapter } from "../src/message-bus-collecting.adapter";
+import type { CommandBusPort, EventBusPort, MessageBusPort } from "../src/message-bus.port";
 import type * as mocks from "./mocks";
 
 describe("MessageBusPort", () => {

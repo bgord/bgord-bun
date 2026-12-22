@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierMemoryAdapter } from "../src/prerequisite-verifier-memory.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 
 const maximum = tools.Size.fromMB(2);
 

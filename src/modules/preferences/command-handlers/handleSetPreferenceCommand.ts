@@ -24,7 +24,10 @@ type Dependencies<K extends string> = {
 type AcceptedEvent = Events.PreferenceSetEventType;
 
 export const handleSetPreferenceCommand =
-  <D extends VO.PreferenceDefinitionType>(definitions: ReadonlyArray<VO.PreferenceDefinitionValidType<D>>, deps: Dependencies<D["key"]>) =>
+  <D extends VO.PreferenceDefinitionType>(
+    definitions: ReadonlyArray<VO.PreferenceDefinitionValidType<D>>,
+    deps: Dependencies<D["key"]>,
+  ) =>
   async (command: Commands.SetPreferenceCommandType) => {
     const definition = definitions.find((candidate) => candidate.key === command.payload.preference);
 

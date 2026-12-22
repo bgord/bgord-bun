@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { Hono } from "hono";
 import { ReactiveConfigNoopAdapter } from "../src/reactive-config-noop.adapter";
-import { Maintenance } from "../src/shield-maintenance.strategy";
 import { ShieldMaintenanceHonoStrategy } from "../src/shield-maintenance-hono.strategy";
+import { Maintenance } from "../src/shield-maintenance.strategy";
 
 const MaintenanceConfigEnabled = new ReactiveConfigNoopAdapter(Maintenance, {
   enabled: tools.FeatureFlagEnum.yes,

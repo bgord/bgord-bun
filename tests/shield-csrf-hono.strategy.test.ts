@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Hono } from "hono";
-import { ShieldCsrfStrategyError } from "../src/shield-csrf.strategy";
 import { ShieldCsrfHonoStrategy } from "../src/shield-csrf-hono.strategy";
+import { ShieldCsrfStrategyError } from "../src/shield-csrf.strategy";
 
 const APP_ORIGIN = "http://localhost:3000";
 const EVIL_ORIGIN = "https://evil.example";

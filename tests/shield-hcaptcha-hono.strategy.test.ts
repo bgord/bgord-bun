@@ -1,8 +1,8 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { Hono } from "hono";
 import { HCaptchaService } from "../src/hcaptcha.service";
-import { ShieldHcaptchaHonoStrategy } from "../src/shield-hcaptcha-hono.strategy";
 import { ShieldHcaptchaLocalHonoStrategy } from "../src/shield-hcaptcha-hono-local.strategy";
+import { ShieldHcaptchaHonoStrategy } from "../src/shield-hcaptcha-hono.strategy";
 import * as mocks from "./mocks";
 
 const INVALID_TOKEN = "invalid-token";

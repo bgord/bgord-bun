@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
+import { ImageGrayscaleNoopAdapter } from "../src/image-grayscale-noop.adapter";
 import type {
   ImageGrayscaleInPlaceStrategy,
   ImageGrayscaleOutputPathStrategy,
 } from "../src/image-grayscale.port";
-import { ImageGrayscaleNoopAdapter } from "../src/image-grayscale-noop.adapter";
 
 const adapter = new ImageGrayscaleNoopAdapter();
 

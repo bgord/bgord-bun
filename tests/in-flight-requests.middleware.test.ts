@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import { InFlightRequestsMiddleware } from "../src/in-flight-requests.middleware";
 import { InFlightRequestsTracker } from "../src/in-flight-requests-tracker.service";
+import { InFlightRequestsMiddleware } from "../src/in-flight-requests.middleware";
 
 describe("InFlightRequestsMiddleware", () => {
   test("increment", async () => {

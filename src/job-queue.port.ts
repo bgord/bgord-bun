@@ -1,7 +1,7 @@
 import type * as tools from "@bgord/tools";
-import type { GenericJob } from "./job.types";
 import type { JobHandler } from "./job-registry.port";
 import type { JobRetryPolicyStrategy } from "./job-retry-policy.strategy";
+import type { GenericJob } from "./job.types";
 
 export interface JobDispatcherPort<in Job extends GenericJob> {
   enqueue<EnqueuedJob extends Job>(job: EnqueuedJob, delay?: tools.Duration): Promise<EnqueuedJob>;

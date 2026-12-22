@@ -1,8 +1,8 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import os from "node:os";
 import * as tools from "@bgord/tools";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierRamAdapter } from "../src/prerequisite-verifier-ram.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 
 const minimum = tools.Size.fromMB(512);
 

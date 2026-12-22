@@ -1,8 +1,8 @@
 // [BUN DEPENDENCY]
 import * as v from "valibot";
 import type { WebhookSecretType } from "./webhook-secret.vo";
-import { WebhookSignature, type WebhookSignatureType } from "./webhook-signature.vo";
 import type { WebhookSignatureCreatorStrategy } from "./webhook-signature-creator.strategy";
+import { WebhookSignature, type WebhookSignatureType } from "./webhook-signature.vo";
 
 export class WebhookSignatureCreatorSha256Strategy implements WebhookSignatureCreatorStrategy {
   constructor(private readonly secret: WebhookSecretType) {}

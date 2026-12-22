@@ -1,6 +1,6 @@
 import * as tools from "@bgord/tools";
-import { Hash } from "./hash.vo";
 import type { HashFilePort, HashFileResult } from "./hash-file.port";
+import { Hash } from "./hash.vo";
 
 export class HashFileNoopAdapter implements HashFilePort {
   async hash(_path: tools.FilePathAbsolute | tools.FilePathRelative): Promise<HashFileResult> {

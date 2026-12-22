@@ -1,6 +1,6 @@
 import { describe, expect, jest, test } from "bun:test";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierSQLiteConnectionAdapter } from "../src/prerequisite-verifier-sqlite-connection.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import * as mocks from "./mocks";
 
 describe("PrerequisiteVerifierSQLiteConnectionAdapter", () => {

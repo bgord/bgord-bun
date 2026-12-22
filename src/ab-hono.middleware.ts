@@ -1,7 +1,7 @@
 import type { MiddlewareHandler } from "hono";
-import { AbMiddleware } from "./ab.middleware";
 import type { AbAssignmentStrategy } from "./ab-assignment.strategy";
 import type { AbVariant } from "./ab-variant.vo";
+import { AbMiddleware } from "./ab.middleware";
 import type { MiddlewareHonoPort } from "./middleware-hono.port";
 import { RequestContextHonoAdapter } from "./request-context-hono.adapter";
 

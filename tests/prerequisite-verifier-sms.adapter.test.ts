@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierSmsAdapter } from "../src/prerequisite-verifier-sms.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { SmsNoopAdapter } from "../src/sms-noop.adapter";
 import * as mocks from "./mocks";
 

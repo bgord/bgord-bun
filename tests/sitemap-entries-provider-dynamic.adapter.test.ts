@@ -1,9 +1,9 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as v from "valibot";
-import { Sitemap } from "../src/sitemap.service";
 import { SitemapEntriesProviderDynamicAdapter } from "../src/sitemap-entries-provider-dynamic.adapter";
 import { SitemapEntry } from "../src/sitemap-entry.vo";
 import { SitemapUrl } from "../src/sitemap-url.vo";
+import { Sitemap } from "../src/sitemap.service";
 import * as mocks from "./mocks";
 
 type Article = { slug: string };

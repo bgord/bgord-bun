@@ -5,11 +5,11 @@ import { CacheRepositoryInMemoryAdapter } from "../src/cache-repository-in-memor
 import { CacheResolverReadThroughStrategy } from "../src/cache-resolver-read-through.strategy";
 import { ClockSystemAdapter } from "../src/clock-system.adapter";
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
-import { Sitemap } from "../src/sitemap.service";
 import { SitemapEntriesProviderStaticAdapter } from "../src/sitemap-entries-provider-static.adapter";
 import { SitemapEntriesProviderWithCacheAdapter } from "../src/sitemap-entries-provider-with-cache.adapter";
 import { SitemapEntry } from "../src/sitemap-entry.vo";
 import { SitemapUrl } from "../src/sitemap-url.vo";
+import { Sitemap } from "../src/sitemap.service";
 import { SubjectApplicationResolver } from "../src/subject-application-resolver.vo";
 import { SubjectSegmentFixedStrategy } from "../src/subject-segment-fixed.strategy";
 

@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import os from "node:os";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierRunningUserAdapter } from "../src/prerequisite-verifier-running-user.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 
 const username = "appuser";
 const userInfo = { username, uid: 0, gid: 0, shell: "", homedir: "" };

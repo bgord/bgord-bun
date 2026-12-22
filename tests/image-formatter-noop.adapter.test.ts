@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import type { ImageFormatterStrategy } from "../src/image-formatter.port";
 import { ImageFormatterNoopAdapter } from "../src/image-formatter-noop.adapter";
+import type { ImageFormatterStrategy } from "../src/image-formatter.port";
 
 const adapter = new ImageFormatterNoopAdapter();
 

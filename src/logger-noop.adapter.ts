@@ -1,9 +1,9 @@
-import type { LoggerPort } from "./logger.port";
 import {
   LoggerState,
   type LoggerStatsProviderPort,
   type LoggerStatsSnapshot,
 } from "./logger-stats-provider.port";
+import type { LoggerPort } from "./logger.port";
 
 export class LoggerNoopAdapter implements LoggerPort, LoggerStatsProviderPort {
   error: LoggerPort["error"] = (_log): void => {};

@@ -2,13 +2,13 @@ import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { Hono } from "hono";
 import * as v from "valibot";
-import { Sitemap } from "../src/sitemap.service";
 import { SitemapChangefreqEnum } from "../src/sitemap-changefreq.vo";
 import { SitemapEntriesProviderStaticAdapter } from "../src/sitemap-entries-provider-static.adapter";
 import { SitemapEntry } from "../src/sitemap-entry.vo";
 import { SitemapHonoHandler } from "../src/sitemap-hono.handler";
 import { SitemapPriority } from "../src/sitemap-priority.vo";
 import { SitemapUrl } from "../src/sitemap-url.vo";
+import { Sitemap } from "../src/sitemap.service";
 import * as mocks from "./mocks";
 
 const one = v.parse(SitemapUrl, "https://one.com/");

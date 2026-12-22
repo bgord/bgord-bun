@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
+import { ImageCompressorNoopAdapter } from "../src/image-compressor-noop.adapter";
 import type {
   ImageCompressorInPlaceStrategy,
   ImageCompressorOutputPathStrategy,
 } from "../src/image-compressor.port";
-import { ImageCompressorNoopAdapter } from "../src/image-compressor-noop.adapter";
 
 const adapter = new ImageCompressorNoopAdapter();
 

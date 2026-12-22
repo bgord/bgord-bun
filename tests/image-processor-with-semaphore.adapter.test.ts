@@ -1,9 +1,9 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import type { ImageProcessorStrategy } from "../src/image-processor.port";
 import { ImageProcessorNoopAdapter } from "../src/image-processor-noop.adapter";
 import { ImageProcessorWithSemaphoreAdapter } from "../src/image-processor-with-semaphore.adapter";
+import type { ImageProcessorStrategy } from "../src/image-processor.port";
 import { Semaphore } from "../src/semaphore.service";
 import * as mocks from "./mocks";
 

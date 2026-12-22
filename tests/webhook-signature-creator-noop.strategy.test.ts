@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { WebhookSignature } from "../src/webhook-signature.vo";
 import { WebhookSignatureCreatorNoopStrategy } from "../src/webhook-signature-creator-noop.strategy";
+import { WebhookSignature } from "../src/webhook-signature.vo";
 
 const signature = v.parse(WebhookSignature, "beef");
 const body = "test-body";

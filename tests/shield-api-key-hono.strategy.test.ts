@@ -6,8 +6,8 @@ import { ErrorClassifierHttpExceptionHonoStrategy } from "../src/error-classifie
 import { ErrorHonoHandler } from "../src/error-hono.handler";
 import { HttpExceptionErrors } from "../src/http-exception-errors";
 import { LoggerNoopAdapter } from "../src/logger-noop.adapter";
-import { ShieldApiKeyStrategy } from "../src/shield-api-key.strategy";
 import { ShieldApiKeyHonoStrategy } from "../src/shield-api-key-hono.strategy";
+import { ShieldApiKeyStrategy } from "../src/shield-api-key.strategy";
 
 const onError = new ErrorHonoHandler([new ErrorClassifierHttpExceptionHonoStrategy([HttpExceptionErrors])], {
   Logger: new LoggerNoopAdapter(),

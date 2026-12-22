@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierSQLiteAdapter } from "../src/prerequisite-verifier-sqlite.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import * as mocks from "./mocks";
 
 describe("PrerequisiteVerifierSQLiteAdapter", () => {

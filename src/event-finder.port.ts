@@ -1,6 +1,6 @@
-import type { GenericEvent, GenericEventSerialized } from "./event.types";
 import type { EventFinderConfig } from "./event-store.port";
 import type { EventStreamType } from "./event-stream.vo";
+import type { GenericEvent, GenericEventSerialized } from "./event.types";
 
 export interface EventFinderPort {
   find(

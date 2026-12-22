@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { Port } from "../src/port.vo";
-import { Prerequisite } from "../src/prerequisite.vo";
-import { PrerequisiteVerification, PrerequisiteVerificationOutcome } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierPortAdapter } from "../src/prerequisite-verifier-port.adapter";
+import { PrerequisiteVerification, PrerequisiteVerificationOutcome } from "../src/prerequisite-verifier.port";
+import { Prerequisite } from "../src/prerequisite.vo";
 import { ReadinessHandler, ReadinessStatusCode } from "../src/readiness.handler";
 import { RedactorNoop } from "../src/redactor-noop.strategy";
 import * as mocks from "./mocks";

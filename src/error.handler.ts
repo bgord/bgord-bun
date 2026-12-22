@@ -1,6 +1,6 @@
-import type { ErrorClassifierStrategy } from "./error-classifier.strategy";
 import { ErrorClassifierUnknownStrategy } from "./error-classifier-unknown.strategy";
 import { ErrorClassifierWithLoggerStrategy } from "./error-classifier-with-logger.strategy";
+import type { ErrorClassifierStrategy } from "./error-classifier.strategy";
 import type { LoggerPort } from "./logger.port";
 import type { HasRequestUrl } from "./request-context.port";
 

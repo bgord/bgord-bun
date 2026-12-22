@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { AbAssignmentHashStrategy } from "../src/ab-assignment-hash.strategy";
-import { AbVariant } from "../src/ab-variant.vo";
 import { AbVariantName } from "../src/ab-variant-name.vo";
 import { AbVariantWeight } from "../src/ab-variant-weight.vo";
+import { AbVariant } from "../src/ab-variant.vo";
 import { AbVariants } from "../src/ab-variants.vo";
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
 import { SubjectRequestResolver } from "../src/subject-request-resolver.vo";

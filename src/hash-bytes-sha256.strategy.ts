@@ -1,5 +1,5 @@
-import { Hash } from "./hash.vo";
 import type { HashBytesStrategy } from "./hash-bytes.strategy";
+import { Hash } from "./hash.vo";
 
 export class HashBytesSha256Strategy implements HashBytesStrategy {
   async hash(content: ArrayBuffer): Promise<Hash> {

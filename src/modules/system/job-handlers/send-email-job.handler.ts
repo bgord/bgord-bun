@@ -1,5 +1,5 @@
-import type { MailerPort } from "../../../mailer.port";
 import { MailerTemplate } from "../../../mailer-template.vo";
+import type { MailerPort } from "../../../mailer.port";
 import type { SendEmailJobType } from "../jobs";
 
 type Dependencies = { Mailer: MailerPort };

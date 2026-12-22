@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import { CorrelationMiddleware } from "../src/correlation.middleware";
 import { CorrelationId } from "../src/correlation-id.vo";
+import { CorrelationMiddleware } from "../src/correlation.middleware";
 import { IdProviderDeterministicAdapter } from "../src/id-provider-deterministic.adapter";
 import * as mocks from "./mocks";
 import { RequestContextBuilder } from "./request-context-builder";

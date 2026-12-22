@@ -1,8 +1,8 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import type { ImageBlurStrategy } from "../src/image-blur.port";
 import { ImageBlurNoopAdapter } from "../src/image-blur-noop.adapter";
 import { ImageBlurWithSemaphoreAdapter } from "../src/image-blur-with-semaphore.adapter";
+import type { ImageBlurStrategy } from "../src/image-blur.port";
 import { Semaphore } from "../src/semaphore.service";
 import * as mocks from "./mocks";
 

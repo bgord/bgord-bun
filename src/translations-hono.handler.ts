@@ -3,8 +3,8 @@ import type { Handler } from "hono";
 import type { HandlerHonoPort } from "./handler-hono.port";
 import type { LanguageDetectorVariables } from "./language-detector-hono.middleware";
 import type { Languages } from "./languages.vo";
-import { TranslationsHandler } from "./translations.handler";
 import type { TranslationsProviderPort } from "./translations-provider.port";
+import { TranslationsHandler } from "./translations.handler";
 
 type Dependencies = { TranslationsProvider: TranslationsProviderPort };
 

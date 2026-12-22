@@ -3,9 +3,9 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { FileInspectionNoopAdapter } from "../src/file-inspection-noop.adapter";
 import { FileReaderRawNoopAdapter } from "../src/file-reader-raw-noop.adapter";
-import { Hash } from "../src/hash.vo";
 import { HashBytesSha256Strategy } from "../src/hash-bytes-sha256.strategy";
 import { HashFileSha256Adapter } from "../src/hash-file-sha256.adapter";
+import { Hash } from "../src/hash.vo";
 import * as mocks from "./mocks";
 
 const jpegMime = tools.Mime.fromString("image/jpeg");

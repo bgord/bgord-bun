@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import type { ImageResizerInPlaceStrategy, ImageResizerOutputPathStrategy } from "../src/image-resizer.port";
 import { ImageResizerNoopAdapter } from "../src/image-resizer-noop.adapter";
+import type { ImageResizerInPlaceStrategy, ImageResizerOutputPathStrategy } from "../src/image-resizer.port";
 
 const maxSide = v.parse(tools.ImageWidth, 512);
 const adapter = new ImageResizerNoopAdapter();

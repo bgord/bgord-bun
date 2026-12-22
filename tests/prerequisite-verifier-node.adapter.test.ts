@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierNodeAdapter } from "../src/prerequisite-verifier-node.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 
 const version = tools.PackageVersion.fromVersionString("20.0.0");
 

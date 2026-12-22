@@ -1,6 +1,6 @@
 import type { AbAssignmentStrategy } from "./ab-assignment.strategy";
-import type { AbVariant } from "./ab-variant.vo";
 import { AbVariantSelector } from "./ab-variant-selector.service";
+import type { AbVariant } from "./ab-variant.vo";
 import type { AbVariants } from "./ab-variants.vo";
 import type { RequestContext } from "./request-context.port";
 import type { SubjectRequestResolver } from "./subject-request-resolver.vo";

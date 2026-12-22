@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { FileInspectionNoopAdapter } from "../src/file-inspection-noop.adapter";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierDirectoryAdapter } from "../src/prerequisite-verifier-directory.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 
 const directory = v.parse(tools.DirectoryPathAbsoluteSchema, "/var/app/uploads");
 

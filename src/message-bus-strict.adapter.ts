@@ -1,5 +1,5 @@
-import type { Message, ToMessageMap } from "./message.types";
 import type { MessageBusPort } from "./message-bus.port";
+import type { Message, ToMessageMap } from "./message.types";
 
 export const MessageBusStrictAdapterError = {
   NoHandler: "message.bus.strict.adapter.no.handler",

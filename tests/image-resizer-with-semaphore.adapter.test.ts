@@ -1,9 +1,9 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import type { ImageResizerStrategy } from "../src/image-resizer.port";
 import { ImageResizerNoopAdapter } from "../src/image-resizer-noop.adapter";
 import { ImageResizerWithSemaphoreAdapter } from "../src/image-resizer-with-semaphore.adapter";
+import type { ImageResizerStrategy } from "../src/image-resizer.port";
 import { Semaphore } from "../src/semaphore.service";
 import * as mocks from "./mocks";
 

@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { AbAssignmentCookieStrategy } from "../src/ab-assignment-cookie.strategy";
-import { AbVariant } from "../src/ab-variant.vo";
 import { AbVariantName } from "../src/ab-variant-name.vo";
 import { AbVariantWeight } from "../src/ab-variant-weight.vo";
+import { AbVariant } from "../src/ab-variant.vo";
 import { AbVariants } from "../src/ab-variants.vo";
 import { RequestContextBuilder } from "./request-context-builder";
 

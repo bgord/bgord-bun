@@ -1,6 +1,6 @@
-import type { GenericEvent } from "./event.types";
-import type { EventUpcasterPort } from "./event-upcaster.port";
 import type { EventUpcasterStep } from "./event-upcaster-step.vo";
+import type { EventUpcasterPort } from "./event-upcaster.port";
+import type { GenericEvent } from "./event.types";
 
 const EventUpcasterChainAdapterError = {
   DuplicateStep: "event.upcaster.chain.duplicate.step",

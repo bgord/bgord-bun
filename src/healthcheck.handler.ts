@@ -6,12 +6,12 @@ import type { CommitShaValueType } from "./commit-sha-value.vo";
 import type { JobQueueStatsProviderPort, JobQueueStatsSnapshot } from "./job-queue-stats-provider.port";
 import type { LoggerStatsProviderPort, LoggerStatsSnapshot } from "./logger-stats-provider.port";
 import type { NodeEnvironmentEnum } from "./node-env.vo";
-import { Prerequisite, type PrerequisiteLabelType } from "./prerequisite.vo";
+import { PrerequisiteVerifierSelfAdapter } from "./prerequisite-verifier-self.adapter";
 import {
   PrerequisiteVerificationOutcome,
   type PrerequisiteVerificationResult,
 } from "./prerequisite-verifier.port";
-import { PrerequisiteVerifierSelfAdapter } from "./prerequisite-verifier-self.adapter";
+import { Prerequisite, type PrerequisiteLabelType } from "./prerequisite.vo";
 import type { ReactiveConfigPort } from "./reactive-config.port";
 import type { RedactorStrategy } from "./redactor.strategy";
 import type { RuntimeStatsProviderPort } from "./runtime-stats-provider.port";

@@ -1,6 +1,6 @@
-import type { GenericEvent, GenericEventSerialized } from "./event.types";
 import type { EventFinderPort } from "./event-finder.port";
 import type { EventStreamType } from "./event-stream.vo";
+import type { GenericEvent, GenericEventSerialized } from "./event.types";
 
 export class EventFinderNoopAdapter implements EventFinderPort {
   constructor(private readonly events: ReadonlyArray<GenericEventSerialized>) {}

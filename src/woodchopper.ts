@@ -1,6 +1,11 @@
 import * as tools from "@bgord/tools";
 import type { ClockPort } from "./clock.port";
 import {
+  LoggerState,
+  type LoggerStatsProviderPort,
+  type LoggerStatsSnapshot,
+} from "./logger-stats-provider.port";
+import {
   type LoggerAppType,
   type LoggerEntry,
   type LoggerEntryBare,
@@ -8,11 +13,6 @@ import {
   type LoggerPort,
   LogLevelEnum,
 } from "./logger.port";
-import {
-  LoggerState,
-  type LoggerStatsProviderPort,
-  type LoggerStatsSnapshot,
-} from "./logger-stats-provider.port";
 import type { NodeEnvironmentEnum } from "./node-env.vo";
 import type { RedactorStrategy } from "./redactor.strategy";
 import type { WoodchopperDiagnosticsStrategy } from "./woodchopper-diagnostics.strategy";

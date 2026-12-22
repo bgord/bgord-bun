@@ -1,6 +1,6 @@
 import type { Client } from "./client.vo";
-import type { Hash } from "./hash.vo";
 import type { HashContentStrategy } from "./hash-content.strategy";
+import type { Hash } from "./hash.vo";
 import type { VisitorIdStrategy } from "./visitor-id.strategy";
 
 type Dependencies = { HashContent: HashContentStrategy };

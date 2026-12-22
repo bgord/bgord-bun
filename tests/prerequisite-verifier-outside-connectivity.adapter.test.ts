@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierOutsideConnectivityAdapter } from "../src/prerequisite-verifier-outside-connectivity.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import * as mocks from "./mocks";
 
 const prerequisite = new PrerequisiteVerifierOutsideConnectivityAdapter();

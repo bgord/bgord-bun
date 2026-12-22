@@ -9,9 +9,9 @@ import { JobQueueStatsProviderNoopAdapter } from "../src/job-queue-stats-provide
 import { LoggerStatsProviderNoopAdapter } from "../src/logger-stats-provider-noop.adapter";
 import { NodeEnvironmentEnum } from "../src/node-env.vo";
 import { Port } from "../src/port.vo";
-import { Prerequisite } from "../src/prerequisite.vo";
-import { PrerequisiteVerification, PrerequisiteVerificationOutcome } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierPortAdapter } from "../src/prerequisite-verifier-port.adapter";
+import { PrerequisiteVerification, PrerequisiteVerificationOutcome } from "../src/prerequisite-verifier.port";
+import { Prerequisite } from "../src/prerequisite.vo";
 import { ReactiveConfigNoopAdapter } from "../src/reactive-config-noop.adapter";
 import { RedactorComposite } from "../src/redactor-composite.strategy";
 import { RedactorErrorCauseDepthLimit } from "../src/redactor-error-cause-depth-limit.strategy";

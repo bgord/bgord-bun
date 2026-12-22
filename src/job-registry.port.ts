@@ -1,5 +1,5 @@
-import type { GenericJob } from "./job.types";
 import type { JobRetryPolicyStrategy } from "./job-retry-policy.strategy";
+import type { GenericJob } from "./job.types";
 
 export type JobHandler<Job extends GenericJob> = (job: Job) => Promise<void>;
 

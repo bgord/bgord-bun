@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Languages } from "../src/languages.vo";
-import { TranslationsHandler } from "../src/translations.handler";
 import { TranslationsProviderNoopAdapter } from "../src/translations-provider-noop.adapter";
+import { TranslationsHandler } from "../src/translations.handler";
 
 const SupportedLanguages = ["pl", "en"] as const;
 const languages = new Languages(SupportedLanguages, "en");

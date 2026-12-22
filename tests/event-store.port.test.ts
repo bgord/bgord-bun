@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { EventStorePort } from "../src/event-store.port";
 import { EventStoreCollectingAdapter } from "../src/event-store-collecting.adapter";
+import type { EventStorePort } from "../src/event-store.port";
 import type * as System from "../src/modules/system";
 
 type HourHasPassed = System.Events.HourHasPassedEventType;

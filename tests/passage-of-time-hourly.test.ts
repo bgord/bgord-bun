@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { ClockFixedAdapter } from "../src/clock-fixed.adapter";
-import { CommitSha } from "../src/commit-sha.vo";
 import type { CommitShaValueType } from "../src/commit-sha-value.vo";
+import { CommitSha } from "../src/commit-sha.vo";
 import { CorrelationStorage } from "../src/correlation-storage.service";
 import { CronTaskHandlerBareStrategy } from "../src/cron-task-handler-bare.strategy";
 import { EventStoreCollectingAdapter } from "../src/event-store-collecting.adapter";

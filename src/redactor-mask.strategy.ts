@@ -1,6 +1,6 @@
 import * as tools from "@bgord/tools";
-import type { RedactorStrategy } from "./redactor.strategy";
 import { RedactorKey } from "./redactor-key.vo";
+import type { RedactorStrategy } from "./redactor.strategy";
 
 export class RedactorMask implements RedactorStrategy {
   static readonly DEFAULT_KEYS: ReadonlyArray<string> = [

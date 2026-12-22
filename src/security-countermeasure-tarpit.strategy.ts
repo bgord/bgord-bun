@@ -3,11 +3,11 @@ import * as v from "valibot";
 import { CorrelationStorage } from "./correlation-storage.service";
 import type { LoggerPort } from "./logger.port";
 import type { SecurityContext } from "./security-context.vo";
-import type { SecurityAction, SecurityCountermeasureStrategy } from "./security-countermeasure.strategy";
 import {
   SecurityCountermeasureName,
   type SecurityCountermeasureNameType,
 } from "./security-countermeasure-name.vo";
+import type { SecurityAction, SecurityCountermeasureStrategy } from "./security-countermeasure.strategy";
 
 type Dependencies = { Logger: LoggerPort };
 type Config = { duration: tools.Duration; after: SecurityAction };

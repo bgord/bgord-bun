@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import type { GenericEvent, GenericEventSerialized } from "../src/event.types";
 import { EventEnvelopeSchema } from "../src/event-envelope";
 import { EventFinderLastNoopAdapter } from "../src/event-finder-last-noop.adapter";
 import { EventFinderNoopAdapter } from "../src/event-finder-noop.adapter";
@@ -11,6 +10,7 @@ import { EventStream } from "../src/event-stream.vo";
 import { EventUpcasterChainAdapter } from "../src/event-upcaster-chain.adapter";
 import { EventUpcasterStep } from "../src/event-upcaster-step.vo";
 import { EventValidatorRegistryAdapter } from "../src/event-validator-registry.adapter";
+import type { GenericEvent, GenericEventSerialized } from "../src/event.types";
 import * as System from "../src/modules/system";
 import { PayloadSerializerCollectingAdapter } from "../src/payload-serializer-collecting.adapter";
 import { PayloadSerializerJsonAdapter } from "../src/payload-serializer-json.adapter";

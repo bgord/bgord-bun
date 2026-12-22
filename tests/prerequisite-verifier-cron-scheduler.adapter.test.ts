@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { CronSchedulerNoopAdapter } from "../src/cron-scheduler-noop.adapter";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierCronSchedulerAdapter } from "../src/prerequisite-verifier-cron-scheduler.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 
 const CronScheduler = new CronSchedulerNoopAdapter();
 

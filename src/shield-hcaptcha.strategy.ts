@@ -1,5 +1,5 @@
-import { HCaptchaService } from "./hcaptcha.service";
 import type { HCaptchaSecretKeyType } from "./hcaptcha-secret-key.vo";
+import { HCaptchaService } from "./hcaptcha.service";
 import type { HasRequestForm, HasRequestJson } from "./request-context.port";
 
 export const ShieldHcaptchaStrategyError = { Rejected: "shield.hcaptcha.rejected" };

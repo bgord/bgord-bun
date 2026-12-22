@@ -1,7 +1,7 @@
 import type { ClockPort } from "./clock.port";
 import type { LoggerPort } from "./logger.port";
-import type { Prerequisite } from "./prerequisite.vo";
 import { PrerequisiteVerificationOutcome } from "./prerequisite-verifier.port";
+import type { Prerequisite } from "./prerequisite.vo";
 
 export const PrerequisitesError = { Failure: "prerequisites.failure" };
 

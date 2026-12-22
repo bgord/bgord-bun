@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { Hono } from "hono";
-import { CorrelationMiddleware } from "../src/correlation.middleware";
 import { CorrelationHonoMiddleware, type CorrelationVariables } from "../src/correlation-hono.middleware";
 import { CorrelationStorage } from "../src/correlation-storage.service";
+import { CorrelationMiddleware } from "../src/correlation.middleware";
 import { IdProviderDeterministicAdapter } from "../src/id-provider-deterministic.adapter";
 import * as mocks from "./mocks";
 

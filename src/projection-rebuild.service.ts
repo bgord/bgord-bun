@@ -1,9 +1,9 @@
 import type * as tools from "@bgord/tools";
 import { CorrelationStorage } from "./correlation-storage.service";
-import type { GenericEvent } from "./event.types";
 import type { EventLogEntry, EventLogReaderPort } from "./event-log-reader.port";
 import type { EventUpcasterPort } from "./event-upcaster.port";
 import type { EventValidatorRegistryPort } from "./event-validator-registry.port";
+import type { GenericEvent } from "./event.types";
 import type { LoggerPort } from "./logger.port";
 import type { EventBusPort } from "./message-bus.port";
 import type { PayloadSerializerPort } from "./payload-serializer.port";

@@ -11,5 +11,4 @@ export type PreferenceDefinitionValidType<D extends PreferenceDefinitionType> =
   D["default"] extends StandardSchemaV1.InferOutput<D["schema"]> | null ? D : never;
 
 export type PreferenceValueType<D extends PreferenceDefinitionType> =
-  | StandardSchemaV1.InferOutput<D["schema"]>
-  | D["default"];
+  StandardSchemaV1.InferOutput<D["schema"]> | D["default"];

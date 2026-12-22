@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import type { RequestContext } from "./request-context.port";
-import type { SecurityRuleStrategy } from "./security-rule.strategy";
 import { SecurityRuleName, type SecurityRuleNameType } from "./security-rule-name.vo";
+import type { SecurityRuleStrategy } from "./security-rule.strategy";
 
 export const SecurityRuleAndStrategyError = {
   MissingRules: "security.rule.and.adapter.error.missing.rules",

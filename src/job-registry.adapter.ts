@@ -1,7 +1,7 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
-import type { GenericJob } from "./job.types";
 import type { JobHandler, JobRegistryPort } from "./job-registry.port";
 import type { JobRetryPolicyStrategy } from "./job-retry-policy.strategy";
+import type { GenericJob } from "./job.types";
 import { StandardSchemaValidator } from "./standard-schema-validator.service";
 
 export type JobRegistryEntry<Specific extends GenericJob> = {

@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierExternalApiAdapter } from "../src/prerequisite-verifier-external-api.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import * as mocks from "./mocks";
 
 const prerequisite = new PrerequisiteVerifierExternalApiAdapter({ request: () => fetch("http://api") });

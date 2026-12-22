@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierTimezoneUtcAdapter } from "../src/prerequisite-verifier-timezone-utc.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 
 const prerequisite = new PrerequisiteVerifierTimezoneUtcAdapter();
 

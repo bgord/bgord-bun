@@ -1,8 +1,8 @@
 // [BUN DEPENDENCY]
 import type * as tools from "@bgord/tools";
 import type { AtomicFileWriterPort } from "./atomic-file-writer.port";
-import type { ImageSupportedType } from "./image.types";
 import type { ImageResizerPort, ImageResizerStrategy } from "./image-resizer.port";
+import type { ImageSupportedType } from "./image.types";
 
 type Dependencies = {
   AtomicFileWriter: AtomicFileWriterPort;

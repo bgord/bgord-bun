@@ -1,5 +1,5 @@
-import type { GenericEvent, GenericEventSerialized } from "./event.types";
 import type { EventStreamType } from "./event-stream.vo";
+import type { GenericEvent, GenericEventSerialized } from "./event.types";
 
 export interface EventFinderLastPort {
   findLast(

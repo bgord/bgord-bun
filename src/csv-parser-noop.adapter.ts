@@ -1,5 +1,5 @@
-import type { CsvParsedRowType } from "./csv.types";
 import type { CsvParserPort } from "./csv-parser.port";
+import type { CsvParsedRowType } from "./csv.types";
 
 export class CsvParserNoopAdapter implements CsvParserPort {
   constructor(private readonly result: ReadonlyArray<CsvParsedRowType>) {}

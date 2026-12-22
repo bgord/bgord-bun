@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import { AlertChannelBuilder } from "../src/alert-channel.builder";
 import { AlertChannelNoopAdapter } from "../src/alert-channel-noop.adapter";
+import { AlertChannelBuilder } from "../src/alert-channel.builder";
 import { ClockFixedAdapter } from "../src/clock-fixed.adapter";
 import { CorrelationStorage } from "../src/correlation-storage.service";
 import { LoggerCollectingAdapter } from "../src/logger-collecting.adapter";

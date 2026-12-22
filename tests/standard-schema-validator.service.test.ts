@@ -17,7 +17,10 @@ describe("StandardSchemaValidator", () => {
 
   test("validation error - issues", () => {
     expect(() => StandardSchemaValidator.validate(v.string("name.type"), 123)).toThrow(
-      expect.objectContaining({ message: "name.type", issues: [expect.objectContaining({ message: "name.type" })] }),
+      expect.objectContaining({
+        message: "name.type",
+        issues: [expect.objectContaining({ message: "name.type" })],
+      }),
     );
   });
 

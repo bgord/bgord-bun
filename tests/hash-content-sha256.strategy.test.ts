@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { Hash } from "../src/hash.vo";
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
+import { Hash } from "../src/hash.vo";
 
 describe("HashContentSha256Strategy", () => {
   test("happy path", async () => {

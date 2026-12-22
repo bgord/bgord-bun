@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { Client } from "../src/client.vo";
 import { ClientIp } from "../src/client-ip.vo";
 import { ClientUserAgent } from "../src/client-user-agent.vo";
+import { Client } from "../src/client.vo";
 import * as mocks from "./mocks";
 
 const ipVO = v.parse(ClientIp, mocks.ip);

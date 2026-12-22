@@ -1,4 +1,3 @@
-import type { AntivirusPort } from "./antivirus.port";
 import {
   AntivirusWithLoggerAdapter,
   type AntivirusWithLoggerAdapterDependencies,
@@ -7,6 +6,7 @@ import {
   AntivirusWithSemaphoreAdapter,
   type AntivirusWithSemaphoreAdapterDependencies,
 } from "./antivirus-with-semaphore.adapter";
+import type { AntivirusPort } from "./antivirus.port";
 
 export class AntivirusBuilder {
   constructor(private readonly inner: AntivirusPort) {}

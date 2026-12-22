@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { CorrelationStorage } from "../src/correlation-storage.service";
-import { ErrorHandler } from "../src/error.handler";
 import { ErrorClassifierMessageMapStrategy } from "../src/error-classifier-message-map.strategy";
+import { ErrorHandler } from "../src/error.handler";
 import { LoggerCollectingAdapter } from "../src/logger-collecting.adapter";
 import { LoggerNoopAdapter } from "../src/logger-noop.adapter";
 import * as mocks from "./mocks";

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import { Hash } from "../src/hash.vo";
 import { HashFileNoopAdapter } from "../src/hash-file-noop.adapter";
+import { Hash } from "../src/hash.vo";
 
 const adapter = new HashFileNoopAdapter();
 

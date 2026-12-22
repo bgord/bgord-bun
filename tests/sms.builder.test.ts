@@ -5,8 +5,8 @@ import { CorrelationStorage } from "../src/correlation-storage.service";
 import { LoggerCollectingAdapter } from "../src/logger-collecting.adapter";
 import { RetryBackoffNoopStrategy } from "../src/retry-backoff-noop.strategy";
 import { SleeperNoopAdapter } from "../src/sleeper-noop.adapter";
-import { SmsBuilder } from "../src/sms.builder";
 import { SmsNoopAdapter } from "../src/sms-noop.adapter";
+import { SmsBuilder } from "../src/sms.builder";
 import * as mocks from "./mocks";
 
 const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);

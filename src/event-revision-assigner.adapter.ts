@@ -1,7 +1,7 @@
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import type { GenericEventSerialized } from "./event.types";
 import type { EventRevisionAssignerPort } from "./event-revision-assigner.port";
+import type { GenericEventSerialized } from "./event.types";
 
 export class EventRevisionAssignerAdapter implements EventRevisionAssignerPort {
   static readonly EMPTY_STREAM_REVISION = -1;

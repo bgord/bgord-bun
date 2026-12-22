@@ -1,13 +1,13 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { ClockFixedAdapter } from "../src/clock-fixed.adapter";
 import { LoggerCollectingAdapter } from "../src/logger-collecting.adapter";
-import { Prerequisite } from "../src/prerequisite.vo";
 import { PrerequisiteRunnerStartup } from "../src/prerequisite-runner-startup.service";
 import {
   PrerequisiteVerification,
   type PrerequisiteVerificationResult,
   type PrerequisiteVerifierPort,
 } from "../src/prerequisite-verifier.port";
+import { Prerequisite } from "../src/prerequisite.vo";
 import * as mocks from "./mocks";
 
 const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);

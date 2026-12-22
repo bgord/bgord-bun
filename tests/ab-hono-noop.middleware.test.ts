@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { Hono } from "hono";
 import * as v from "valibot";
-import type { AbVariables } from "../src/ab-hono.middleware";
 import { AbHonoNoopMiddleware } from "../src/ab-hono-noop.middleware";
-import { AbVariant } from "../src/ab-variant.vo";
+import type { AbVariables } from "../src/ab-hono.middleware";
 import { AbVariantName } from "../src/ab-variant-name.vo";
 import { AbVariantWeight } from "../src/ab-variant-weight.vo";
+import { AbVariant } from "../src/ab-variant.vo";
 
 type Config = { Variables: AbVariables };
 

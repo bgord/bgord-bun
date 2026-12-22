@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { Hono } from "hono";
-import { TimeZoneOffsetMiddleware } from "../src/time-zone-offset.middleware";
 import type { TimeZoneOffsetVariables } from "../src/time-zone-offset-hono.middleware";
 import { TimeZoneOffsetHonoMiddleware } from "../src/time-zone-offset-hono.middleware";
+import { TimeZoneOffsetMiddleware } from "../src/time-zone-offset.middleware";
 
 type Config = { Variables: TimeZoneOffsetVariables };
 

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { Port } from "../src/port.vo";
-import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 import { PrerequisiteVerifierPortAdapter } from "../src/prerequisite-verifier-port.adapter";
+import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 
 const port = v.parse(Port, 43210);
 

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import type { ImageProcessorStrategy } from "../src/image-processor.port";
 import { ImageProcessorNoopAdapter } from "../src/image-processor-noop.adapter";
+import type { ImageProcessorStrategy } from "../src/image-processor.port";
 
 const maxSide = v.parse(tools.ImageWidth, 256);
 const adapter = new ImageProcessorNoopAdapter();

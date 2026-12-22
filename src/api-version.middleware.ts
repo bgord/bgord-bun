@@ -2,8 +2,8 @@ import type * as tools from "@bgord/tools";
 import type { BuildInfoType } from "./build-info.vo";
 import type { CacheResolverStrategy } from "./cache-resolver.strategy";
 import type { HashContentStrategy } from "./hash-content.strategy";
-import type { ReactiveConfigPort } from "./reactive-config.port";
 import { ReactiveConfigWithCacheAdapter } from "./reactive-config-with-cache.adapter";
+import type { ReactiveConfigPort } from "./reactive-config.port";
 
 export type ApiVersionMiddlewareDependencies = {
   CacheResolver: CacheResolverStrategy;

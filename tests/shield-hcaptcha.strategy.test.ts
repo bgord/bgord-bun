@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { HCaptchaService } from "../src/hcaptcha.service";
-import { ShieldHcaptchaStrategy, ShieldHcaptchaStrategyField } from "../src/shield-hcaptcha.strategy";
 import { ShieldHcaptchaLocalHonoStrategy } from "../src/shield-hcaptcha-hono-local.strategy";
+import { ShieldHcaptchaStrategy, ShieldHcaptchaStrategyField } from "../src/shield-hcaptcha.strategy";
 import * as mocks from "./mocks";
 import { RequestContextBuilder } from "./request-context-builder";
 

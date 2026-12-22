@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { WebhookSecret } from "../src/webhook-secret.vo";
-import { WebhookSignature } from "../src/webhook-signature.vo";
 import { WebhookSignatureCreatorSha256Strategy } from "../src/webhook-signature-creator-sha256.strategy";
+import { WebhookSignature } from "../src/webhook-signature.vo";
 import { WebhookVerifierSha256Strategy } from "../src/webhook-verifier-sha256.strategy";
 
 const secret = v.parse(WebhookSecret, "test-secret");

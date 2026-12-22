@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { WebhookId } from "../src/webhook-id.vo";
 import { WebhookIdExtractorHeaderStrategy } from "../src/webhook-id-extractor-header.strategy";
+import { WebhookId } from "../src/webhook-id.vo";
 import { RequestContextBuilder } from "./request-context-builder";
 
 const header = "x-webhook-id";
