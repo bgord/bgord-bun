@@ -21,7 +21,7 @@ describe("PrerequisiteVerifierBunAdapter", () => {
   test("failure - lower version", async () => {
     const prerequisite = new PrerequisiteVerifierBunAdapter({ version, current: "0.1.0" });
 
-    expect(await prerequisite.verify()).toEqual(PrerequisiteVerification.failure("Version: 1.0.0"));
+    expect(await prerequisite.verify()).toEqual(PrerequisiteVerification.failure("Version: 0.1.0"));
   });
 
   test("failure - invalid version", async () => {

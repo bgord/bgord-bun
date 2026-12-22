@@ -11,12 +11,12 @@ export class PrerequisiteVerifierOsAdapter implements PrerequisiteVerifierPort {
   constructor(private readonly config: Config) {}
 
   async verify(): Promise<PrerequisiteVerificationResult> {
-    const type = os.type().toLowerCase();
+    const type = os.type();
 
-    if (this.config.accepted.map((given) => given.toLowerCase()).includes(type)) {
+    if (this.config.accepted.map((given) => given.toLowerCase()).includes(type.toLowerCase())) {
       return PrerequisiteVerification.success;
     }
-    return PrerequisiteVerification.failure(`Unacceptable os: ${this.config.accepted.join(", ")}`);
+    return PrerequisiteVerification.failure(`Unacceptable os: ${type}`);
   }
 
   get kind(): string {

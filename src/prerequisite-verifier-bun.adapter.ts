@@ -15,7 +15,7 @@ export class PrerequisiteVerifierBunAdapter implements PrerequisiteVerifierPort 
       const current = tools.PackageVersion.fromVersionString(this.config.current);
 
       if (current.isGreaterThanOrEqual(this.config.version)) return PrerequisiteVerification.success;
-      return PrerequisiteVerification.failure(`Version: ${this.config.version.toString()}`);
+      return PrerequisiteVerification.failure(`Version: ${this.config.current}`);
     } catch {
       return PrerequisiteVerification.failure(`Invalid version passed: ${this.config.current}`);
     }

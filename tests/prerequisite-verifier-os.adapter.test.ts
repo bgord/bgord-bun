@@ -1,4 +1,5 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
+import os from "node:os";
 import { PrerequisiteVerifierOsAdapter } from "../src/prerequisite-verifier-os.adapter";
 import { PrerequisiteVerification } from "../src/prerequisite-verifier.port";
 
@@ -12,11 +13,10 @@ describe("PrerequisiteVerifierOsAdapter", () => {
   });
 
   test("failure", async () => {
+    using _ = spyOn(os, "type").mockReturnValue("Darwin");
     const prerequisite = new PrerequisiteVerifierOsAdapter({ accepted: ["Nokia", "Samsung"] });
 
-    expect(await prerequisite.verify()).toEqual(
-      PrerequisiteVerification.failure("Unacceptable os: Nokia, Samsung"),
-    );
+    expect(await prerequisite.verify()).toEqual(PrerequisiteVerification.failure("Unacceptable os: Darwin"));
   });
 
   test("kind", () => {
