@@ -11,6 +11,7 @@ import type { HashContentStrategy } from "./hash-content.strategy";
 import { HttpLoggerHonoMiddleware } from "./http-logger-hono.middleware";
 import type { HttpLoggerConfig } from "./http-logger.middleware";
 import type { IdProviderPort } from "./id-provider.port";
+import { InFlightRequestsHonoMiddleware } from "./in-flight-requests-hono.middleware";
 import { LanguageDetectorHonoMiddleware } from "./language-detector-hono.middleware";
 import type { LanguageDetectorMiddlewareConfig } from "./language-detector.middleware";
 import type { LoggerPort } from "./logger.port";
@@ -49,6 +50,7 @@ export class SetupHono {
     deps: Dependencies,
   ): Array<MiddlewareHandler> {
     return [
+      new InFlightRequestsHonoMiddleware().handle(),
       new CorrelationHonoMiddleware(deps).handle(),
       new ShieldMaintenanceHonoStrategy(config.maintenanceMode).handle(),
       new TrailingSlashHonoMiddleware().handle(),

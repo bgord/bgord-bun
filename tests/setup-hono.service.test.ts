@@ -10,6 +10,7 @@ import { CorrelationStorage } from "../src/correlation-storage.service";
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
 import { UNINFORMATIVE_HEADERS } from "../src/http-logger.middleware";
 import { IdProviderDeterministicAdapter } from "../src/id-provider-deterministic.adapter";
+import { InFlightRequestsTracker } from "../src/in-flight-requests-tracker.service";
 import { LanguageDetectorHeaderStrategy } from "../src/language-detector-header.strategy";
 import type { LanguageDetectorVariables } from "../src/language-detector-hono.middleware";
 import { LoggerNoopAdapter } from "../src/logger-noop.adapter";
@@ -96,6 +97,19 @@ describe("SetupHono", () => {
 
     expect(response.status).toEqual(503);
     expect(await response.json()).toEqual({ reason: "maintenance" });
+  });
+
+  test("in flight requests", async () => {
+    InFlightRequestsTracker._resetForTest();
+    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
+    const app = new Hono()
+      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .get("/ping", () => Response.json({ inFlight: InFlightRequestsTracker.get() }));
+
+    const response = await app.request("/ping", {}, mocks.connInfo);
+
+    expect(await response.json()).toEqual({ inFlight: 1 });
+    expect(InFlightRequestsTracker.get()).toEqual(tools.Int.of(0));
   });
 
   test("trailing slash trim", async () => {
