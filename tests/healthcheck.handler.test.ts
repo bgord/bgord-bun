@@ -163,6 +163,23 @@ describe("HealthcheckHandler", () => {
     expect(result.code).toEqual(207);
   });
 
+  test("424 - job queue stats failure", async () => {
+    using _ = spyOn(JobQueueStatsProvider, "getStats").mockRejectedValue(mocks.IntentionalError);
+    const handler = new HealthcheckHandler(
+      { Env: NodeEnvironmentEnum.production, redactor, prerequisites: [mocks.PrerequisiteFail] },
+      { ...deps, JobQueueStatsProvider },
+    );
+
+    const result = await handler.check();
+
+    expect(result.code).toEqual(424);
+    expect(result.details.map((detail) => detail.outcome.outcome)).toEqual([
+      PrerequisiteVerificationOutcome.success,
+      PrerequisiteVerificationOutcome.failure,
+    ]);
+    expect(result.queue).toEqual(undefined);
+  });
+
   test("424", async () => {
     using _osCpus = spyOn(os, "cpus").mockReturnValue(mocks.osCpus);
     using _osHostname = spyOn(os, "hostname").mockReturnValue(mocks.osHostname);

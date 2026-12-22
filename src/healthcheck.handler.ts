@@ -176,7 +176,7 @@ export class HealthcheckHandler {
         inFlight,
       },
       logger: this.deps.LoggerStatsProvider?.getStats(),
-      queue: await this.deps.JobQueueStatsProvider?.getStats(),
+      queue: await this.deps.JobQueueStatsProvider?.getStats().catch(() => undefined),
       ms: stopwatch.stop().ms,
       timestamp: this.deps.Clock.now().ms,
       headers: { "Cache-Control": "no-store" },
