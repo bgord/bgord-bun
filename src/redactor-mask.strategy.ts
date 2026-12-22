@@ -1,42 +1,19 @@
 import * as tools from "@bgord/tools";
-import { RedactorKey } from "./redactor-key.vo";
+import { RedactorKeys } from "./redactor-keys.vo";
 import type { RedactorStrategy } from "./redactor.strategy";
 
 export class RedactorMask implements RedactorStrategy {
-  static readonly DEFAULT_KEYS: ReadonlyArray<string> = [
-    "authorization",
-    "proxy-authorization",
-    "cookie",
-    "set-cookie",
-    "x-api-key",
-    "x-auth-token",
-    "apikey",
-    "token",
-    "accesstoken",
-    "refreshtoken",
-    "idtoken",
-    "password",
-    "currentpassword",
-    "newpassword",
-    "passwordconfirmation",
-    "clientsecret",
-    "privatekey",
-    "secret",
-    "otp",
-    "code",
-  ];
+  static readonly DEFAULT_KEYS = RedactorKeys.DEFAULT;
 
-  private readonly keys: Set<string>;
+  private readonly keys: RedactorKeys;
 
   constructor(keys?: ReadonlyArray<string>) {
-    this.keys = new Set(
-      (keys?.length ? keys : RedactorMask.DEFAULT_KEYS).map((key) => RedactorKey.fromString(key).get()),
-    );
+    this.keys = new RedactorKeys(keys);
   }
 
   redact<T>(input: T): T {
     return tools.deepCloneWith(input, (_value, key) =>
-      typeof key === "string" && this.keys.has(RedactorKey.fromString(key).get()) ? "***" : undefined,
+      typeof key === "string" && this.keys.has(key) ? "***" : undefined,
     );
   }
 }

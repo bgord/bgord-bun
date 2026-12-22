@@ -1,15 +1,12 @@
 import * as tools from "@bgord/tools";
-import { RedactorKey } from "./redactor-key.vo";
-import { RedactorMask } from "./redactor-mask.strategy";
+import { RedactorKeys } from "./redactor-keys.vo";
 import type { RedactorStrategy } from "./redactor.strategy";
 
 export class RedactorUrlQuery implements RedactorStrategy {
-  private readonly keys: Set<string>;
+  private readonly keys: RedactorKeys;
 
   constructor(keys?: ReadonlyArray<string>) {
-    this.keys = new Set(
-      (keys?.length ? keys : RedactorMask.DEFAULT_KEYS).map((key) => RedactorKey.fromString(key).get()),
-    );
+    this.keys = new RedactorKeys(keys);
   }
 
   redact<T>(input: T): T {
@@ -27,7 +24,7 @@ export class RedactorUrlQuery implements RedactorStrategy {
     const masked = new URLSearchParams(
       Array.from(new URLSearchParams(query), ([key, value]) => [
         key,
-        this.keys.has(RedactorKey.fromString(key).get()) ? "***" : this.mask(value),
+        this.keys.has(key) ? "***" : this.mask(value),
       ]),
     );
 
