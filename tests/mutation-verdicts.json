@@ -12,11 +12,6 @@
       "note": "src/antivirus-clamav.adapter.ts - greedy signature group and optional trailing whitespace make the mutated regex match identically"
     },
     {
-      "review_key": "bc322cf61de7ddae",
-      "verdict": "equivalent",
-      "note": "src/antivirus-clamav.adapter.ts - greedy signature group and optional trailing whitespace make the mutated regex match identically"
-    },
-    {
       "review_key": "c1b18ab458c63a86",
       "verdict": "equivalent",
       "note": "src/cache-repository-in-memory.adapter.ts - store size never exceeds capacity"
@@ -60,11 +55,6 @@
       "review_key": "e16783c8b51d1cde",
       "verdict": "equivalent",
       "note": "src/semaphore.service.ts - active count never exceeds the limit"
-    },
-    {
-      "review_key": "4e927e8e48d96656",
-      "verdict": "equivalent",
-      "note": "src/sse-registry-with-limit.adapter.ts - count never exceeds the limit"
     },
     {
       "review_key": "d88d59e857925fc5",

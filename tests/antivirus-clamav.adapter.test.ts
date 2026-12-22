@@ -24,7 +24,7 @@ describe("AntivirusClamavAdapter", () => {
   test("scan - clean - false", async () => {
     using _ = spyOn(Bun, "spawn").mockImplementation(() => ({
       // @ts-expect-error Partial access
-      stdout: mocks.stringToStream("stream: Eicar-Test-Signature FOUND\n"),
+      stdout: mocks.stringToStream("stream: Eicar-Test-Signature FOUND"),
       exitCode: 1,
     }));
 
@@ -37,7 +37,7 @@ describe("AntivirusClamavAdapter", () => {
   test("scan - clean - false - irregular whitespace", async () => {
     using _ = spyOn(Bun, "spawn").mockImplementation(() => ({
       // @ts-expect-error Partial access
-      stdout: mocks.stringToStream("stream:  Eicar-Test-Signature FOUND"),
+      stdout: mocks.stringToStream("stream:  Eicar-Test-Signature FOUND \n"),
       exitCode: 1,
     }));
 

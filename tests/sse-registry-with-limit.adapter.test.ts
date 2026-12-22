@@ -31,6 +31,18 @@ describe("SseRegistryWithLimitAdapter", async () => {
     expect(register).toHaveBeenCalledTimes(2);
   });
 
+  test("register - inner above the limit", async () => {
+    const inner = new SseRegistryAdapter<mocks.MessageType>();
+    const registry = new SseRegistryWithLimitAdapter<mocks.MessageType>({ inner, limit });
+    inner.register(subject.hex.get(), jest.fn());
+    inner.register(subject.hex.get(), jest.fn());
+    inner.register(subject.hex.get(), jest.fn());
+
+    const result = registry.register(subject.hex.get(), jest.fn());
+
+    expect(result).toEqual(false);
+  });
+
   test("unregister", async () => {
     const sender = jest.fn();
     const inner = new SseRegistryAdapter<mocks.MessageType>();
