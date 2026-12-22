@@ -28,13 +28,13 @@ export class GracefulShutdown {
 
     try {
       await this.stop(server);
+      this.deps.Logger.info({ message: "HTTP server closed", ...this.base });
     } catch (error) {
       this.deps.Logger.error({ message: "Server stop failed", error, ...this.base });
     }
 
     try {
       await this.config.cleanup();
-      this.deps.Logger.info({ message: "HTTP server closed", ...this.base });
     } catch (error) {
       this.deps.Logger.error({ message: "Cleanup hook failed", error, ...this.base });
     } finally {
@@ -46,18 +46,8 @@ export class GracefulShutdown {
 
   // Open streams (SSE) never finish on their own, so a graceful stop is closed by force after the grace
   private async stop(server: ServerType) {
-    const stopped = server.stop();
-
-    let deadline: ReturnType<typeof setTimeout> | undefined;
-    const exceeded = new Promise<"exceeded">((resolve) => {
-      deadline = setTimeout(
-        () => resolve("exceeded"),
-        (this.config.grace ?? GracefulShutdown.DEFAULT_GRACE).ms,
-      );
-    });
-
-    const outcome = await Promise.race([stopped, exceeded]);
-    clearTimeout(deadline);
+    const grace = this.config.grace ?? GracefulShutdown.DEFAULT_GRACE;
+    const outcome = await Promise.race([server.stop(), Bun.sleep(grace.ms).then(() => "exceeded")]);
 
     if (outcome !== "exceeded") return;
 

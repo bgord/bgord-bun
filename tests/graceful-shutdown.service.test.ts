@@ -32,9 +32,7 @@ describe("GracefulShutdown", () => {
   });
 
   test("handles SIGTERM correctly", async () => {
-    using spies = new DisposableStack();
-    const loggerInfo = spies.use(spyOn(Logger, "info"));
-    const clearTimeout = spies.use(spyOn(globalThis, "clearTimeout"));
+    using loggerInfo = spyOn(Logger, "info");
     const { server, gs, exitCalls } = setup();
 
     gs.applyTo(server);
@@ -42,7 +40,6 @@ describe("GracefulShutdown", () => {
     await tick();
 
     expect(server.stop).toHaveBeenCalled();
-    expect(clearTimeout).toHaveBeenCalledTimes(1);
     expect(exitCalls[0]).toEqual(0);
     expect(loggerInfo).toHaveBeenCalledWith({
       message: "SIGTERM received",
@@ -114,6 +111,7 @@ describe("GracefulShutdown", () => {
 
   test("cleanup failure", async () => {
     using loggerError = spyOn(Logger, "error");
+    using loggerInfo = spyOn(Logger, "info");
     const cleanup = jest.fn().mockRejectedValue(new Error(mocks.IntentionalError));
     const { server, gs, exitCalls } = setup(cleanup);
     gs.applyTo(server);
@@ -128,6 +126,11 @@ describe("GracefulShutdown", () => {
       operation: "shutdown",
       component: "infra",
       error: new Error(mocks.IntentionalError),
+    });
+    expect(loggerInfo).toHaveBeenCalledWith({
+      message: "HTTP server closed",
+      operation: "shutdown",
+      component: "infra",
     });
   });
 
@@ -158,6 +161,7 @@ describe("GracefulShutdown", () => {
     const { server, gs } = setup();
     using _ = spyOn(server, "stop").mockImplementation(mocks.throwIntentionalError);
     using loggerError = spyOn(Logger, "error");
+    using loggerInfo = spyOn(Logger, "info");
     gs.applyTo(server);
 
     process.emit("SIGTERM");
@@ -169,12 +173,18 @@ describe("GracefulShutdown", () => {
       component: "infra",
       error: new Error(mocks.IntentionalError),
     });
+    expect(loggerInfo).not.toHaveBeenCalledWith({
+      message: "HTTP server closed",
+      operation: "shutdown",
+      component: "infra",
+    });
   });
 
   test("server stop rejection", async () => {
     const { server, gs } = setup();
     using _ = spyOn(server, "stop").mockRejectedValue(new Error(mocks.IntentionalError));
     using loggerError = spyOn(Logger, "error");
+    using loggerInfo = spyOn(Logger, "info");
     gs.applyTo(server);
 
     process.emit("SIGTERM");
@@ -185,6 +195,11 @@ describe("GracefulShutdown", () => {
       operation: "shutdown",
       component: "infra",
       error: new Error(mocks.IntentionalError),
+    });
+    expect(loggerInfo).not.toHaveBeenCalledWith({
+      message: "HTTP server closed",
+      operation: "shutdown",
+      component: "infra",
     });
   });
 
