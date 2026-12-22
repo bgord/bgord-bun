@@ -18,6 +18,10 @@ describe("ErrorClassifierMessageMapStrategy", () => {
     expect(strategy.classify(new Error("date.range.invalid"))).toEqual(null);
   });
 
+  test("inherited property", () => {
+    expect(strategy.classify(new Error("toString"))).toEqual(null);
+  });
+
   test("null", () => {
     expect(strategy.classify(null)).toEqual(null);
   });

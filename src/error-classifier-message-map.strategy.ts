@@ -8,7 +8,7 @@ export class ErrorClassifierMessageMapStrategy implements ErrorClassifierStrateg
   classify(error: unknown): Response | null {
     if (!(error instanceof Error)) return null;
 
-    const match = this.config[error.message];
+    const match = Object.hasOwn(this.config, error.message) ? this.config[error.message] : undefined;
 
     if (!match) return null;
 
