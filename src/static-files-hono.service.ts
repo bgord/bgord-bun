@@ -61,6 +61,8 @@ export class StaticFilesHono {
         async (context, next) => {
           await next();
 
+          if (context.res.status === 304) return;
+
           const contentType = context.res.headers.get("Content-Type");
 
           if (contentType?.startsWith("text/html")) await staticDocumentHeaders(context, noop);

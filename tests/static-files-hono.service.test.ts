@@ -53,6 +53,15 @@ describe("StaticFilesHono", () => {
     });
   });
 
+  test("html - not modified", async () => {
+    const etag = (await routes["/public/*"]?.(new Request(HTML)))?.headers.get("etag") ?? "";
+
+    const response = await routes["/public/*"]?.(new Request(HTML, { headers: { "If-None-Match": etag } }));
+
+    expect(response?.status).toEqual(304);
+    expect(response?.headers.toJSON()).toEqual({ etag });
+  });
+
   test("strategy - must-revalidate", async () => {
     const duration = tools.Duration.Minutes(5);
 
