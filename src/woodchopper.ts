@@ -66,6 +66,7 @@ export class Woodchopper implements LoggerPort, LoggerStatsProviderPort {
         "error" in entry ? { ...entry, error: tools.ErrorNormalizer.normalize(entry.error) } : entry;
     } catch (error) {
       this.stats.recordDropped();
+      this.stats.recordDeliveryFailure();
       this.config.diagnostics?.handle({ kind: "normalization", error });
       return;
     }
@@ -82,6 +83,7 @@ export class Woodchopper implements LoggerPort, LoggerStatsProviderPort {
       };
     } catch (error) {
       this.stats.recordDropped();
+      this.stats.recordDeliveryFailure();
       this.config.diagnostics?.handle({ kind: "clock", error });
       return;
     }
@@ -91,6 +93,7 @@ export class Woodchopper implements LoggerPort, LoggerStatsProviderPort {
       withRedaction = this.config.redactor.redact(withInjectedFields);
     } catch (error) {
       this.stats.recordDropped();
+      this.stats.recordDeliveryFailure();
       this.config.diagnostics?.handle({ kind: "redaction", error });
       return;
     }

@@ -599,7 +599,7 @@ describe("Woodchopper", async () => {
       state: LoggerState.open,
       accepted: 0,
       dropped: 1,
-      deliveryFailures: 0,
+      deliveryFailures: 1,
     });
     expect(diagnostics.entries[0]).toMatchObject({
       kind: "normalization",
@@ -620,7 +620,7 @@ describe("Woodchopper", async () => {
       state: LoggerState.open,
       accepted: 0,
       dropped: 1,
-      deliveryFailures: 0,
+      deliveryFailures: 1,
     });
   });
 
@@ -638,7 +638,7 @@ describe("Woodchopper", async () => {
       state: LoggerState.open,
       accepted: 0,
       dropped: 1,
-      deliveryFailures: 0,
+      deliveryFailures: 1,
     });
     expect(diagnostics.entries[0]).toMatchObject({
       kind: "clock",
@@ -659,7 +659,7 @@ describe("Woodchopper", async () => {
       state: LoggerState.open,
       accepted: 0,
       dropped: 1,
-      deliveryFailures: 0,
+      deliveryFailures: 1,
     });
   });
 
@@ -678,7 +678,7 @@ describe("Woodchopper", async () => {
       state: LoggerState.open,
       accepted: 0,
       dropped: 1,
-      deliveryFailures: 0,
+      deliveryFailures: 1,
     });
     expect(diagnostics.entries[0]).toMatchObject({
       kind: "redaction",
@@ -700,7 +700,7 @@ describe("Woodchopper", async () => {
       state: LoggerState.open,
       accepted: 0,
       dropped: 1,
-      deliveryFailures: 0,
+      deliveryFailures: 1,
     });
   });
 
