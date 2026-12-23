@@ -229,7 +229,7 @@ describe("Woodchopper", async () => {
     woodchopper.debug(entry);
     woodchopper.silly(entry);
 
-    expect(sink.entries.length).toEqual(1);
+    expect(sink.entries.map((entry) => entry.level)).toEqual([LogLevelEnum.error]);
     expect(woodchopper.getStats()).toEqual({
       state: LoggerState.open,
       accepted: 1,
@@ -252,7 +252,7 @@ describe("Woodchopper", async () => {
     woodchopper.debug(entry);
     woodchopper.silly(entry);
 
-    expect(sink.entries.length).toEqual(2);
+    expect(sink.entries.map((entry) => entry.level)).toEqual([LogLevelEnum.error, LogLevelEnum.warn]);
     expect(woodchopper.getStats()).toEqual({
       state: LoggerState.open,
       accepted: 2,
@@ -275,7 +275,11 @@ describe("Woodchopper", async () => {
     woodchopper.debug(entry);
     woodchopper.silly(entry);
 
-    expect(sink.entries.length).toEqual(3);
+    expect(sink.entries.map((entry) => entry.level)).toEqual([
+      LogLevelEnum.error,
+      LogLevelEnum.warn,
+      LogLevelEnum.info,
+    ]);
     expect(woodchopper.getStats()).toEqual({
       state: LoggerState.open,
       accepted: 3,
@@ -298,7 +302,12 @@ describe("Woodchopper", async () => {
     woodchopper.debug(entry);
     woodchopper.silly(entry);
 
-    expect(sink.entries.length).toEqual(4);
+    expect(sink.entries.map((entry) => entry.level)).toEqual([
+      LogLevelEnum.error,
+      LogLevelEnum.warn,
+      LogLevelEnum.info,
+      LogLevelEnum.http,
+    ]);
     expect(woodchopper.getStats()).toEqual({
       state: LoggerState.open,
       accepted: 4,
@@ -321,7 +330,13 @@ describe("Woodchopper", async () => {
     woodchopper.debug(entry);
     woodchopper.silly(entry);
 
-    expect(sink.entries.length).toEqual(5);
+    expect(sink.entries.map((entry) => entry.level)).toEqual([
+      LogLevelEnum.error,
+      LogLevelEnum.warn,
+      LogLevelEnum.info,
+      LogLevelEnum.http,
+      LogLevelEnum.verbose,
+    ]);
     expect(woodchopper.getStats()).toEqual({
       state: LoggerState.open,
       accepted: 5,
@@ -344,7 +359,14 @@ describe("Woodchopper", async () => {
     woodchopper.debug(entry);
     woodchopper.silly(entry);
 
-    expect(sink.entries.length).toEqual(6);
+    expect(sink.entries.map((entry) => entry.level)).toEqual([
+      LogLevelEnum.error,
+      LogLevelEnum.warn,
+      LogLevelEnum.info,
+      LogLevelEnum.http,
+      LogLevelEnum.verbose,
+      LogLevelEnum.debug,
+    ]);
     expect(woodchopper.getStats()).toEqual({
       state: LoggerState.open,
       accepted: 6,
@@ -367,7 +389,15 @@ describe("Woodchopper", async () => {
     woodchopper.debug(entry);
     woodchopper.silly(entry);
 
-    expect(sink.entries.length).toEqual(7);
+    expect(sink.entries.map((entry) => entry.level)).toEqual([
+      LogLevelEnum.error,
+      LogLevelEnum.warn,
+      LogLevelEnum.info,
+      LogLevelEnum.http,
+      LogLevelEnum.verbose,
+      LogLevelEnum.debug,
+      LogLevelEnum.silly,
+    ]);
     expect(woodchopper.getStats()).toEqual({
       state: LoggerState.open,
       accepted: 7,
