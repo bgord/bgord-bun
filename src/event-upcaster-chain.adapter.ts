@@ -11,7 +11,7 @@ const EventUpcasterChainAdapterError = {
 type EventUpcasterChainConfig = Record<GenericEvent["name"], ReadonlyArray<EventUpcasterStep<any, any>>>;
 
 export class EventUpcasterChainAdapter implements EventUpcasterPort {
-  private readonly upcasters: Record<GenericEvent["name"], ReadonlyArray<EventUpcasterStep<any, any>>>;
+  private readonly upcasters: EventUpcasterChainConfig;
 
   constructor(config: EventUpcasterChainConfig) {
     this.upcasters = Object.fromEntries(
@@ -21,18 +21,14 @@ export class EventUpcasterChainAdapter implements EventUpcasterPort {
       ]),
     );
 
-    for (const [_, chain] of Object.entries(this.upcasters)) {
-      if (chain[0]?.config.fromVersion !== 1) throw new Error(EventUpcasterChainAdapterError.StartOffset);
-    }
-
     for (const chain of Object.values(this.upcasters)) {
       const versions = chain.map((step) => step.config.fromVersion);
 
+      if (versions[0] !== 1) throw new Error(EventUpcasterChainAdapterError.StartOffset);
       if (new Set(versions).size !== versions.length) {
         throw new Error(EventUpcasterChainAdapterError.DuplicateStep);
       }
-
-      if (chain.slice(1).some((step, i) => step.config.fromVersion !== chain[i]?.config.toVersion)) {
+      if (versions.some((version, index) => version !== index + 1)) {
         throw new Error(EventUpcasterChainAdapterError.GapInChain);
       }
     }
@@ -43,12 +39,15 @@ export class EventUpcasterChainAdapter implements EventUpcasterPort {
 
     if (!chain) return event;
 
-    return chain.reduce(
-      (result, step) =>
-        result.version === step.config.fromVersion
-          ? { ...result, version: step.config.toVersion, payload: step.config.upcast(result.payload) }
-          : result,
-      event,
-    );
+    return chain
+      .filter((step) => step.config.fromVersion >= event.version)
+      .reduce(
+        (result, step) => ({
+          ...result,
+          version: step.config.toVersion,
+          payload: step.config.upcast(result.payload),
+        }),
+        event,
+      );
   }
 }
