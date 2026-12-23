@@ -17,7 +17,7 @@ describe("RedactorComposite", () => {
       new RedactorMetadataCompactArray({ maxItems: tools.Int.positive(2) }),
       new RedactorMetadataCompactObject({ maxKeys: tools.Int.positive(3) }),
       new RedactorErrorStackHide(),
-      new RedactorErrorCauseDepthLimit(tools.Int.nonNegative(3)),
+      new RedactorErrorCauseDepthLimit(tools.Int.nonNegative(1)),
     ]);
 
     const error = new Error(mocks.IntentionalError);
@@ -30,7 +30,7 @@ describe("RedactorComposite", () => {
       message: "message",
       component: "infra",
       operation: "test",
-      error,
+      error: tools.ErrorNormalizer.normalize(error),
       timestamp: mocks.TIME_ZERO_PLAIN_DATE_TIME,
       metadata: {
         password: "secret",
@@ -41,8 +41,11 @@ describe("RedactorComposite", () => {
 
     expect(redactor.redact(log)).toEqual({
       ...log,
-      timestamp: mocks.TIME_ZERO_PLAIN_DATE_TIME,
-      error,
+      error: {
+        ...mocks.IntentionalErrorNormalized,
+        stack: undefined,
+        cause: { message: mocks.IntentionalCause, name: "Error" },
+      },
       // @ts-expect-error Changed schema assertion
       metadata: { password: "***", users: { length: 3, type: "Array" }, types: { type: "Object", keys: 4 } },
     });
