@@ -5,7 +5,7 @@
     "": {
       "name": "@bgord/bun",
       "dependencies": {
-        "@bgord/tools": "1.8.0",
+        "@bgord/tools": "1.8.1",
         "@hono/bun": "1.0.2",
         "hono": "5.0.3",
       },
@@ -48,7 +48,7 @@
 
     "@better-fetch/fetch": ["@better-fetch/fetch@1.3.3", "", {}, "sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg=="],
 
-    "@bgord/tools": ["@bgord/tools@1.8.0", "", { "dependencies": { "valibot": "1.6.0" } }, "sha512-x6/XSKle8d9D84iRmNKv+2Klv2g5xGnXHAekmVlVGn7ts5XcmKz/f61xQzz6Be8YU4DFkgDtM8o06vAa9qsL7A=="],
+    "@bgord/tools": ["@bgord/tools@1.8.1", "", { "dependencies": { "valibot": "1.6.0" } }, "sha512-7/RSQLFSmlQBAjp5nW3qgFMIz/TUjRQp6sM+emGJxCzUc1wTtkdzJLiYQlvqVPtuOc42crK6UQA1uVYRgYlVkw=="],
 
     "@fallow-cli/darwin-arm64": ["@fallow-cli/darwin-arm64@3.59.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-LZQbKcyifqFCsJQztkI4YVZ5ULl7d/UcuEpBIZTWMbrhimHiN0H0yrX+sKN6gdeD7yN6v+ZC/GKb4UjjiIV/PA=="],
 

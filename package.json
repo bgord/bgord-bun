@@ -30,7 +30,7 @@
     "typescript": "7.1.2"
   },
   "dependencies": {
-    "@bgord/tools": "1.8.0",
+    "@bgord/tools": "1.8.1",
     "@hono/bun": "1.0.2",
     "hono": "5.0.3"
   },
