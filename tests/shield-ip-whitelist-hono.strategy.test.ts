@@ -7,21 +7,14 @@ import { ErrorHonoHandler } from "../src/error-hono.handler";
 import { HttpExceptionErrors } from "../src/http-exception-errors";
 import { LoggerNoopAdapter } from "../src/logger-noop.adapter";
 import { ShieldIpWhitelistHonoStrategy } from "../src/shield-ip-whitelist-hono.strategy";
+import * as mocks from "./mocks";
 import * as testcases from "./testcases";
 
 const onError = new ErrorHonoHandler([new ErrorClassifierHttpExceptionHonoStrategy([HttpExceptionErrors])], {
   Logger: new LoggerNoopAdapter(),
 }).handle();
 
-const ALLOWED_IP = v.parse(ClientIp, "192.168.1.1");
-const BLOCKED_IP = "10.0.0.1";
-const INVALID_IP = "not-an-ip";
-
-const connInfo = (address: string | null) => ({
-  server: { requestIP: () => (address ? { address } : null) },
-});
-
-const shield = new ShieldIpWhitelistHonoStrategy({ whitelist: [ALLOWED_IP] });
+const shield = new ShieldIpWhitelistHonoStrategy({ whitelist: [v.parse(ClientIp, mocks.ip)] });
 
 const app = new Hono()
   .use(shield.handle())
@@ -30,25 +23,25 @@ const app = new Hono()
 
 describe("ShieldIpWhitelistHonoStrategy", () => {
   test("happy path", async () => {
-    const result = await app.request("/ping", { method: "GET" }, connInfo(ALLOWED_IP));
+    const result = await app.request("/ping", { method: "GET" }, mocks.connInfo);
 
     expect(result.status).toEqual(200);
   });
 
   test("denied - ip not in whitelist", async () => {
-    const result = await app.request("/ping", { method: "GET" }, connInfo(BLOCKED_IP));
+    const result = await app.request("/ping", { method: "GET" }, mocks.anotherConnInfo);
 
     await testcases.assertErrorResponse(result, 403, "shield.ip.whitelist.rejected");
   });
 
   test("denied - no ip", async () => {
-    const result = await app.request("/ping", { method: "GET" }, connInfo(null));
+    const result = await app.request("/ping", { method: "GET" }, mocks.connInfoMissing);
 
     await testcases.assertErrorResponse(result, 403, "shield.ip.whitelist.rejected");
   });
 
   test("denied - invalid ip", async () => {
-    const result = await app.request("/ping", { method: "GET" }, connInfo(INVALID_IP));
+    const result = await app.request("/ping", { method: "GET" }, mocks.connInfoInvalid);
 
     await testcases.assertErrorResponse(result, 403, "shield.ip.whitelist.rejected");
   });
@@ -56,8 +49,8 @@ describe("ShieldIpWhitelistHonoStrategy", () => {
   test("denied - spoofed proxy headers", async () => {
     const result = await app.request(
       "/ping",
-      { method: "GET", headers: new Headers({ "x-real-ip": ALLOWED_IP, "x-forwarded-for": ALLOWED_IP }) },
-      connInfo(BLOCKED_IP),
+      { method: "GET", headers: new Headers({ "x-real-ip": mocks.ip, "x-forwarded-for": mocks.ip }) },
+      mocks.anotherConnInfo,
     );
 
     await testcases.assertErrorResponse(result, 403, "shield.ip.whitelist.rejected");

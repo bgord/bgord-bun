@@ -281,11 +281,7 @@ describe("HttpLoggerHonoMiddleware", () => {
   });
 
   test("client extraction", async () => {
-    const result = await app.request(
-      "/ping",
-      { method: "GET" },
-      { server: { requestIP: () => ({ address: "invalid" }) } },
-    );
+    const result = await app.request("/ping", { method: "GET" }, mocks.connInfoInvalid);
 
     expect(result.status).toEqual(200);
   });

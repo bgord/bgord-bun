@@ -90,6 +90,14 @@ export const clientEmpty = Client.fromParts(undefined, undefined);
 
 export const connInfo = { server: { requestIP: () => ({ address: ip }) } };
 
+export const anotherIp = "10.0.0.1";
+
+export const anotherConnInfo = { server: { requestIP: () => ({ address: anotherIp }) } };
+
+export const connInfoMissing = { server: { requestIP: () => null } };
+
+export const connInfoInvalid = { server: { requestIP: () => ({ address: "not-an-ip" }) } };
+
 // Tue Nov 14 2023 22:13:20 GMT+0000
 export const TIME_ZERO = tools.Timestamp.fromNumber(1700000000000);
 
