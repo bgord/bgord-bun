@@ -36,9 +36,7 @@ export class FileUploaderMiddleware {
 
     const mime = await this.deps.FileTypeDetector.detect(file);
 
-    if (!mime) return { valid: false, error: FileUploaderError.InvalidMime };
-
-    if (!this.config.MimeRegistry.hasMime(mime)) {
+    if (!mime || !this.config.MimeRegistry.hasMime(mime)) {
       return { valid: false, error: FileUploaderError.InvalidMime };
     }
     return { valid: true };

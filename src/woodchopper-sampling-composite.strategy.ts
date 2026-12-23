@@ -5,10 +5,6 @@ export class WoodchopperSamplingComposite implements WoodchopperSamplingStrategy
   constructor(private readonly strategies: ReadonlyArray<WoodchopperSamplingStrategy>) {}
 
   decide(entry: LoggerEntry): boolean {
-    for (const strategy of this.strategies) {
-      if (strategy.decide(entry)) return true;
-    }
-
-    return false;
+    return this.strategies.some((strategy) => strategy.decide(entry));
   }
 }

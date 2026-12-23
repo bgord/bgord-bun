@@ -15,7 +15,6 @@ export class ShieldCsrfStrategy {
     const origin = context.request.header("origin");
 
     if (!origin) return true;
-    if (!this.config.origin.includes(origin)) return false;
-    return true;
+    return this.config.origin.includes(origin);
   }
 }

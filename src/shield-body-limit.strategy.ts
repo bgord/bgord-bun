@@ -21,7 +21,6 @@ export class ShieldBodyLimitStrategy {
 
     const size = tools.Size.fromBytes(contentLength.output);
 
-    if (size.isGreaterThan(this.config.maxSize)) return false;
-    return true;
+    return !size.isGreaterThan(this.config.maxSize);
   }
 }
