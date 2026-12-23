@@ -8,13 +8,10 @@ export class EnvironmentLoaderWithMemoAdapter<T extends object> implements Envir
   constructor(private readonly config: Config<T>) {}
 
   async load(): Promise<Readonly<EnvironmentResultType<T>>> {
-    if (this.memoized === null) {
-      this.memoized = this.config.inner.load().catch((error: unknown) => {
-        this.memoized = null;
-
-        throw error;
-      });
-    }
+    this.memoized ??= this.config.inner.load().catch((error: unknown) => {
+      this.memoized = null;
+      throw error;
+    });
 
     return this.memoized;
   }
