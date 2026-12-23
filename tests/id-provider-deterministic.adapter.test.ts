@@ -10,4 +10,13 @@ describe("IdProviderDeterministicAdapter", () => {
     expect(provider.generate()).toEqual(mocks.secondId);
     expect(() => provider.generate()).toThrow("id.provider.deterministic.adapter.sequence.exhausted");
   });
+
+  test("does not modify the sequence", () => {
+    const sequence = [mocks.firstId, mocks.secondId];
+    const provider = new IdProviderDeterministicAdapter(sequence);
+
+    provider.generate();
+
+    expect(sequence).toEqual([mocks.firstId, mocks.secondId]);
+  });
 });

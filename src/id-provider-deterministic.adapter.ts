@@ -6,7 +6,11 @@ export const IdProviderDeterministicAdapterError = {
 };
 
 export class IdProviderDeterministicAdapter implements IdProviderPort {
-  constructor(private readonly queue: Array<UUIDType>) {}
+  private readonly queue: Array<UUIDType>;
+
+  constructor(sequence: ReadonlyArray<UUIDType>) {
+    this.queue = [...sequence];
+  }
 
   generate(): UUIDType {
     const next = this.queue.shift();
