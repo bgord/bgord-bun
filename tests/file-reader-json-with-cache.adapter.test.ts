@@ -71,7 +71,7 @@ describe("FileReaderJsonWithCacheAdapter", () => {
       expect.any(Object),
     );
 
-    jest.useFakeTimers();
+    jest.useRealTimers();
   });
 
   test("happy path - relative path", async () => {
@@ -117,7 +117,7 @@ describe("FileReaderJsonWithCacheAdapter", () => {
       expect.any(Object),
     );
 
-    jest.useFakeTimers();
+    jest.useRealTimers();
   });
 
   test("happy path - absolute path", async () => {
@@ -163,6 +163,6 @@ describe("FileReaderJsonWithCacheAdapter", () => {
       expect.any(Object),
     );
 
-    jest.useFakeTimers();
+    jest.useRealTimers();
   });
 });
