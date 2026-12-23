@@ -67,6 +67,16 @@ describe("CacheResolverReadThroughStrategy", async () => {
     expect(result).toEqual(fresh);
   });
 
+  test("success - miss - unwritable repository", async () => {
+    const CacheRepository = new CacheRepositoryInMemoryAdapter(config, { Clock: new ClockSystemAdapter() });
+    using _ = spyOn(CacheRepository, "set").mockImplementation(mocks.throwIntentionalErrorAsync);
+    const CacheResolver = new CacheResolverReadThroughStrategy({ CacheRepository });
+
+    const result = await CacheResolver.resolve(subject.hex, async () => fresh, codec);
+
+    expect(result).toEqual(fresh);
+  });
+
   test("failure - error propagation", async () => {
     const CacheRepository = new CacheRepositoryInMemoryAdapter(config, { Clock: new ClockSystemAdapter() });
     using cacheRepositorySet = spyOn(CacheRepository, "set");

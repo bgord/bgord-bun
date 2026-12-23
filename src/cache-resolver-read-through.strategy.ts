@@ -16,7 +16,11 @@ export class CacheResolverReadThroughStrategy implements CacheResolverStrategy {
     } catch {}
 
     const value = await producer();
-    await this.deps.CacheRepository.set(subject, codec.encode(value));
+
+    // The cache is an optimization: failing to store the value must not lose it
+    try {
+      await this.deps.CacheRepository.set(subject, codec.encode(value));
+    } catch {}
 
     return value;
   }
