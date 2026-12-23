@@ -144,7 +144,9 @@ describe("ShieldRecaptchaHonoStrategy", () => {
   });
 
   test("failure - upstream api rejection", async () => {
-    using globalFetch = spyOn(global, "fetch").mockResolvedValue(Response.json({ success: false }));
+    using globalFetch = spyOn(global, "fetch").mockResolvedValue(
+      Response.json({ success: false, score: 0.9, hostname: HOSTNAME }),
+    );
 
     const response = await app.request(
       "http://localhost/",
@@ -157,7 +159,9 @@ describe("ShieldRecaptchaHonoStrategy", () => {
   });
 
   test("failure - missing score", async () => {
-    using globalFetch = spyOn(global, "fetch").mockResolvedValue(Response.json({ success: true }));
+    using globalFetch = spyOn(global, "fetch").mockResolvedValue(
+      Response.json({ success: true, hostname: HOSTNAME }),
+    );
 
     const response = await app.request(
       "http://localhost/",
@@ -171,7 +175,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
 
   test("failure - non-numeric score", async () => {
     using globalFetch = spyOn(global, "fetch").mockResolvedValue(
-      Response.json({ success: true, score: "0.9" }),
+      Response.json({ success: true, score: "0.9", hostname: HOSTNAME }),
     );
 
     const response = await app.request(
@@ -186,7 +190,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
 
   test("failure - low score", async () => {
     using globalFetch = spyOn(global, "fetch").mockResolvedValue(
-      Response.json({ success: true, score: 0.4 }),
+      Response.json({ success: true, score: 0.4, hostname: HOSTNAME }),
     );
 
     const response = await app.request(
@@ -201,12 +205,12 @@ describe("ShieldRecaptchaHonoStrategy", () => {
 
   test("failure - custom threshold", async () => {
     using globalFetch = spyOn(global, "fetch").mockResolvedValue(
-      Response.json({ success: true, score: 0.1, hostname: HOSTNAME }),
+      Response.json({ success: true, score: 0.6, hostname: HOSTNAME }),
     );
     const shield = new ShieldRecaptchaHonoStrategy({
       secretKey: v.parse(RecaptchaSecretKey, VALID_SECRET_KEY),
       hostname: HOSTNAME,
-      threshold: 0.2,
+      threshold: 0.7,
     });
     const app = new Hono().post("/", shield.handle(), () => new Response("ok")).onError(onError);
 

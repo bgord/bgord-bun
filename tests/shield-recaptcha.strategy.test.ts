@@ -122,7 +122,7 @@ describe("ShieldRecaptchaStrategy", () => {
   });
 
   test("failure - missing score", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(Response.json({ success: true }));
+    using _ = spyOn(global, "fetch").mockResolvedValue(Response.json({ success: true, hostname: HOSTNAME }));
     const context = new RequestContextBuilder().withForm(form).build();
 
     expect(await strategy.evaluate(context)).toEqual(false);
@@ -138,7 +138,9 @@ describe("ShieldRecaptchaStrategy", () => {
   });
 
   test("failure - low score", async () => {
-    using _ = spyOn(global, "fetch").mockResolvedValue(Response.json({ success: true, score: 0.4 }));
+    using _ = spyOn(global, "fetch").mockResolvedValue(
+      Response.json({ success: true, score: 0.4, hostname: HOSTNAME }),
+    );
     const context = new RequestContextBuilder().withForm(form).build();
 
     expect(await strategy.evaluate(context)).toEqual(false);
@@ -146,13 +148,13 @@ describe("ShieldRecaptchaStrategy", () => {
 
   test("failure - custom threshold", async () => {
     using _ = spyOn(global, "fetch").mockResolvedValue(
-      Response.json({ success: true, score: 0.1, hostname: HOSTNAME }),
+      Response.json({ success: true, score: 0.6, hostname: HOSTNAME }),
     );
     const context = new RequestContextBuilder().withForm(form).build();
     const strategy = new ShieldRecaptchaStrategy({
       secretKey: v.parse(RecaptchaSecretKey, VALID_SECRET_KEY),
       hostname: HOSTNAME,
-      threshold: 0.2,
+      threshold: 0.7,
     });
 
     expect(await strategy.evaluate(context)).toEqual(false);
