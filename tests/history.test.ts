@@ -12,6 +12,7 @@ describe("History", () => {
       subject: "order",
       createdAt: mocks.TIME_ZERO.ms,
     };
+
     expect(v.safeParse(History.VO.History, payload).success).toEqual(true);
     expect(v.safeParse(History.VO.History, payload).output).toEqual(payload);
   });

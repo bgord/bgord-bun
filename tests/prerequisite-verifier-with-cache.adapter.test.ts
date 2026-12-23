@@ -11,6 +11,7 @@ import { SubjectSegmentFixedStrategy } from "../src/subject-segment-fixed.strate
 import * as mocks from "./mocks";
 
 const HashContent = new HashContentSha256Strategy();
+const ttl = tools.Duration.Minutes(1);
 
 describe("PrerequisiteVerifierWithCacheAdapter", () => {
   test("success", async () => {
@@ -18,7 +19,6 @@ describe("PrerequisiteVerifierWithCacheAdapter", () => {
     const pass = new mocks.PrerequisiteVerifierPass();
     using passVerify = spyOn(pass, "verify");
     const config = { id: "example", inner: pass };
-    const ttl = tools.Duration.Minutes(1);
     const CacheRepository = new CacheRepositoryInMemoryAdapter(
       { type: "finite", ttl },
       { Clock: new ClockSystemAdapter() },
@@ -54,7 +54,6 @@ describe("PrerequisiteVerifierWithCacheAdapter", () => {
     expect(await prerequisite.verify()).toEqual(PrerequisiteVerification.success);
     expect(passVerify).toHaveBeenCalledTimes(2);
 
-    await CacheRepository.flush();
     jest.useRealTimers();
   });
 
@@ -62,7 +61,6 @@ describe("PrerequisiteVerifierWithCacheAdapter", () => {
     jest.useFakeTimers();
     const fail = new mocks.PrerequisiteVerifierFail();
     using failVerify = spyOn(fail, "verify");
-    const ttl = tools.Duration.Minutes(1);
     const CacheRepository = new CacheRepositoryInMemoryAdapter(
       { type: "finite", ttl },
       { Clock: new ClockSystemAdapter() },
@@ -82,21 +80,17 @@ describe("PrerequisiteVerifierWithCacheAdapter", () => {
     expect(await prerequisite.verify()).toEqual(PrerequisiteVerification.failure(mocks.IntentionalError));
     expect(failVerify).toHaveBeenCalledTimes(2);
 
-    await CacheRepository.flush();
     jest.useRealTimers();
   });
 
   test("preserves kind", () => {
     const pass = new mocks.PrerequisiteVerifierPass();
-
-    const ttl = tools.Duration.Minutes(1);
     const CacheRepository = new CacheRepositoryInMemoryAdapter(
       { type: "finite", ttl },
       { Clock: new ClockSystemAdapter() },
     );
     const CacheResolver = new CacheResolverReadThroughStrategy({ CacheRepository });
     const deps = { CacheResolver, HashContent };
-
     const prerequisite = new PrerequisiteVerifierWithCacheAdapter({ id: "dns", inner: pass }, deps);
 
     expect(prerequisite.kind).toEqual(pass.kind);

@@ -19,6 +19,7 @@ describe("SecurityCountermeasureReportStrategy", () => {
     await CorrelationStorage.run(mocks.correlationId, async () =>
       expect(await countermeasure.execute(context)).toEqual({ kind: "allow" }),
     );
+
     expect(Logger.entries).toEqual([
       {
         message: "Security countermeasure report",

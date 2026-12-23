@@ -21,6 +21,7 @@ describe("WeakETagExtractorHonoMiddleware", () => {
       method: "GET",
       headers: new Headers({ [tools.WeakETag.IF_MATCH_HEADER_NAME]: "W/12345" }),
     });
+
     expect(await result.json()).toEqual("W/12345");
   });
 

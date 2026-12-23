@@ -22,6 +22,7 @@ describe("SecurityCountermeasureTarpitStrategy", () => {
     await CorrelationStorage.run(mocks.correlationId, async () =>
       expect(await countermeasure.execute(context)).toEqual({ kind: "delay", ...config }),
     );
+
     expect(Logger.entries).toEqual([
       {
         message: "Security countermeasure tarpit",

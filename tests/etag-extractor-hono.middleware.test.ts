@@ -16,6 +16,7 @@ describe("ETagExtractorHonoMiddleware", () => {
       method: "GET",
       headers: new Headers({ [tools.ETag.IF_MATCH_HEADER_NAME]: "12345" }),
     });
+
     expect(await result.json()).toEqual("12345");
   });
 

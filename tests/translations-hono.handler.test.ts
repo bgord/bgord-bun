@@ -11,7 +11,7 @@ const languages = new Languages(SupportedLanguages, "en");
 
 const TranslationsProvider = new TranslationsProviderNoopAdapter({
   en: { hello: "Hello" },
-  pl: { hello: "Hello" },
+  pl: { hello: "Cześć" },
 });
 
 const cookie = new LanguageDetectorCookieStrategy("language");
@@ -56,7 +56,7 @@ describe("TranslationsHonoHandler", () => {
 
     expect(response.status).toEqual(200);
     expect(json).toEqual({
-      translations: { hello: "Hello" },
+      translations: { hello: "Cześć" },
       language: "pl",
       supportedLanguages: languages.supported,
     });
