@@ -87,7 +87,7 @@ describe("SseRegistryAdapter", async () => {
     expect(sender).not.toHaveBeenCalled();
   });
 
-  test("emits - multiple senders", async () => {
+  test("emit - multiple senders", async () => {
     const first = jest.fn();
     const second = jest.fn();
     const registry = new SseRegistryAdapter<mocks.MessageType>();
@@ -100,7 +100,7 @@ describe("SseRegistryAdapter", async () => {
     expect(second).toHaveBeenCalledWith(mocks.message);
   });
 
-  test("emits - no intersection", async () => {
+  test("emit - no intersection", async () => {
     const sender = jest.fn();
     const registry = new SseRegistryAdapter<mocks.MessageType>();
 

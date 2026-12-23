@@ -29,6 +29,8 @@ const finderLast = new EventFinderLastNoopAdapter(null);
 const inserter = new EventInserterNoopAdapter();
 const serializer = new PayloadSerializerJsonAdapter();
 
+const inner = new EventStoreAdapter<PassageOfTimeEvent>({ finder, finderLast, inserter, serializer });
+
 describe("EventStoreDispatchingAdapter", () => {
   test("find", async () => {
     const finder = new EventFinderNoopAdapter([mocks.GenericHourHasPassedEventSerialized]);
@@ -51,7 +53,6 @@ describe("EventStoreDispatchingAdapter", () => {
   });
 
   test("findLast - no event", async () => {
-    const inner = new EventStoreAdapter<PassageOfTimeEvent>({ finder, finderLast, inserter, serializer });
     const EventBus = new EventBusCollectingAdapter<PassageOfTimeEvent>();
     const store = new EventStoreDispatchingAdapter<PassageOfTimeEvent>({ inner, EventBus });
 
@@ -60,8 +61,6 @@ describe("EventStoreDispatchingAdapter", () => {
   });
 
   test("save - one event", async () => {
-    const finder = new EventFinderNoopAdapter([]);
-    const inner = new EventStoreAdapter<PassageOfTimeEvent>({ finder, finderLast, inserter, serializer });
     const EventBus = new EventBusCollectingAdapter<PassageOfTimeEvent>();
     const store = new EventStoreDispatchingAdapter<PassageOfTimeEvent>({ inner, EventBus });
 
@@ -72,8 +71,6 @@ describe("EventStoreDispatchingAdapter", () => {
   test("save - dispatching - safe handler", async () => {
     const Logger = new LoggerCollectingAdapter();
     const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);
-    const finder = new EventFinderNoopAdapter([]);
-    const inner = new EventStoreAdapter<PassageOfTimeEvent>({ finder, finderLast, inserter, serializer });
     const handler = new HandlerWithLoggerSafeStrategy({ Logger, Clock });
     const EventBus = new EventBusInMemoryAdapter<PassageOfTimeEvent>();
     EventBus.on(System.Events.HOUR_HAS_PASSED_EVENT, handler.handle(mocks.throwIntentionalErrorAsync));
@@ -100,8 +97,6 @@ describe("EventStoreDispatchingAdapter", () => {
   test("save - dispatching - unsafe handler", async () => {
     const Logger = new LoggerCollectingAdapter();
     const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);
-    const finder = new EventFinderNoopAdapter([]);
-    const inner = new EventStoreAdapter<PassageOfTimeEvent>({ finder, finderLast, inserter, serializer });
     const handler = new HandlerWithLoggerStrategy({ Logger, Clock });
     const EventBus = new EventBusInMemoryAdapter<PassageOfTimeEvent>();
     EventBus.on(System.Events.HOUR_HAS_PASSED_EVENT, handler.handle(mocks.throwIntentionalErrorAsync));
@@ -126,8 +121,6 @@ describe("EventStoreDispatchingAdapter", () => {
   });
 
   test("save - multiple events", async () => {
-    const finder = new EventFinderNoopAdapter([]);
-    const inner = new EventStoreAdapter<PassageOfTimeEvent>({ finder, finderLast, inserter, serializer });
     const EventBus = new EventBusCollectingAdapter<PassageOfTimeEvent>();
     const store = new EventStoreDispatchingAdapter<PassageOfTimeEvent>({ inner, EventBus });
 
@@ -143,8 +136,6 @@ describe("EventStoreDispatchingAdapter", () => {
 
   test("save - multiple events - sequential handlers", async () => {
     const order: Array<string> = [];
-    const finder = new EventFinderNoopAdapter([]);
-    const inner = new EventStoreAdapter<PassageOfTimeEvent>({ finder, finderLast, inserter, serializer });
     const EventBus = new EventBusInMemoryAdapter<PassageOfTimeEvent>();
     EventBus.on(System.Events.HOUR_HAS_PASSED_EVENT, async () => {
       order.push("hour:start");

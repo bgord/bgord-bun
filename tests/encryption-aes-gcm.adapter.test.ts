@@ -43,12 +43,7 @@ describe("EncryptionAesGcmAdapter", () => {
   test("encrypt - failure - missing file", async () => {
     using _ = spyOn(EncryptionIV, "generate").mockReturnValue(iv);
     const FileInspection = new FileInspectionNoopAdapter({ exists: false });
-    const adapter = new EncryptionAesGcmAdapter({
-      CryptoKeyProvider,
-      FileInspection,
-      FileReaderRaw,
-      AtomicFileWriter,
-    });
+    const adapter = new EncryptionAesGcmAdapter({ ...deps, FileInspection });
 
     await expect(async () => adapter.encrypt(recipe)).toThrow("encryption.aes.gcm.adapter.missing.file");
   });
@@ -59,12 +54,7 @@ describe("EncryptionAesGcmAdapter", () => {
     using _fileInspectionExists = spyOn(FileInspection, "exists").mockImplementation(
       mocks.throwIntentionalErrorAsync,
     );
-    const adapter = new EncryptionAesGcmAdapter({
-      CryptoKeyProvider,
-      FileInspection,
-      FileReaderRaw,
-      AtomicFileWriter,
-    });
+    const adapter = new EncryptionAesGcmAdapter({ ...deps, FileInspection });
 
     await expect(async () => adapter.encrypt(recipe)).toThrow(mocks.IntentionalError);
   });
@@ -83,13 +73,7 @@ describe("EncryptionAesGcmAdapter", () => {
     using _ = spyOn(crypto.subtle, "decrypt").mockResolvedValue(plaintext.buffer);
     const FileReaderRaw = new FileReaderRawNoopAdapter(encryptedFileBytes.buffer);
     using atomicFileWriterWrite = spyOn(AtomicFileWriter, "write");
-
-    const adapter = new EncryptionAesGcmAdapter({
-      CryptoKeyProvider,
-      FileInspection,
-      FileReaderRaw,
-      AtomicFileWriter,
-    });
+    const adapter = new EncryptionAesGcmAdapter({ ...deps, FileReaderRaw });
 
     expect(await adapter.decrypt(recipe)).toEqual(recipe.output);
     // @ts-expect-error Coercion
@@ -98,36 +82,21 @@ describe("EncryptionAesGcmAdapter", () => {
 
   test("decrypt - failure - invalid payload", async () => {
     const FileReaderRaw = new FileReaderRawNoopAdapter(new Uint8Array(EncryptionIV.LENGTH).buffer);
-    const adapter = new EncryptionAesGcmAdapter({
-      CryptoKeyProvider,
-      FileInspection,
-      FileReaderRaw,
-      AtomicFileWriter,
-    });
+    const adapter = new EncryptionAesGcmAdapter({ ...deps, FileReaderRaw });
 
     await expect(async () => adapter.decrypt(recipe)).toThrow("aes.gcm.crypto.invalid.payload");
   });
 
   test("decrypt - failure - missing file", async () => {
     const FileInspection = new FileInspectionNoopAdapter({ exists: false });
-    const adapter = new EncryptionAesGcmAdapter({
-      CryptoKeyProvider,
-      FileInspection,
-      FileReaderRaw,
-      AtomicFileWriter,
-    });
+    const adapter = new EncryptionAesGcmAdapter({ ...deps, FileInspection });
 
     await expect(async () => adapter.decrypt(recipe)).toThrow("encryption.aes.gcm.adapter.missing.file");
   });
 
   test("decrypt - failure - read error", async () => {
     const FileInspection = new FileInspectionNoopAdapter({ exists: true });
-    const adapter = new EncryptionAesGcmAdapter({
-      CryptoKeyProvider,
-      FileInspection,
-      FileReaderRaw,
-      AtomicFileWriter,
-    });
+    const adapter = new EncryptionAesGcmAdapter({ ...deps, FileInspection });
     using _ = spyOn(FileInspection, "exists").mockImplementation(mocks.throwIntentionalErrorAsync);
 
     await expect(async () => adapter.decrypt(recipe)).toThrow(mocks.IntentionalError);
@@ -139,13 +108,7 @@ describe("EncryptionAesGcmAdapter", () => {
     using _atomicFileWriterWrite = spyOn(AtomicFileWriter, "write").mockImplementation(
       mocks.throwIntentionalErrorAsync,
     );
-
-    const adapter = new EncryptionAesGcmAdapter({
-      CryptoKeyProvider,
-      FileInspection,
-      FileReaderRaw,
-      AtomicFileWriter,
-    });
+    const adapter = new EncryptionAesGcmAdapter({ ...deps, FileReaderRaw });
 
     await expect(async () => adapter.decrypt(recipe)).toThrow(mocks.IntentionalError);
   });
@@ -153,36 +116,21 @@ describe("EncryptionAesGcmAdapter", () => {
   test("view", async () => {
     using _ = spyOn(crypto.subtle, "decrypt").mockResolvedValue(plaintext.buffer);
     const FileReaderRaw = new FileReaderRawNoopAdapter(encryptedFileBytes.buffer);
-    const adapter = new EncryptionAesGcmAdapter({
-      CryptoKeyProvider,
-      FileInspection,
-      FileReaderRaw,
-      AtomicFileWriter,
-    });
+    const adapter = new EncryptionAesGcmAdapter({ ...deps, FileReaderRaw });
 
     expect(await adapter.view(recipe.input)).toEqual(plaintext.buffer);
   });
 
   test("view - failure - invalid payload", async () => {
     const FileReaderRaw = new FileReaderRawNoopAdapter(new Uint8Array(EncryptionIV.LENGTH).buffer);
-    const adapter = new EncryptionAesGcmAdapter({
-      CryptoKeyProvider,
-      FileInspection,
-      FileReaderRaw,
-      AtomicFileWriter,
-    });
+    const adapter = new EncryptionAesGcmAdapter({ ...deps, FileReaderRaw });
 
     await expect(async () => adapter.view(recipe.input)).toThrow("aes.gcm.crypto.invalid.payload");
   });
 
   test("view - failure - missing file", async () => {
     const FileInspection = new FileInspectionNoopAdapter({ exists: false });
-    const adapter = new EncryptionAesGcmAdapter({
-      CryptoKeyProvider,
-      FileInspection,
-      FileReaderRaw,
-      AtomicFileWriter,
-    });
+    const adapter = new EncryptionAesGcmAdapter({ ...deps, FileInspection });
 
     await expect(async () => adapter.view(recipe.input)).toThrow("encryption.aes.gcm.adapter.missing.file");
   });
