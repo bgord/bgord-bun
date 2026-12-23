@@ -10,6 +10,8 @@ import type {
 const TranslationPlaceholder = /\{\{(\w+)\}\}/g;
 // {{count|one=article|other=articles}} - captures the name and everything after the first pipe
 const TranslationPluralBlock = /\{\{(\w+)\|([^{}]*)\}\}/g;
+// one=article - splits on the first equals sign only
+const TranslationPluralForm = /=(.*)/s;
 
 export class TranslatorService {
   static use(translations: TranslationsType, language: tools.LanguageType) {
@@ -29,7 +31,9 @@ export class TranslatorService {
           if (variable === undefined) return block;
 
           const category = plurals.select(Number(variable));
-          const candidates = new Map(forms.split("|").map((form) => form.split("=") as [string, string]));
+          const candidates = new Map(
+            forms.split("|").map((form) => form.split(TranslationPluralForm) as [string, string]),
+          );
 
           return candidates.get(category) ?? candidates.get("other") ?? block;
         },

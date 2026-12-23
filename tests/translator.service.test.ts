@@ -6,6 +6,7 @@ const translations = {
   welcome: "Welcome, {{name}}!",
   articles: "{{count}} {{count|one=article|other=articles}}",
   named: "{{name}}: {{count}} {{count|one=article|other=articles}}",
+  equation: "{{count|one=x=1|other=x=y=2}}",
 };
 
 const plurals = {
@@ -53,6 +54,11 @@ describe("TranslatorService", () => {
     expect(pl("articles", { count: 5 })).toEqual("5 artykułów");
     expect(pl("articles", { count: 22 })).toEqual("22 artykuły");
     expect(pl("articles", { count: 1.5 })).toEqual("1.5 artykułu");
+  });
+
+  test("use - plural - equals sign in form", () => {
+    expect(t("equation", { count: 1 })).toEqual("x=1");
+    expect(t("equation", { count: 2 })).toEqual("x=y=2");
   });
 
   test("use - plural - string variable", () => {
