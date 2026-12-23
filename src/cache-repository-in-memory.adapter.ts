@@ -14,14 +14,11 @@ export class CacheRepositoryInMemoryAdapter implements CacheRepositoryPort {
   private static readonly DEFAULT_CAPACITY = tools.Int.positive(100_000);
 
   private readonly store = new Map<string, CacheRepositoryEntry>();
-  private readonly capacity: tools.IntegerPositiveType;
 
   constructor(
     private readonly config: Config,
     private readonly deps: Dependencies,
-  ) {
-    this.capacity = config.capacity ?? CacheRepositoryInMemoryAdapter.DEFAULT_CAPACITY;
-  }
+  ) {}
 
   async get(subject: Hash): Promise<CacheValueType | null> {
     const entry = this.store.get(subject.get());
@@ -34,16 +31,20 @@ export class CacheRepositoryInMemoryAdapter implements CacheRepositoryPort {
   }
 
   async set(subject: Hash, value: CacheValueType): Promise<void> {
+    const key = subject.get();
+    const capacity = this.config.capacity ?? CacheRepositoryInMemoryAdapter.DEFAULT_CAPACITY;
     const expiresAt = this.config.type === "finite" ? this.deps.Clock.now().add(this.config.ttl) : null;
 
     try {
-      this.store.delete(subject.get());
+      // Map keeps insertion order: deleting first makes an overwritten key the newest
+      this.store.delete(key);
 
-      if (this.store.size >= this.capacity) {
-        this.store.delete(this.store.keys().next().value as string);
+      if (this.store.size >= capacity) {
+        const oldest = this.store.keys().next().value as string;
+        this.store.delete(oldest);
       }
 
-      this.store.set(subject.get(), { value: JSON.stringify(value), expiresAt });
+      this.store.set(key, { value: JSON.stringify(value), expiresAt });
     } catch {}
   }
 

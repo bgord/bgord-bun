@@ -8,6 +8,9 @@ import * as testcase from "./testcases";
 
 const config = { type: "finite", ttl: tools.Duration.Hours(1) } as const;
 const capacity = tools.Int.positive(3);
+const first = Hash.fromString("0".padStart(64, "0"));
+const second = Hash.fromString("1".padStart(64, "0"));
+const third = Hash.fromString("2".padStart(64, "0"));
 const Clock = new ClockSystemAdapter();
 const deps = { Clock };
 
@@ -169,69 +172,70 @@ describe("CacheRepositoryInMemoryAdapter", async () => {
 
   test("cap - last key within cap", async () => {
     const adapter = new CacheRepositoryInMemoryAdapter({ ...config, capacity }, deps);
-    for (let i = 0; i < 2; i++) {
-      await adapter.set(Hash.fromString(i.toString(16).padStart(64, "0")), "value");
-    }
+    await adapter.set(first, "value");
+    await adapter.set(second, "value");
 
     await adapter.set(cases.subjects.primary, "value");
 
     expect(await adapter.get(cases.subjects.primary)).toEqual("value");
+    expect(await adapter.get(first)).toEqual("value");
   });
 
   test("cap - evicts oldest", async () => {
     const adapter = new CacheRepositoryInMemoryAdapter({ ...config, capacity }, deps);
-    for (let i = 0; i < 3; i++) {
-      await adapter.set(Hash.fromString(i.toString(16).padStart(64, "0")), "value");
-    }
+    await adapter.set(first, "value");
+    await adapter.set(second, "value");
+    await adapter.set(third, "value");
 
     await adapter.set(cases.subjects.primary, "value");
 
     expect(await adapter.get(cases.subjects.primary)).toEqual("value");
-    expect(await adapter.get(Hash.fromString("0".repeat(64)))).toEqual(null);
+    expect(await adapter.get(first)).toEqual(null);
   });
 
   test("cap - overwrite", async () => {
     const adapter = new CacheRepositoryInMemoryAdapter({ ...config, capacity }, deps);
-    for (let i = 0; i < 3; i++) {
-      await adapter.set(Hash.fromString(i.toString(16).padStart(64, "0")), "value");
-    }
+    await adapter.set(first, "value");
+    await adapter.set(second, "value");
+    await adapter.set(third, "value");
 
-    await adapter.set(Hash.fromString("1".padStart(64, "0")), "second");
+    await adapter.set(second, "second");
 
-    expect(await adapter.get(Hash.fromString("1".padStart(64, "0")))).toEqual("second");
-    expect(await adapter.get(Hash.fromString("0".repeat(64)))).toEqual("value");
+    expect(await adapter.get(second)).toEqual("second");
+    expect(await adapter.get(first)).toEqual("value");
   });
 
   test("cap - overwrite becomes newest", async () => {
     const adapter = new CacheRepositoryInMemoryAdapter({ ...config, capacity }, deps);
-    for (let i = 0; i < 3; i++) {
-      await adapter.set(Hash.fromString(i.toString(16).padStart(64, "0")), "value");
-    }
-    await adapter.set(Hash.fromString("1".padStart(64, "0")), "second");
+    await adapter.set(first, "value");
+    await adapter.set(second, "value");
+    await adapter.set(third, "value");
+    await adapter.set(second, "second");
     await adapter.set(cases.subjects.primary, "value");
 
     await adapter.set(cases.subjects.other, "value");
 
-    expect(await adapter.get(Hash.fromString("1".padStart(64, "0")))).toEqual("second");
+    expect(await adapter.get(second)).toEqual("second");
   });
 
   test("cap - after delete", async () => {
     const adapter = new CacheRepositoryInMemoryAdapter({ ...config, capacity }, deps);
-    for (let i = 0; i < 3; i++) {
-      await adapter.set(Hash.fromString(i.toString(16).padStart(64, "0")), "value");
-    }
-    await adapter.delete(Hash.fromString("0".repeat(64)));
+    await adapter.set(first, "value");
+    await adapter.set(second, "value");
+    await adapter.set(third, "value");
+    await adapter.delete(first);
 
     await adapter.set(cases.subjects.primary, "value");
 
     expect(await adapter.get(cases.subjects.primary)).toEqual("value");
+    expect(await adapter.get(second)).toEqual("value");
   });
 
   test("cap - after flush", async () => {
     const adapter = new CacheRepositoryInMemoryAdapter({ ...config, capacity }, deps);
-    for (let i = 0; i < 3; i++) {
-      await adapter.set(Hash.fromString(i.toString(16).padStart(64, "0")), "value");
-    }
+    await adapter.set(first, "value");
+    await adapter.set(second, "value");
+    await adapter.set(third, "value");
     await adapter.flush();
 
     await adapter.set(cases.subjects.primary, "value");
@@ -242,9 +246,9 @@ describe("CacheRepositoryInMemoryAdapter", async () => {
   test("cap - expired entries", async () => {
     jest.useFakeTimers();
     const adapter = new CacheRepositoryInMemoryAdapter({ ...config, capacity }, deps);
-    for (let i = 0; i < 3; i++) {
-      await adapter.set(Hash.fromString(i.toString(16).padStart(64, "0")), "value");
-    }
+    await adapter.set(first, "value");
+    await adapter.set(second, "value");
+    await adapter.set(third, "value");
     jest.advanceTimersByTime(config.ttl.add(tools.Duration.Minutes(10)).ms);
 
     await adapter.set(cases.subjects.primary, "value");
