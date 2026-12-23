@@ -7,12 +7,12 @@
       "note": "src/ab-variant-selector.service.ts - unreachable throw, variant weights always cover every bucket"
     },
     {
-      "review_key": "b882c246d1980b51",
+      "review_key": "33cc0e8a57b70940",
       "verdict": "equivalent",
-      "note": "src/antivirus-clamav.adapter.ts - greedy signature group and optional trailing whitespace make the mutated regex match identically"
+      "note": "src/antivirus-clamav.adapter.ts - greedy signature group absorbs extra spaces, differs only for several line breaks before FOUND, which clamscan never prints"
     },
     {
-      "review_key": "c1b18ab458c63a86",
+      "review_key": "b6c235cd482447b1",
       "verdict": "equivalent",
       "note": "src/cache-repository-in-memory.adapter.ts - store size never exceeds capacity"
     },
@@ -22,12 +22,12 @@
       "note": "src/cron-scheduler.adapter.ts - length is never negative"
     },
     {
-      "review_key": "0e83d1cd55db3e2a",
+      "review_key": "5c623a538ecd937d",
       "verdict": "equivalent",
       "note": "src/file-type-detector-text.strategy.ts - file size is never below the prefix length"
     },
     {
-      "review_key": "5d81df08ca262a6b",
+      "review_key": "efb2bd7b01b58042",
       "verdict": "equivalent",
       "note": "src/fnv1a32.service.ts - index increments by one up to length"
     },
@@ -47,6 +47,11 @@
       "note": "src/redactor-error-cause-depth-limit.strategy.ts - depth increments by one from zero, so it reaches max exactly"
     },
     {
+      "review_key": "9ae32b0289198530",
+      "verdict": "equivalent",
+      "note": "src/redactor-url-query.strategy.ts - an empty query is rebuilt as the same url"
+    },
+    {
       "review_key": "8392ed262409200c",
       "verdict": "equivalent",
       "note": "src/secure-key-generator-crypto.adapter.ts - extra iteration fills an empty subarray"
@@ -57,12 +62,17 @@
       "note": "src/semaphore.service.ts - active count never exceeds the limit"
     },
     {
+      "review_key": "5078aa2c28e09aec",
+      "verdict": "equivalent",
+      "note": "src/ssr.service.ts - length is never negative"
+    },
+    {
       "review_key": "d88d59e857925fc5",
       "verdict": "equivalent",
       "note": "src/woodchopper-sampling-every-nth.strategy.ts - negative counter yields the same modulo zero cadence"
     },
     {
-      "review_key": "0b2b044c3552c221",
+      "review_key": "3bc6d6a1f7b49c4f",
       "verdict": "equivalent",
       "note": "src/woodchopper-sink-buffered.strategy.ts - buffer is flushed when it reaches the cap, never exceeds it"
     }

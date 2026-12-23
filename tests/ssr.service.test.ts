@@ -27,10 +27,11 @@ describe("SSRService", () => {
 
   test("secure - hcaptcha", () => {
     const NonceProvider = new NonceProviderDeterministicAdapter([mocks.nonce]);
-    const service = new SSRService({ NonceProvider }, { csp: SsrCsp.hcaptcha });
+    const frameSources = ["https://newassets.hcaptcha.com", "https://hcaptcha.com"];
+    const service = new SSRService({ NonceProvider }, { csp: { ...SsrCsp.hcaptcha, frameSources } });
 
     expect(service.secure(mocks.nonce)["Content-Security-Policy"]).toEqual(
-      `default-src 'none'; base-uri 'none'; object-src 'none'; frame-src https://newassets.hcaptcha.com; frame-ancestors 'none'; script-src 'self' 'nonce-${mocks.nonce}' https://js.hcaptcha.com; script-src-elem 'self' 'nonce-${mocks.nonce}' https://js.hcaptcha.com; style-src 'self' 'nonce-${mocks.nonce}' https://newassets.hcaptcha.com; style-src-attr 'unsafe-inline'; img-src 'self' https://imgs.hcaptcha.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.hcaptcha.com; manifest-src 'self'; form-action 'self'`,
+      `default-src 'none'; base-uri 'none'; object-src 'none'; frame-src https://newassets.hcaptcha.com https://hcaptcha.com; frame-ancestors 'none'; script-src 'self' 'nonce-${mocks.nonce}' https://js.hcaptcha.com; script-src-elem 'self' 'nonce-${mocks.nonce}' https://js.hcaptcha.com; style-src 'self' 'nonce-${mocks.nonce}' https://newassets.hcaptcha.com; style-src-attr 'unsafe-inline'; img-src 'self' https://imgs.hcaptcha.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.hcaptcha.com; manifest-src 'self'; form-action 'self'`,
     );
   });
 });

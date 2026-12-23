@@ -34,7 +34,7 @@ describe("ImageBlurAdapter", () => {
 
     expect(await adapter.blur(recipe)).toEqual(testcase.images.output_path.absolute.output);
     expect(file).toHaveBeenCalledWith(testcase.images.output_path.absolute.input.get());
-    expect(reencode.mock.contexts[0]).toEqual(new Blob(["mock-data"]));
+    expect(await (reencode.mock.contexts[0] as Blob).text()).toEqual("mock-data");
     expect(webp).toHaveBeenCalledTimes(1);
     expect(write).toHaveBeenCalledWith(testcase.images.output_path.absolute.output, encoded);
   });
@@ -54,7 +54,7 @@ describe("ImageBlurAdapter", () => {
 
     expect(await adapter.blur(recipe)).toEqual(testcase.images.output_path.relative.output);
     expect(file).toHaveBeenCalledWith(testcase.images.output_path.relative.input.get());
-    expect(reencode.mock.contexts[0]).toEqual(new Blob(["mock-data"]));
+    expect(await (reencode.mock.contexts[0] as Blob).text()).toEqual("mock-data");
     expect(png).toHaveBeenCalledTimes(1);
     expect(write).toHaveBeenCalledWith(testcase.images.output_path.relative.output, encoded);
   });
@@ -73,7 +73,7 @@ describe("ImageBlurAdapter", () => {
     };
 
     expect(await adapter.blur(recipe)).toEqual(testcase.images.jpg_to_jpeg.input);
-    expect(reencode.mock.contexts[0]).toEqual(new Blob(["mock-data"]));
+    expect(await (reencode.mock.contexts[0] as Blob).text()).toEqual("mock-data");
     expect(jpeg).toHaveBeenCalledTimes(1);
     expect(write).toHaveBeenCalledWith(testcase.images.jpg_to_jpeg.input, encoded);
   });
