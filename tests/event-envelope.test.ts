@@ -15,6 +15,12 @@ const stream = v.parse(EventStream, "stream");
 const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);
 const CommitConfig = new StaticConfigAdapter<CommitShaValueType>(CommitSha.fromString("a".repeat(40)).value);
 
+const Event = v.object({
+  ...EventEnvelopeSchema,
+  name: v.literal("EVENT"),
+  payload: v.object({ timestamp: tools.TimestampValue }),
+});
+
 describe("EventEnvelope", () => {
   test("schema", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 2));
@@ -35,12 +41,6 @@ describe("EventEnvelope", () => {
   test("event - no correlation id", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
 
-    const Event = v.object({
-      ...EventEnvelopeSchema,
-      name: v.literal("EVENT"),
-      payload: v.object({ timestamp: tools.TimestampValue }),
-    });
-
     expect(() =>
       event(Event, stream, { timestamp: mocks.TIME_ZERO.ms }, { Clock, IdProvider, CommitConfig }),
     ).toThrow("correlation.storage.missing");
@@ -50,12 +50,6 @@ describe("EventEnvelope", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
 
     await CorrelationStorage.run(mocks.correlationId, () => {
-      const Event = v.object({
-        ...EventEnvelopeSchema,
-        name: v.literal("EVENT"),
-        payload: v.object({ timestamp: tools.TimestampValue }),
-      });
-
       expect(
         event(Event, stream, { timestamp: mocks.TIME_ZERO.ms }, { Clock, IdProvider, CommitConfig }),
       ).toEqual({
@@ -75,12 +69,6 @@ describe("EventEnvelope", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
 
     await CorrelationStorage.run(mocks.correlationId, () => {
-      const Event = v.object({
-        ...EventEnvelopeSchema,
-        name: v.literal("EVENT"),
-        payload: v.object({ timestamp: tools.TimestampValue }),
-      });
-
       expect(() =>
         event(Event, "", { timestamp: mocks.TIME_ZERO.ms }, { Clock, IdProvider, CommitConfig }),
       ).toThrow("event.stream.empty");
@@ -91,12 +79,6 @@ describe("EventEnvelope", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
 
     await CorrelationStorage.run(mocks.correlationId, () => {
-      const Event = v.object({
-        ...EventEnvelopeSchema,
-        name: v.literal("EVENT"),
-        payload: v.object({ timestamp: tools.TimestampValue }),
-      });
-
       expect(() =>
         event(
           Event,

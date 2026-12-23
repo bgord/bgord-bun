@@ -12,6 +12,7 @@ import * as mocks from "./mocks";
 
 const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);
 const CommitConfig = new StaticConfigAdapter<CommitShaValueType>(CommitSha.fromString("a".repeat(40)).value);
+const deps = { Clock, CommitConfig, PreferenceReader: mocks.PreferenceReader };
 const definitions = [mocks.NotificationPreference, mocks.EmailPreference];
 
 describe("handleSetPreferenceCommand", () => {
@@ -20,11 +21,9 @@ describe("handleSetPreferenceCommand", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const EventStore = new EventStoreCollectingAdapter<Preferences.Events.PreferenceSetEventType>();
     const handler = Preferences.CommandHandlers.handleSetPreferenceCommand(definitions, {
-      Clock,
-      CommitConfig,
+      ...deps,
       IdProvider,
       EventStore,
-      PreferenceReader: mocks.PreferenceReader,
     });
 
     await CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericSetPreferenceCommand));
@@ -38,11 +37,9 @@ describe("handleSetPreferenceCommand", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const EventStore = new EventStoreCollectingAdapter<Preferences.Events.PreferenceSetEventType>();
     const handler = Preferences.CommandHandlers.handleSetPreferenceCommand(definitions, {
-      Clock,
-      CommitConfig,
+      ...deps,
       IdProvider,
       EventStore,
-      PreferenceReader: mocks.PreferenceReader,
     });
 
     await CorrelationStorage.run(mocks.correlationId, async () => handler(mocks.GenericSetPreferenceCommand));
@@ -54,11 +51,9 @@ describe("handleSetPreferenceCommand", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const EventStore = new EventStoreCollectingAdapter<Preferences.Events.PreferenceSetEventType>();
     const handler = Preferences.CommandHandlers.handleSetPreferenceCommand(definitions, {
-      Clock,
-      CommitConfig,
+      ...deps,
       IdProvider,
       EventStore,
-      PreferenceReader: mocks.PreferenceReader,
     });
 
     await CorrelationStorage.run(mocks.correlationId, async () =>
@@ -75,11 +70,9 @@ describe("handleSetPreferenceCommand", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const EventStore = new EventStoreCollectingAdapter<Preferences.Events.PreferenceSetEventType>();
     const handler = Preferences.CommandHandlers.handleSetPreferenceCommand(definitions, {
-      Clock,
-      CommitConfig,
+      ...deps,
       IdProvider,
       EventStore,
-      PreferenceReader: mocks.PreferenceReader,
     });
 
     await expect(async () =>
@@ -95,11 +88,9 @@ describe("handleSetPreferenceCommand", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const EventStore = new EventStoreCollectingAdapter<Preferences.Events.PreferenceSetEventType>();
     const handler = Preferences.CommandHandlers.handleSetPreferenceCommand(definitions, {
-      Clock,
-      CommitConfig,
+      ...deps,
       IdProvider,
       EventStore,
-      PreferenceReader: mocks.PreferenceReader,
     });
 
     await expect(async () =>

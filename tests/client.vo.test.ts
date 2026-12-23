@@ -11,6 +11,13 @@ const invalidIp = "invalid";
 const uaVO = v.parse(ClientUserAgent, mocks.ua);
 const invalidUa = "a".repeat(257);
 
+const localFirefox = Client.fromParts("127.0.0.1", "firefox");
+const localChrome = Client.fromParts("127.0.0.1", "chrome");
+const globalFirefox = Client.fromParts("0.0.0.0", "firefox");
+const globalChrome = Client.fromParts("0.0.0.0", "chrome");
+const unknownFirefox = Client.fromParts(undefined, "firefox");
+const localUnknown = Client.fromParts("127.0.0.1", undefined);
+
 describe("Client", () => {
   test("fromParts", () => {
     expect(Client.fromParts(mocks.ip, mocks.ua).toJSON()).toEqual({ ip: ipVO, ua: uaVO });
@@ -57,94 +64,60 @@ describe("Client", () => {
   });
 
   test("equals - true", () => {
-    const localFirefox = Client.fromParts("127.0.0.1", "firefox");
-
     expect(localFirefox.equals(localFirefox)).toEqual(true);
   });
 
   test("equals - false - different ua", () => {
-    const localFirefox = Client.fromParts("127.0.0.1", "firefox");
-    const localChrome = Client.fromParts("127.0.0.1", "chrome");
-
     expect(localFirefox.equals(localChrome)).toEqual(false);
   });
 
   test("equals - false - different ip", () => {
-    const localFirefox = Client.fromParts("127.0.0.1", "firefox");
-    const globalFirefox = Client.fromParts("0.0.0.0", "firefox");
-
     expect(localFirefox.equals(globalFirefox)).toEqual(false);
   });
 
   test("equals - false - different ua and ip", () => {
-    const localFirefox = Client.fromParts("127.0.0.1", "firefox");
-    const globalChrome = Client.fromParts("0.0.0.0", "chrome");
-
     expect(localFirefox.equals(globalChrome)).toEqual(false);
   });
 
-  test("equals - false - all undefined", () => {
-    const complete = Client.fromParts("127.0.0.1", "firefox");
-    const partialIpOnly = Client.fromParts("127.0.0.1", undefined);
-    const partialUaOnly = Client.fromParts(undefined, "firefox");
+  test("equals - false - missing parts", () => {
     const empty = Client.fromParts(undefined, undefined);
 
     expect(empty.equals(empty)).toEqual(false);
-    expect(complete.equals(partialIpOnly)).toEqual(false);
-    expect(partialUaOnly.equals(complete)).toEqual(false);
-    expect(partialIpOnly.equals(partialIpOnly)).toEqual(false);
-    expect(partialUaOnly.equals(partialUaOnly)).toEqual(false);
+    expect(localFirefox.equals(localUnknown)).toEqual(false);
+    expect(unknownFirefox.equals(localFirefox)).toEqual(false);
+    expect(localUnknown.equals(localUnknown)).toEqual(false);
+    expect(unknownFirefox.equals(unknownFirefox)).toEqual(false);
   });
 
   test("hasSameUa - true", () => {
-    const localFirefox = Client.fromParts("127.0.0.1", "firefox");
-
     expect(localFirefox.hasSameUa(localFirefox)).toEqual(true);
   });
 
   test("hasSameUa - false - different ua", () => {
-    const localFirefox = Client.fromParts("127.0.0.1", "firefox");
-    const localChrome = Client.fromParts("127.0.0.1", "chrome");
-
     expect(localFirefox.hasSameUa(localChrome)).toEqual(false);
   });
 
   test("hasSameUa - false - one undefined", () => {
-    const localUnknown = Client.fromParts("127.0.0.1", undefined);
-    const localChrome = Client.fromParts("127.0.0.1", "chrome");
-
     expect(localUnknown.hasSameUa(localChrome)).toEqual(false);
   });
 
   test("hasSameUa - false - both undefined", () => {
-    const localUnknown = Client.fromParts("127.0.0.1", undefined);
-
     expect(localUnknown.hasSameUa(localUnknown)).toEqual(false);
   });
 
   test("hasSameIp - true", () => {
-    const localFirefox = Client.fromParts("127.0.0.1", "firefox");
-
     expect(localFirefox.hasSameIp(localFirefox)).toEqual(true);
   });
 
   test("hasSameIp - false - different ip", () => {
-    const localFirefox = Client.fromParts("127.0.0.1", "firefox");
-    const globalFirefox = Client.fromParts("0.0.0.0", "firefox");
-
     expect(localFirefox.hasSameIp(globalFirefox)).toEqual(false);
   });
 
   test("hasSameIp - false - one undefined", () => {
-    const unknownFirefox = Client.fromParts(undefined, "firefox");
-    const localFirefox = Client.fromParts("127.0.0.1", "firefox");
-
     expect(unknownFirefox.hasSameIp(localFirefox)).toEqual(false);
   });
 
   test("hasSameIp - false - both undefined", () => {
-    const unknownFirefox = Client.fromParts(undefined, "firefox");
-
     expect(unknownFirefox.hasSameIp(unknownFirefox)).toEqual(false);
   });
 });

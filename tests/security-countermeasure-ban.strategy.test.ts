@@ -18,6 +18,7 @@ import * as mocks from "./mocks";
 
 const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);
 const CommitConfig = new StaticConfigAdapter<CommitShaValueType>(CommitSha.fromString("a".repeat(40)).value);
+const deps = { Clock, CommitConfig };
 
 const rule = new SecurityRulePassStrategy();
 
@@ -26,13 +27,7 @@ describe("SecurityCountermeasureBanStrategy", () => {
     const EventStore = new EventStoreCollectingAdapter<SecurityViolationDetectedEventType>();
     const Logger = new LoggerCollectingAdapter();
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
-    const countermeasure = new SecurityCountermeasureBanStrategy({
-      Clock,
-      EventStore,
-      Logger,
-      IdProvider,
-      CommitConfig,
-    });
+    const countermeasure = new SecurityCountermeasureBanStrategy({ ...deps, EventStore, Logger, IdProvider });
     const context = new SecurityContext(rule.name, countermeasure.name, mocks.client, undefined);
 
     await CorrelationStorage.run(mocks.correlationId, async () =>
@@ -59,13 +54,7 @@ describe("SecurityCountermeasureBanStrategy", () => {
     const EventStore = new EventStoreCollectingAdapter<SecurityViolationDetectedEventType>();
     const Logger = new LoggerCollectingAdapter();
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
-    const countermeasure = new SecurityCountermeasureBanStrategy({
-      EventStore,
-      Clock,
-      Logger,
-      IdProvider,
-      CommitConfig,
-    });
+    const countermeasure = new SecurityCountermeasureBanStrategy({ ...deps, EventStore, Logger, IdProvider });
     const contextWithoutClient = new SecurityContext(
       rule.name,
       countermeasure.name,
@@ -99,7 +88,7 @@ describe("SecurityCountermeasureBanStrategy", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const config = { response: { status: 404 } };
     const countermeasure = new SecurityCountermeasureBanStrategy(
-      { EventStore, Clock, Logger, IdProvider, CommitConfig },
+      { ...deps, EventStore, Logger, IdProvider },
       config,
     );
     const context = new SecurityContext(rule.name, countermeasure.name, mocks.client, undefined);
@@ -128,13 +117,7 @@ describe("SecurityCountermeasureBanStrategy", () => {
     const EventStore = new EventStoreCollectingAdapter<SecurityViolationDetectedEventType>();
     const Logger = new LoggerCollectingAdapter();
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
-    const countermeasure = new SecurityCountermeasureBanStrategy({
-      EventStore,
-      Clock,
-      Logger,
-      IdProvider,
-      CommitConfig,
-    });
+    const countermeasure = new SecurityCountermeasureBanStrategy({ ...deps, EventStore, Logger, IdProvider });
 
     expect(countermeasure.name).toEqual(v.parse(SecurityCountermeasureName, "ban"));
   });
