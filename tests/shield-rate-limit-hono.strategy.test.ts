@@ -15,6 +15,7 @@ import { SubjectSegmentFixedStrategy } from "../src/subject-segment-fixed.strate
 import { SubjectSegmentPathStrategy } from "../src/subject-segment-path.strategy";
 import { SubjectSegmentUserStrategy } from "../src/subject-segment-user.strategy";
 import type * as mocks from "./mocks";
+import * as testcases from "./testcases";
 
 const ttl = tools.Duration.Seconds(1);
 const CacheRepository = new CacheRepositoryInMemoryAdapter(
@@ -62,11 +63,9 @@ describe("ShieldRateLimitHonoStrategy", () => {
     expect((await app.request("/ping", { method: "GET" })).status).toEqual(200);
 
     const failure = await app.request("/ping", { method: "GET" });
-    const json = await failure.json();
 
-    expect(failure.status).toEqual(429);
+    await testcases.assertErrorResponse(failure, 429, "shield.rate.limit.rejected");
     expect(failure.headers.get("retry-after")).toEqual("1");
-    expect(json.message).toEqual("shield.rate.limit.rejected");
 
     await CacheRepository.flush();
   });

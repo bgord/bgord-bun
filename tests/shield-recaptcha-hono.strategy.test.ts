@@ -8,6 +8,7 @@ import { LoggerNoopAdapter } from "../src/logger-noop.adapter";
 import { RecaptchaSecretKey } from "../src/recaptcha-secret-key.vo";
 import { ShieldRecaptchaHonoStrategy } from "../src/shield-recaptcha-hono.strategy";
 import * as mocks from "./mocks";
+import * as testcases from "./testcases";
 
 const VALID_SECRET_KEY = "x".repeat(40);
 const VALID_TOKEN = "valid_token";
@@ -137,10 +138,8 @@ describe("ShieldRecaptchaHonoStrategy", () => {
       { method: "POST", headers: HEADERS, body: SAFE_BODY },
       mocks.connInfo,
     );
-    const json = await response.json();
 
-    expect(response.status).toEqual(403);
-    expect(json.message).toEqual("shield.recaptcha.rejected");
+    await testcases.assertErrorResponse(response, 403, "shield.recaptcha.rejected");
     expect(globalFetch).not.toHaveBeenCalled();
   });
 

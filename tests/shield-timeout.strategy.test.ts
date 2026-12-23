@@ -7,6 +7,7 @@ import { ErrorHonoHandler } from "../src/error-hono.handler";
 import { HttpExceptionErrors } from "../src/http-exception-errors";
 import { LoggerNoopAdapter } from "../src/logger-noop.adapter";
 import { ShieldTimeoutHonoStrategy } from "../src/shield-timeout-hono.strategy";
+import * as testcases from "./testcases";
 
 const onError = new ErrorHonoHandler([new ErrorClassifierHttpExceptionHonoStrategy([HttpExceptionErrors])], {
   Logger: new LoggerNoopAdapter(),
@@ -53,10 +54,8 @@ describe("ShieldTimeoutStrategy", () => {
       .onError(onError);
 
     const result = await app.request("/ping", { method: "GET" });
-    const json = await result.json();
 
-    expect(result.status).toEqual(504);
-    expect(json.message).toEqual("shield.timeout.rejected");
+    await testcases.assertErrorResponse(result, 504, "shield.timeout.rejected");
 
     jest.useRealTimers();
   });

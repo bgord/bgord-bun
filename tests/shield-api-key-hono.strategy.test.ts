@@ -8,6 +8,7 @@ import { HttpExceptionErrors } from "../src/http-exception-errors";
 import { LoggerNoopAdapter } from "../src/logger-noop.adapter";
 import { ShieldApiKeyHonoStrategy } from "../src/shield-api-key-hono.strategy";
 import { ShieldApiKeyStrategy } from "../src/shield-api-key.strategy";
+import * as testcases from "./testcases";
 
 const onError = new ErrorHonoHandler([new ErrorClassifierHttpExceptionHonoStrategy([HttpExceptionErrors])], {
   Logger: new LoggerNoopAdapter(),
@@ -36,10 +37,8 @@ describe("ShieldApiKeyStrategy", () => {
 
   test("denied - no api key header", async () => {
     const result = await app.request("/ping", { method: "GET" });
-    const json = await result.json();
 
-    expect(result.status).toEqual(401);
-    expect(json.message).toEqual("shield.api.key.rejected");
+    await testcases.assertErrorResponse(result, 401, "shield.api.key.rejected");
   });
 
   test("denied - no api key", async () => {
@@ -47,10 +46,8 @@ describe("ShieldApiKeyStrategy", () => {
       method: "GET",
       headers: new Headers({ [ShieldApiKeyStrategy.HEADER_NAME]: "" }),
     });
-    const json = await result.json();
 
-    expect(result.status).toEqual(401);
-    expect(json.message).toEqual("shield.api.key.rejected");
+    await testcases.assertErrorResponse(result, 401, "shield.api.key.rejected");
   });
 
   test("denied - invalid api key", async () => {
@@ -58,10 +55,8 @@ describe("ShieldApiKeyStrategy", () => {
       method: "GET",
       headers: new Headers({ [ShieldApiKeyStrategy.HEADER_NAME]: INVALID_API_KEY }),
     });
-    const json = await result.json();
 
-    expect(result.status).toEqual(401);
-    expect(json.message).toEqual("shield.api.key.rejected");
+    await testcases.assertErrorResponse(result, 401, "shield.api.key.rejected");
   });
 
   test("denied - different UTF-8 byte length", async () => {
@@ -69,9 +64,7 @@ describe("ShieldApiKeyStrategy", () => {
       method: "GET",
       headers: new Headers({ [ShieldApiKeyStrategy.HEADER_NAME]: `${"x".repeat(63)}é` }),
     });
-    const json = await result.json();
 
-    expect(result.status).toEqual(401);
-    expect(json.message).toEqual("shield.api.key.rejected");
+    await testcases.assertErrorResponse(result, 401, "shield.api.key.rejected");
   });
 });

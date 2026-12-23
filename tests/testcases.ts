@@ -1,3 +1,4 @@
+import { expect } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type { AlertMessage } from "../src/alert-message.vo";
@@ -11,6 +12,13 @@ import { SmtpUser } from "../src/smtp-user.vo";
 import { SubjectApplicationResolver } from "../src/subject-application-resolver.vo";
 import { SubjectSegmentFixedStrategy } from "../src/subject-segment-fixed.strategy";
 import * as mocks from "./mocks";
+
+export const assertErrorResponse = async (response: Response, code: number, message: string) => {
+  const json = await response.json();
+
+  expect(response.status).toEqual(code);
+  expect(json.message).toEqual(message);
+};
 
 export const images = {
   in_place: {

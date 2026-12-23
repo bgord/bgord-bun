@@ -7,6 +7,7 @@ import { ErrorHonoHandler } from "../src/error-hono.handler";
 import { HttpExceptionErrors } from "../src/http-exception-errors";
 import { LoggerNoopAdapter } from "../src/logger-noop.adapter";
 import { ShieldIpBlacklistHonoStrategy } from "../src/shield-ip-blacklist-hono.strategy";
+import * as testcases from "./testcases";
 
 const onError = new ErrorHonoHandler([new ErrorClassifierHttpExceptionHonoStrategy([HttpExceptionErrors])], {
   Logger: new LoggerNoopAdapter(),
@@ -36,10 +37,8 @@ describe("ShieldIpBlacklistHonoStrategy", () => {
 
   test("denied - ip in blacklist", async () => {
     const result = await app.request("/ping", { method: "GET" }, connInfo(BLOCKED_IP));
-    const json = await result.json();
 
-    expect(result.status).toEqual(403);
-    expect(json.message).toEqual("shield.ip.blacklist.rejected");
+    await testcases.assertErrorResponse(result, 403, "shield.ip.blacklist.rejected");
   });
 
   test("allowed - no ip", async () => {
@@ -60,9 +59,7 @@ describe("ShieldIpBlacklistHonoStrategy", () => {
       { method: "GET", headers: new Headers({ "x-real-ip": ALLOWED_IP, "x-forwarded-for": ALLOWED_IP }) },
       connInfo(BLOCKED_IP),
     );
-    const json = await result.json();
 
-    expect(result.status).toEqual(403);
-    expect(json.message).toEqual("shield.ip.blacklist.rejected");
+    await testcases.assertErrorResponse(result, 403, "shield.ip.blacklist.rejected");
   });
 });

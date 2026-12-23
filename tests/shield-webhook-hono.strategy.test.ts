@@ -20,6 +20,7 @@ import { WebhookSignatureCreatorSha256Strategy } from "../src/webhook-signature-
 import { WebhookSignatureExtractorHeaderStrategy } from "../src/webhook-signature-extractor-header.strategy";
 import { WebhookVerifierSha256Strategy } from "../src/webhook-verifier-sha256.strategy";
 import * as mocks from "./mocks";
+import * as testcases from "./testcases";
 
 const onError = new ErrorHonoHandler([new ErrorClassifierHttpExceptionHonoStrategy([HttpExceptionErrors])], {
   Logger: new LoggerNoopAdapter(),
@@ -68,10 +69,8 @@ describe("ShieldWebhookHonoStrategy", () => {
 
   test("evaluate - false - no signature", async () => {
     const response = await app.request("/webhook", { method: "POST", body, headers: { [idHeader]: id } });
-    const json = await response.json();
 
-    expect(response.status).toEqual(401);
-    expect(json.message).toEqual("shield.webhook.rejected");
+    await testcases.assertErrorResponse(response, 401, "shield.webhook.rejected");
   });
 
   test("evaluate - false - wrong signature", async () => {
@@ -210,10 +209,7 @@ describe("ShieldWebhookHonoStrategy", () => {
       headers: { [header]: signature, [idHeader]: id },
     });
 
-    const json = await response.json();
-
-    expect(response.status).toEqual(500);
-    expect(json.message).toEqual("general.unknown");
+    await testcases.assertErrorResponse(response, 500, "general.unknown");
   });
 
   test("evaluate - true - handler non-ok status releases", async () => {

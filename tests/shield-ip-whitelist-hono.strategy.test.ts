@@ -7,6 +7,7 @@ import { ErrorHonoHandler } from "../src/error-hono.handler";
 import { HttpExceptionErrors } from "../src/http-exception-errors";
 import { LoggerNoopAdapter } from "../src/logger-noop.adapter";
 import { ShieldIpWhitelistHonoStrategy } from "../src/shield-ip-whitelist-hono.strategy";
+import * as testcases from "./testcases";
 
 const onError = new ErrorHonoHandler([new ErrorClassifierHttpExceptionHonoStrategy([HttpExceptionErrors])], {
   Logger: new LoggerNoopAdapter(),
@@ -36,26 +37,20 @@ describe("ShieldIpWhitelistHonoStrategy", () => {
 
   test("denied - ip not in whitelist", async () => {
     const result = await app.request("/ping", { method: "GET" }, connInfo(BLOCKED_IP));
-    const json = await result.json();
 
-    expect(result.status).toEqual(403);
-    expect(json.message).toEqual("shield.ip.whitelist.rejected");
+    await testcases.assertErrorResponse(result, 403, "shield.ip.whitelist.rejected");
   });
 
   test("denied - no ip", async () => {
     const result = await app.request("/ping", { method: "GET" }, connInfo(null));
-    const json = await result.json();
 
-    expect(result.status).toEqual(403);
-    expect(json.message).toEqual("shield.ip.whitelist.rejected");
+    await testcases.assertErrorResponse(result, 403, "shield.ip.whitelist.rejected");
   });
 
   test("denied - invalid ip", async () => {
     const result = await app.request("/ping", { method: "GET" }, connInfo(INVALID_IP));
-    const json = await result.json();
 
-    expect(result.status).toEqual(403);
-    expect(json.message).toEqual("shield.ip.whitelist.rejected");
+    await testcases.assertErrorResponse(result, 403, "shield.ip.whitelist.rejected");
   });
 
   test("denied - spoofed proxy headers", async () => {
@@ -64,9 +59,7 @@ describe("ShieldIpWhitelistHonoStrategy", () => {
       { method: "GET", headers: new Headers({ "x-real-ip": ALLOWED_IP, "x-forwarded-for": ALLOWED_IP }) },
       connInfo(BLOCKED_IP),
     );
-    const json = await result.json();
 
-    expect(result.status).toEqual(403);
-    expect(json.message).toEqual("shield.ip.whitelist.rejected");
+    await testcases.assertErrorResponse(result, 403, "shield.ip.whitelist.rejected");
   });
 });
