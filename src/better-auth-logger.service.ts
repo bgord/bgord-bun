@@ -15,11 +15,19 @@ export class BetterAuthLogger {
         const entry = { component: "infra", operation: "better-auth", message, metadata: { params } };
         const error = params.find((param) => param instanceof Error);
 
-        if (level === "error") {
-          this.deps.Logger.error({ ...entry, error: error ?? new Error(message) });
-        } else if (level === "warn") return this.deps.Logger.warn({ ...entry, error });
-        else if (level === "debug") return this.deps.Logger.debug(entry);
-        else return this.deps.Logger.info(entry);
+        switch (level) {
+          case "error":
+            return this.deps.Logger.error({ ...entry, error: error ?? new Error(message) });
+
+          case "warn":
+            return this.deps.Logger.warn({ ...entry, error });
+
+          case "debug":
+            return this.deps.Logger.debug(entry);
+
+          default:
+            return this.deps.Logger.info(entry);
+        }
       },
     } as const;
   }

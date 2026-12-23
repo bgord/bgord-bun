@@ -94,4 +94,21 @@ describe("BetterAuthLogger", () => {
       },
     ]);
   });
+
+  test("error - error param", () => {
+    const Logger = new LoggerCollectingAdapter();
+    const service = new BetterAuthLogger({ Logger }).attach();
+
+    service.log("error", "User does not exist", new Error(mocks.IntentionalError));
+
+    expect(Logger.entries).toEqual([
+      {
+        component: "infra",
+        message: "User does not exist",
+        metadata: { params: [new Error(mocks.IntentionalError)] },
+        operation: "better-auth",
+        error: new Error(mocks.IntentionalError),
+      },
+    ]);
+  });
 });
