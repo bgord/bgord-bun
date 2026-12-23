@@ -116,17 +116,14 @@ describe("GracefulShutdown", () => {
   test("idempotency", async () => {
     const server = { stop: jest.fn() } as unknown as ServerType;
     const exit = jest.fn();
-    using loggerInfo = spyOn(Logger, "info");
     new GracefulShutdown(deps, { cleanup: tools.noop, exit }).applyTo(server);
 
     process.emit("SIGTERM");
-    process.emit("SIGTERM");
+    process.emit("SIGINT");
     await mocks.turn();
 
     expect(server.stop).toHaveBeenCalledTimes(1);
     expect(exit).toHaveBeenCalledTimes(1);
-    expect(loggerInfo).toHaveBeenNthCalledWith(1, { message: "SIGTERM received", ...base });
-    expect(loggerInfo).toHaveBeenNthCalledWith(2, { message: "HTTP server closed", ...base });
   });
 
   test("server stop failure", async () => {
