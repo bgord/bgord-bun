@@ -1,20 +1,8 @@
 import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
-import { LogLevelEnum } from "../src/logger.port";
-import { NodeEnvironmentEnum } from "../src/node-env.vo";
 import { WoodchopperFormatterJson } from "../src/woodchopper-formatter-json.strategy";
 import { WoodchopperSinkBufferedStdout } from "../src/woodchopper-sink-buffered-stdout.strategy";
 import * as mocks from "./mocks";
-
-const entry = {
-  app: "woodchopper",
-  component: "infra",
-  environment: NodeEnvironmentEnum.local,
-  level: LogLevelEnum.info,
-  message: "message",
-  operation: "test",
-  timestamp: mocks.TIME_ZERO_PLAIN_DATE_TIME,
-};
 
 const output =
   '{"app":"woodchopper","component":"infra","environment":"local","level":"info","message":"message","operation":"test","timestamp":"2023-11-14T22:13:20.000Z"}\n';
@@ -27,8 +15,8 @@ describe("WoodchopperSinkBufferedStdout", () => {
 
     const sink = new WoodchopperSinkBufferedStdout(formatter);
 
-    sink.write(entry);
-    sink.write(entry);
+    sink.write(mocks.GenericLogEntryInfo);
+    sink.write(mocks.GenericLogEntryInfo);
 
     expect(processStdoutWrite).not.toHaveBeenCalled();
 
@@ -38,12 +26,12 @@ describe("WoodchopperSinkBufferedStdout", () => {
     expect(processStdoutWrite).toHaveBeenCalledWith(`${output}${output}`);
   });
 
-  test("write - single entry within the turn", async () => {
+  test("write - single mocks.GenericLogEntryInfo within the turn", async () => {
     using processStdoutWrite = spyOn(process.stdout, "write").mockImplementation(jest.fn());
 
     const sink = new WoodchopperSinkBufferedStdout(formatter);
 
-    sink.write(entry);
+    sink.write(mocks.GenericLogEntryInfo);
     await mocks.turn();
 
     expect(processStdoutWrite).toHaveBeenCalledTimes(1);
@@ -55,9 +43,9 @@ describe("WoodchopperSinkBufferedStdout", () => {
 
     const sink = new WoodchopperSinkBufferedStdout(formatter);
 
-    sink.write(entry);
+    sink.write(mocks.GenericLogEntryInfo);
     await mocks.turn();
-    sink.write(entry);
+    sink.write(mocks.GenericLogEntryInfo);
     await mocks.turn();
 
     expect(processStdoutWrite).toHaveBeenCalledTimes(2);
@@ -70,10 +58,10 @@ describe("WoodchopperSinkBufferedStdout", () => {
 
     const sink = new WoodchopperSinkBufferedStdout(formatter, tools.Int.positive(2));
 
-    sink.write(entry);
-    sink.write(entry);
-    sink.write(entry);
-    sink.write(entry);
+    sink.write(mocks.GenericLogEntryInfo);
+    sink.write(mocks.GenericLogEntryInfo);
+    sink.write(mocks.GenericLogEntryInfo);
+    sink.write(mocks.GenericLogEntryInfo);
 
     expect(processStdoutWrite).toHaveBeenCalledTimes(2);
     expect(processStdoutWrite).toHaveBeenNthCalledWith(1, `${output}${output}`);
@@ -85,11 +73,11 @@ describe("WoodchopperSinkBufferedStdout", () => {
 
     const sink = new WoodchopperSinkBufferedStdout(formatter);
 
-    for (let index = 0; index < 255; index++) sink.write(entry);
+    for (let index = 0; index < 255; index++) sink.write(mocks.GenericLogEntryInfo);
 
     expect(processStdoutWrite).not.toHaveBeenCalled();
 
-    sink.write(entry);
+    sink.write(mocks.GenericLogEntryInfo);
 
     expect(processStdoutWrite).toHaveBeenCalledTimes(1);
     expect(processStdoutWrite).toHaveBeenCalledWith(output.repeat(256));
@@ -101,9 +89,9 @@ describe("WoodchopperSinkBufferedStdout", () => {
 
     const sink = new WoodchopperSinkBufferedStdout(formatter);
 
-    sink.write(entry);
-    sink.write(entry);
-    sink.write(entry);
+    sink.write(mocks.GenericLogEntryInfo);
+    sink.write(mocks.GenericLogEntryInfo);
+    sink.write(mocks.GenericLogEntryInfo);
 
     expect(setImmediateSpy).toHaveBeenCalledTimes(1);
 
@@ -116,7 +104,7 @@ describe("WoodchopperSinkBufferedStdout", () => {
 
     const sink = new WoodchopperSinkBufferedStdout(formatter);
 
-    sink.write(entry);
+    sink.write(mocks.GenericLogEntryInfo);
     sink.close();
 
     expect(processStdoutWrite).toHaveBeenCalledTimes(1);

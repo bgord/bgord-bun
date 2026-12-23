@@ -1,6 +1,4 @@
 import { describe, expect, jest, spyOn, test } from "bun:test";
-import { LogLevelEnum } from "../src/logger.port";
-import { NodeEnvironmentEnum } from "../src/node-env.vo";
 import { WoodchopperDiagnosticsCollecting } from "../src/woodchopper-diagnostics-collecting.strategy";
 import { WoodchopperDispatcherSync } from "../src/woodchopper-dispatcher-sync.strategy";
 import { WoodchopperFormatterJson } from "../src/woodchopper-formatter-json.strategy";
@@ -9,23 +7,13 @@ import { WoodchopperSinkCollecting } from "../src/woodchopper-sink-collecting.st
 import { WoodchopperSinkNoop } from "../src/woodchopper-sink-noop.strategy";
 import * as mocks from "./mocks";
 
-const entry = {
-  app: "woodchopper",
-  component: "infra",
-  environment: NodeEnvironmentEnum.local,
-  level: LogLevelEnum.error,
-  message: "message",
-  operation: "test",
-  timestamp: mocks.TIME_ZERO_PLAIN_DATE_TIME,
-};
-
 describe("WoodchopperDispatcherSync", () => {
   test("dispatch", () => {
     const sink = new WoodchopperSinkCollecting();
     const dispatcher = new WoodchopperDispatcherSync(sink);
 
-    expect(dispatcher.dispatch(entry)).toEqual(true);
-    expect(sink.entries[0]).toEqual(entry);
+    expect(dispatcher.dispatch(mocks.GenericLogEntryError)).toEqual(true);
+    expect(sink.entries[0]).toEqual(mocks.GenericLogEntryError);
   });
 
   test("dispatch - error with diagnostics", () => {
@@ -35,7 +23,7 @@ describe("WoodchopperDispatcherSync", () => {
     const dispatcher = new WoodchopperDispatcherSync(sink);
     dispatcher.onError = (error) => diagnostics.handle({ kind: "sink", error });
 
-    expect(dispatcher.dispatch(entry)).toEqual(false);
+    expect(dispatcher.dispatch(mocks.GenericLogEntryError)).toEqual(false);
     expect(diagnostics.entries[0]).toMatchObject({
       kind: "sink",
       error: { message: mocks.IntentionalError },
@@ -47,7 +35,7 @@ describe("WoodchopperDispatcherSync", () => {
     using _ = spyOn(sink, "write").mockImplementation(mocks.throwIntentionalError);
     const dispatcher = new WoodchopperDispatcherSync(sink);
 
-    expect(dispatcher.dispatch(entry)).toEqual(false);
+    expect(dispatcher.dispatch(mocks.GenericLogEntryError)).toEqual(false);
   });
 
   test("close", () => {
@@ -65,7 +53,7 @@ describe("WoodchopperDispatcherSync", () => {
     using processStdoutWrite = spyOn(process.stdout, "write").mockImplementation(jest.fn());
     using sinkBufferedClose = spyOn(sink, "close");
 
-    dispatcher.dispatch(entry);
+    dispatcher.dispatch(mocks.GenericLogEntryError);
     dispatcher.close();
 
     expect(processStdoutWrite).toHaveBeenCalledWith(

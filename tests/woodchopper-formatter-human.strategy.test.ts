@@ -1,22 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { LogLevelEnum } from "../src/logger.port";
-import { NodeEnvironmentEnum } from "../src/node-env.vo";
 import { WoodchopperFormatterHuman } from "../src/woodchopper-formatter-human.strategy";
 import * as mocks from "./mocks";
 
-const entry = {
-  app: "woodchopper",
-  component: "infra",
-  environment: NodeEnvironmentEnum.local,
-  level: LogLevelEnum.error,
-  message: "message",
-  operation: "test",
-  timestamp: mocks.TIME_ZERO_PLAIN_DATE_TIME,
-};
-
 describe("WoodchopperFormatterHuman", () => {
   test("format", () => {
-    expect(new WoodchopperFormatterHuman().format(entry)).toEqualIgnoringWhitespace(
+    expect(new WoodchopperFormatterHuman().format(mocks.GenericLogEntryError)).toEqualIgnoringWhitespace(
       `{
         "app": "woodchopper",
         "component": "infra",

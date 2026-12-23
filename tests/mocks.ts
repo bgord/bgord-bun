@@ -20,6 +20,7 @@ import { Hostname } from "../src/hostname.vo";
 import { Invariant, InvariantFailureKind } from "../src/invariant.service";
 import { JobEnvelopeSchema } from "../src/job-envelope";
 import { Languages } from "../src/languages.vo";
+import { type LoggerEntry, LogLevelEnum } from "../src/logger.port";
 import { MailerContentHtml } from "../src/mailer-content-html.vo";
 import { MailerSubject } from "../src/mailer-subject.vo";
 import { MailerTemplate } from "../src/mailer-template.vo";
@@ -28,6 +29,7 @@ import type * as History from "../src/modules/history";
 import type * as Preferences from "../src/modules/preferences";
 import * as System from "../src/modules/system";
 import { SEND_EMAIL_JOB, type SendEmailJobType } from "../src/modules/system/jobs";
+import { NodeEnvironmentEnum } from "../src/node-env.vo";
 import { NonceValue } from "../src/nonce-value.vo";
 import {
   PrerequisiteVerification,
@@ -613,6 +615,23 @@ export const tlsSocket: any = {
   destroy() {},
   getPeerCertificate() {},
 };
+
+export const GenericLogEntryInfo = {
+  app: "woodchopper",
+  component: "infra",
+  environment: NodeEnvironmentEnum.local,
+  level: LogLevelEnum.info,
+  message: "message",
+  operation: "test",
+  timestamp: TIME_ZERO_PLAIN_DATE_TIME,
+} satisfies LoggerEntry;
+
+export const GenericLogEntryWarn = { ...GenericLogEntryInfo, level: LogLevelEnum.warn } satisfies LoggerEntry;
+
+export const GenericLogEntryError = {
+  ...GenericLogEntryInfo,
+  level: LogLevelEnum.error,
+} satisfies LoggerEntry;
 
 export const HistoryProjection: History.Ports.HistoryProjectionPort = {
   append: async () => {},
