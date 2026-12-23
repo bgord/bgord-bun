@@ -122,14 +122,12 @@ describe("HttpLoggerMiddleware", () => {
   });
 
   test("skip - SSE", () => {
-    const middleware = new HttpLoggerMiddleware(deps, { skip: undefined });
     const context = new RequestContextBuilder().withHeader("accept", "text/event-stream").build();
 
     expect(middleware.shouldSkip(context)).toEqual(true);
   });
 
   test("skip - SSE - non-standard header", () => {
-    const middleware = new HttpLoggerMiddleware(deps, { skip: undefined });
     const context = new RequestContextBuilder()
       .withHeader("accept", "text/event-stream;charset=utf-8")
       .build();
@@ -138,7 +136,6 @@ describe("HttpLoggerMiddleware", () => {
   });
 
   test("skip - SSE - multi-value accept list", () => {
-    const middleware = new HttpLoggerMiddleware(deps, { skip: undefined });
     const context = new RequestContextBuilder()
       .withHeader("accept", "application/json, text/event-stream")
       .build();
@@ -169,7 +166,6 @@ describe("HttpLoggerMiddleware", () => {
   });
 
   test("skip - no config", () => {
-    const middleware = new HttpLoggerMiddleware(deps, { skip: undefined });
     const context = new RequestContextBuilder().withPath("/anything").build();
 
     expect(middleware.shouldSkip(context)).toEqual(false);

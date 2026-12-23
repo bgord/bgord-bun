@@ -53,17 +53,9 @@ export class HttpLoggerMiddleware {
 
   before(context: RequestContext, correlationId: CorrelationIdType, body: any = {}): HttpLoggerBeforeResult {
     const client = { ip: context.identity.ip(), ua: context.identity.ua() };
-
-    const metadata = {
-      params: context.request.params(),
-      headers: Object.fromEntries(
-        Object.entries(context.request.headersObject()).filter(
-          ([header]) => !UNINFORMATIVE_HEADERS.includes(header),
-        ),
-      ),
-      body,
-      query: context.request.query(),
-    };
+    const headers = Object.entries(context.request.headersObject()).filter(
+      ([header]) => !UNINFORMATIVE_HEADERS.includes(header),
+    );
 
     this.deps.Logger.http({
       component: "http",
@@ -73,7 +65,12 @@ export class HttpLoggerMiddleware {
       method: context.request.method,
       url: context.request.url(),
       client,
-      metadata,
+      metadata: {
+        params: context.request.params(),
+        headers: Object.fromEntries(headers),
+        body,
+        query: context.request.query(),
+      },
     });
 
     return { stopwatch: new Stopwatch(this.deps) };
