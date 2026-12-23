@@ -614,8 +614,7 @@ export const tlsSocket: any = {
   getPeerCertificate() {},
 };
 
-export class HistoryProjection implements History.Ports.HistoryProjectionPort {
-  async append(_data: History.VO.HistoryParsedType): Promise<void> {}
-
-  async clear(_subject: History.VO.HistoryParsedType["subject"]): Promise<void> {}
-}
+export const HistoryProjection: History.Ports.HistoryProjectionPort = {
+  append: async () => {},
+  clear: async () => {},
+};

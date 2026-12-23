@@ -21,9 +21,8 @@ const event = v.parse(History.Events.HistoryPopulatedEvent, {
 
 describe("onHistoryPopulatedEvent", () => {
   test("happy path", async () => {
-    const projection = new mocks.HistoryProjection();
-    using projectionAppend = spyOn(projection, "append");
-    const handler = History.EventHandlers.onHistoryPopulatedEvent(projection);
+    using projectionAppend = spyOn(mocks.HistoryProjection, "append");
+    const handler = History.EventHandlers.onHistoryPopulatedEvent(mocks.HistoryProjection);
 
     await handler(event);
 

@@ -16,9 +16,8 @@ const event = v.parse(History.Events.HistoryClearedEvent, {
 
 describe("onHistoryClearedEvent", () => {
   test("happy path", async () => {
-    const projection = new mocks.HistoryProjection();
-    using projectionClear = spyOn(projection, "clear");
-    const handler = History.EventHandlers.onHistoryClearedEvent(projection);
+    using projectionClear = spyOn(mocks.HistoryProjection, "clear");
+    const handler = History.EventHandlers.onHistoryClearedEvent(mocks.HistoryProjection);
 
     await handler(event);
 
