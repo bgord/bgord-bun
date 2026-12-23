@@ -1,4 +1,3 @@
-import type * as tools from "@bgord/tools";
 import type { ClockPort } from "./clock.port";
 import type { LoggerPort } from "./logger.port";
 import {
@@ -13,11 +12,7 @@ type Dependencies = { Logger: LoggerPort; Clock: ClockPort };
 type Config = { inner: PrerequisiteVerifierPort };
 
 export class PrerequisiteVerifierWithLoggerAdapter implements PrerequisiteVerifierPort {
-  private readonly base = (duration: tools.Duration) => ({
-    component: "infra",
-    operation: "prerequisite_verify",
-    metadata: { duration },
-  });
+  private readonly base = { component: "infra", operation: "prerequisite_verify" };
 
   constructor(
     private readonly config: Config,
@@ -27,25 +22,25 @@ export class PrerequisiteVerifierWithLoggerAdapter implements PrerequisiteVerifi
   async verify(): Promise<PrerequisiteVerificationResult> {
     const stopwatch = new Stopwatch(this.deps);
     const result = await this.config.inner.verify();
-    const duration = stopwatch.stop();
+    const metadata = { duration: stopwatch.stop() };
 
     switch (result.outcome) {
-      case PrerequisiteVerificationOutcome.success: {
-        this.deps.Logger.info({ message: `Success - ${this.kind}`, ...this.base(duration) });
+      case PrerequisiteVerificationOutcome.success:
+        this.deps.Logger.info({ message: `Success - ${this.kind}`, metadata, ...this.base });
         break;
-      }
-      case PrerequisiteVerificationOutcome.failure: {
+
+      case PrerequisiteVerificationOutcome.failure:
         this.deps.Logger.error({
           message: `Failure - ${this.kind}`,
           error: result.error,
-          ...this.base(duration),
+          metadata,
+          ...this.base,
         });
         break;
-      }
-      case PrerequisiteVerificationOutcome.undetermined: {
-        this.deps.Logger.info({ message: `Undetermined - ${this.kind}`, ...this.base(duration) });
+
+      case PrerequisiteVerificationOutcome.undetermined:
+        this.deps.Logger.info({ message: `Undetermined - ${this.kind}`, metadata, ...this.base });
         break;
-      }
     }
 
     return result;
