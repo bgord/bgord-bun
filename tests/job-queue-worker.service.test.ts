@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { ClockFixedAdapter } from "../src/clock-fixed.adapter";
@@ -130,6 +130,37 @@ describe("JobQueueWorker", () => {
     await CorrelationStorage.run(mocks.correlationId, worker.handler);
 
     expect(failer.failed).toEqual([mocks.GenericSendEmailJob.id]);
+  });
+
+  test("complete error - no retry", async () => {
+    const completer = new JobCompleterNoopAdapter();
+    using _ = spyOn(completer, "complete").mockImplementation(mocks.throwIntentionalErrorAsync);
+    const failer = new JobFailerCollectingAdapter();
+    const requeuer = new JobRequeuerCollectingAdapter();
+    const claimer = new JobClaimerNoopAdapter([mocks.GenericSendEmailJobSerialized]);
+    const registry = new JobRegistryAdapter<SendEmailJobType>({
+      [SEND_EMAIL_JOB]: {
+        schema: SendEmailJobSchema,
+        retry: new JobRetryPolicyBackoffStrategy(new RetryBackoffLinearStrategy(base)),
+        handler: async () => {},
+      },
+    });
+    const JobQueue = new JobQueueAdapter<SendEmailJobType>({
+      ...deps,
+      claimer,
+      registry,
+      completer,
+      failer,
+      requeuer,
+    });
+    const worker = JobQueueWorker(config, { JobQueue });
+
+    await expect(async () => CorrelationStorage.run(mocks.correlationId, worker.handler)).toThrow(
+      mocks.IntentionalError,
+    );
+
+    expect(requeuer.requeued).toEqual([]);
+    expect(failer.failed).toEqual([]);
   });
 
   test("multiple jobs", async () => {

@@ -22,15 +22,17 @@ export function JobQueueWorker<Job extends GenericJob>(config: Config, deps: Dep
             const handler = deps.JobQueue.getHandler(job.name);
 
             await handler(job);
-            await deps.JobQueue.complete(job.id);
           } catch (error) {
             const policy = deps.JobQueue.getRetryPolicy(job.name);
 
             const retry = policy.evaluate(job, tools.ErrorNormalizer.normalize(error));
 
             if (!retry) return deps.JobQueue.fail(job.id);
-            await deps.JobQueue.requeue(job.id, v.parse(tools.RevisionValue, job.revision + 1), retry);
+            return deps.JobQueue.requeue(job.id, v.parse(tools.RevisionValue, job.revision + 1), retry);
           }
+
+          // Outside the try: the handler already succeeded, so a failure here must not retry the job
+          await deps.JobQueue.complete(job.id);
         });
       }
     },
