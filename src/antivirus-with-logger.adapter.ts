@@ -41,7 +41,7 @@ export class AntivirusWithLoggerAdapter implements AntivirusPort {
         message: "Antivirus scan error",
         correlationId: CorrelationStorage.get(),
         error,
-        metadata: { duration: duration.stop() },
+        metadata: { size: bytes.byteLength, duration: duration.stop() },
         ...this.base,
       });
 

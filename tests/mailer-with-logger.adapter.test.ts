@@ -63,7 +63,7 @@ describe("MailerWithLoggerAdapter", () => {
         message: "Mailer error",
         correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
-        metadata: { duration: expect.any(tools.Duration) },
+        metadata: { template: mocks.template.toJSON(), duration: expect.any(tools.Duration) },
       },
     ]);
   });

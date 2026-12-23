@@ -36,7 +36,7 @@ export class MailerWithLoggerAdapter implements MailerPort {
         message: "Mailer error",
         correlationId: CorrelationStorage.get(),
         error,
-        metadata: { duration: duration.stop() },
+        metadata: { template: template.toJSON(), duration: duration.stop() },
         ...this.base,
       });
 
