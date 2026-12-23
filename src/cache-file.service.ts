@@ -8,30 +8,24 @@ interface CacheFileHandler {
   fresh(options: HashFileResult, overrides?: CacheFileOverridesType): Headers;
 }
 
+const revalidationHeaders = (options: HashFileResult) => ({
+  ETag: options.etag.get(),
+  "Cache-Control": "private, max-age=0, must-revalidate",
+  // eslint-disable-next-line no-restricted-globals
+  "Last-Modified": new Date(options.lastModified.ms).toUTCString(),
+  Vary: "Authorization, Cookie",
+});
+
 export const CacheFileMustRevalidate: CacheFileHandler = {
-  notModified(options: HashFileResult, overrides: CacheFileOverridesType = {}) {
-    return new Response(null, {
-      status: 304,
-      headers: new Headers({
-        ETag: options.etag.get(),
-        "Cache-Control": "private, max-age=0, must-revalidate",
-        // eslint-disable-next-line no-restricted-globals
-        "Last-Modified": new Date(options.lastModified.ms).toUTCString(),
-        Vary: "Authorization, Cookie",
-        ...overrides,
-      }),
-    });
+  notModified(options, overrides = {}) {
+    return new Response(null, { status: 304, headers: { ...revalidationHeaders(options), ...overrides } });
   },
 
-  fresh(options: HashFileResult, overrides: CacheFileOverridesType = {}) {
+  fresh(options, overrides = {}) {
     return new Headers({
+      ...revalidationHeaders(options),
       "Content-Type": options.mime.toString(),
-      "Cache-Control": "private, max-age=0, must-revalidate",
-      ETag: options.etag.get(),
       "Content-Length": options.size.toBytes().toString(),
-      // eslint-disable-next-line no-restricted-globals
-      "Last-Modified": new Date(options.lastModified.ms).toUTCString(),
-      Vary: "Authorization, Cookie",
       ...overrides,
     });
   },
