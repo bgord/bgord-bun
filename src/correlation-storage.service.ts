@@ -5,21 +5,22 @@ type CorrelationContext = { correlationId: CorrelationIdType };
 
 export const CorrelationStorageError = { Missing: "correlation.storage.missing" };
 
+const registry = globalThis as unknown as Record<symbol, AsyncLocalStorage<CorrelationContext> | undefined>;
+
 export class CorrelationStorage {
   static readonly GLOBAL_KEY = Symbol.for("bgord.CorrelationStorage");
 
-  private static readonly als: AsyncLocalStorage<CorrelationContext> = ((globalThis as any)[
-    this.GLOBAL_KEY
-  ] ??= new AsyncLocalStorage<CorrelationContext>());
+  // Shared through globalThis, so that all loaded copies of the package use the same context
+  private static readonly als = (registry[this.GLOBAL_KEY] ??= new AsyncLocalStorage<CorrelationContext>());
 
-  static run<T>(correlationId: CorrelationIdType, action: () => T | Promise<T>): T | Promise<T> {
+  static run<T>(correlationId: CorrelationIdType, action: () => T): T {
     return CorrelationStorage.als.run({ correlationId }, action);
   }
 
   static get(): CorrelationIdType {
-    const store = CorrelationStorage.als.getStore();
+    const context = CorrelationStorage.als.getStore();
 
-    if (!store) throw new Error(CorrelationStorageError.Missing);
-    return store.correlationId;
+    if (!context) throw new Error(CorrelationStorageError.Missing);
+    return context.correlationId;
   }
 }

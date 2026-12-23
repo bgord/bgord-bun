@@ -20,7 +20,7 @@ describe("CorrelationStorage", () => {
     );
   });
 
-  test("run - outside context", () => {
+  test("get - outside context", () => {
     expect(() => CorrelationStorage.get()).toThrow("correlation.storage.missing");
   });
 
