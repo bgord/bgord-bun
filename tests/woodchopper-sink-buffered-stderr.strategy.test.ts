@@ -9,7 +9,7 @@ const output =
 const formatter = new WoodchopperFormatterJson();
 
 describe("WoodchopperSinkBufferedStderr", () => {
-  test("write - single mocks.GenericLogEntryInfo within the turn", async () => {
+  test("write - single entry within the turn", async () => {
     using processStderrWrite = spyOn(process.stderr, "write").mockImplementation(jest.fn());
 
     const sink = new WoodchopperSinkBufferedStderr(formatter);

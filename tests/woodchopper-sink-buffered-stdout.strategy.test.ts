@@ -26,7 +26,7 @@ describe("WoodchopperSinkBufferedStdout", () => {
     expect(processStdoutWrite).toHaveBeenCalledWith(`${output}${output}`);
   });
 
-  test("write - single mocks.GenericLogEntryInfo within the turn", async () => {
+  test("write - single entry within the turn", async () => {
     using processStdoutWrite = spyOn(process.stdout, "write").mockImplementation(jest.fn());
 
     const sink = new WoodchopperSinkBufferedStdout(formatter);
