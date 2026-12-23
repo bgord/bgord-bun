@@ -20,7 +20,7 @@ describe("AesGcmCrypto", () => {
 
     expect({
       type: result.type,
-      algorithm: result.algorithm,
+      algorithm: result.algorithm as AesKeyAlgorithm,
       usages: result.usages,
       extractable: result.extractable,
     }).toEqual({
