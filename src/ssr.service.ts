@@ -37,27 +37,35 @@ export class SSRService {
   }
 
   secure(nonce: NonceValueType): SSRSecurityHeaders {
-    const scriptSources = ["'self'", `'nonce-${nonce}'`, ...(this.config?.csp.scriptSources ?? [])].join(" ");
-    const styleSources = ["'self'", `'nonce-${nonce}'`, ...(this.config?.csp.styleSources ?? [])].join(" ");
-    const frameSources = ["'none'", ...(this.config?.csp.frameSources ?? [])].join(" ");
-    const connectSources = ["'self'", ...(this.config?.csp.connectSources ?? [])].join(" ");
-    const imgSources = ["'self'", ...(this.config?.csp.imgSources ?? [])].join(" ");
+    const {
+      scriptSources = [],
+      styleSources = [],
+      frameSources = [],
+      connectSources = [],
+      imgSources = [],
+    } = this.config?.csp ?? {};
+
+    const scripts = ["'self'", `'nonce-${nonce}'`, ...scriptSources].join(" ");
+    const styles = ["'self'", `'nonce-${nonce}'`, ...styleSources].join(" ");
+    const frames = frameSources.length > 0 ? frameSources.join(" ") : "'none'";
+    const connections = ["'self'", ...connectSources].join(" ");
+    const images = ["'self'", ...imgSources].join(" ");
 
     return {
       "Content-Security-Policy": [
         "default-src 'none'",
         "base-uri 'none'",
         "object-src 'none'",
-        `frame-src ${frameSources}`,
+        `frame-src ${frames}`,
         "frame-ancestors 'none'",
-        `script-src ${scriptSources}`,
-        `script-src-elem ${scriptSources}`,
-        `style-src ${styleSources}`,
+        `script-src ${scripts}`,
+        `script-src-elem ${scripts}`,
+        `style-src ${styles}`,
         "style-src-attr 'unsafe-inline'",
-        `img-src ${imgSources}`,
+        `img-src ${images}`,
         "media-src 'self'",
         "font-src 'self'",
-        `connect-src ${connectSources}`,
+        `connect-src ${connections}`,
         "manifest-src 'self'",
         "form-action 'self'",
       ].join("; "),

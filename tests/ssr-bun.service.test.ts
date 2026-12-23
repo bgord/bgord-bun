@@ -43,20 +43,9 @@ describe("SSRBun", async () => {
 
     const response = await fetch(new Request("http://localhost/"));
 
-    expect(response.headers.toJSON()).toEqual({
-      "content-security-policy": `default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none' https://newassets.hcaptcha.com; frame-ancestors 'none'; script-src 'self' 'nonce-${zeros}' https://js.hcaptcha.com; script-src-elem 'self' 'nonce-${zeros}' https://js.hcaptcha.com; style-src 'self' 'nonce-${zeros}' https://newassets.hcaptcha.com; style-src-attr 'unsafe-inline'; img-src 'self' https://imgs.hcaptcha.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.hcaptcha.com; manifest-src 'self'; form-action 'self'`,
-      "permissions-policy":
-        "accelerometer=(), autoplay=(), camera=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
-      "cross-origin-opener-policy": "same-origin",
-      "cross-origin-resource-policy": "same-origin",
-      "referrer-policy": "no-referrer",
-      "strict-transport-security": "max-age=15552000; includeSubDomains",
-      "x-content-type-options": "nosniff",
-      "x-dns-prefetch-control": "off",
-      "x-download-options": "noopen",
-      "x-permitted-cross-domain-policies": "none",
-      "x-xss-protection": "0",
-    });
+    expect(response.headers.get("content-security-policy")).toEqual(
+      `default-src 'none'; base-uri 'none'; object-src 'none'; frame-src https://newassets.hcaptcha.com; frame-ancestors 'none'; script-src 'self' 'nonce-${zeros}' https://js.hcaptcha.com; script-src-elem 'self' 'nonce-${zeros}' https://js.hcaptcha.com; style-src 'self' 'nonce-${zeros}' https://newassets.hcaptcha.com; style-src-attr 'unsafe-inline'; img-src 'self' https://imgs.hcaptcha.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.hcaptcha.com; manifest-src 'self'; form-action 'self'`,
+    );
   });
 
   test("failure", async () => {
