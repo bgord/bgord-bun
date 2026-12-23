@@ -12,23 +12,14 @@ export class BetterAuthLogger {
       disabled: false,
       level: "debug",
       log: (level: LogLevel | undefined, message: string, ...params: ReadonlyArray<unknown>) => {
-        const entry = {
-          component: "infra",
-          operation: "better-auth",
-          message,
-          metadata: { params },
-        } as const;
+        const entry = { component: "infra", operation: "better-auth", message, metadata: { params } };
         const error = params.find((param) => param instanceof Error);
 
         if (level === "error") {
           this.deps.Logger.error({ ...entry, error: error ?? new Error(message) });
-        } else if (level === "warn") {
-          this.deps.Logger.warn({ ...entry, error });
-        } else if (level === "debug") {
-          this.deps.Logger.debug(entry);
-        } else {
-          this.deps.Logger.info(entry);
-        }
+        } else if (level === "warn") return this.deps.Logger.warn({ ...entry, error });
+        else if (level === "debug") return this.deps.Logger.debug(entry);
+        else return this.deps.Logger.info(entry);
       },
     } as const;
   }
