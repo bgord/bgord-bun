@@ -9,7 +9,7 @@ const over = timeout.times(v.parse(tools.MultiplicationFactor, 10)).ms;
 const adapter = new TimeoutCancellableRunnerBare();
 
 describe("TimeoutCancellableRunnerBare", () => {
-  test(" happy path", async () => {
+  test("happy path", async () => {
     jest.useFakeTimers();
     let signal: AbortSignal | undefined;
     const action = async (received: AbortSignal) => {
@@ -38,10 +38,18 @@ describe("TimeoutCancellableRunnerBare", () => {
     await runner.catch(() => {});
     jest.runAllTimers();
 
-    await expect(runner).rejects.toThrow(mocks.IntentionalError);
+    await expect(async () => runner).toThrow(mocks.IntentionalError);
     expect(signal?.aborted).toEqual(false);
 
     jest.useRealTimers();
+  });
+
+  test("cancellable - synchronous error", async () => {
+    const action = () => {
+      throw new Error(mocks.IntentionalError);
+    };
+
+    await expect(async () => adapter.cancellable(action, timeout)).toThrow(mocks.IntentionalError);
   });
 
   test("cancellable - timeout", async () => {
@@ -55,7 +63,7 @@ describe("TimeoutCancellableRunnerBare", () => {
     jest.runAllTimers();
 
     const signal = action.mock.calls[0]?.[0];
-    await expect(runner).rejects.toThrow("timeout.cancellable.exceeded");
+    await expect(async () => runner).toThrow("timeout.cancellable.exceeded");
     expect(signal?.aborted).toEqual(true);
     expect(signal?.reason.message).toEqual("timeout.cancellable.exceeded");
 
