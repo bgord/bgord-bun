@@ -40,6 +40,8 @@ const WebhookSignatureCreator = new WebhookSignatureCreatorSha256Strategy(secret
 const signature = WebhookSignatureCreator.create(body);
 const wrongSignature = WebhookSignatureCreator.create(wrongBody);
 
+const request = { method: "POST", body, headers: { [header]: signature, [idHeader]: id } };
+
 const config = {
   namespace,
   WebhookBodyBuilder: new WebhookBodyBuilderTextStrategy(),
@@ -58,11 +60,7 @@ const app = new Hono()
 
 describe("ShieldWebhookHonoStrategy", () => {
   test("evaluate - true", async () => {
-    const response = await app.request("/webhook", {
-      method: "POST",
-      body,
-      headers: { [header]: signature, [idHeader]: id },
-    });
+    const response = await app.request("/webhook", request);
 
     expect(response.status).toEqual(200);
   });
@@ -139,12 +137,9 @@ describe("ShieldWebhookHonoStrategy", () => {
       .post("/webhook", ShieldWebhook.handle(), () => new Response("ok"))
       .onError(onError);
 
-    await app.request("/webhook", { method: "POST", body, headers: { [header]: signature, [idHeader]: id } });
-    const response = await app.request("/webhook", {
-      method: "POST",
-      body,
-      headers: { [header]: signature, [idHeader]: id },
-    });
+    await app.request("/webhook", request);
+
+    const response = await app.request("/webhook", request);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
@@ -173,12 +168,9 @@ describe("ShieldWebhookHonoStrategy", () => {
         () => Response.json({ handled: true }),
       );
 
-    await app.request("/webhook", { method: "POST", body, headers: { [header]: signature, [idHeader]: id } });
-    const response = await app.request("/other-webhook", {
-      method: "POST",
-      body,
-      headers: { [header]: signature, [idHeader]: id },
-    });
+    await app.request("/webhook", request);
+
+    const response = await app.request("/other-webhook", request);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
@@ -201,13 +193,9 @@ describe("ShieldWebhookHonoStrategy", () => {
         },
       )
       .onError(onError);
-    await app.request("/webhook", { method: "POST", body, headers: { [header]: signature, [idHeader]: id } });
+    await app.request("/webhook", request);
 
-    const response = await app.request("/webhook", {
-      method: "POST",
-      body,
-      headers: { [header]: signature, [idHeader]: id },
-    });
+    const response = await app.request("/webhook", request);
 
     await testcases.assertErrorResponse(response, 500, "general.unknown");
   });
@@ -226,13 +214,9 @@ describe("ShieldWebhookHonoStrategy", () => {
         () => new Response(null, { status: 503 }),
       )
       .onError(onError);
-    await app.request("/webhook", { method: "POST", body, headers: { [header]: signature, [idHeader]: id } });
+    await app.request("/webhook", request);
 
-    const response = await app.request("/webhook", {
-      method: "POST",
-      body,
-      headers: { [header]: signature, [idHeader]: id },
-    });
+    const response = await app.request("/webhook", request);
 
     expect(response.status).toEqual(503);
   });
