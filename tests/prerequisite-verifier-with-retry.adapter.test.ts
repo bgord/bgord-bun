@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from "bun:test";
+import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { PrerequisiteVerifierWithRetryAdapter } from "../src/prerequisite-verifier-with-retry.adapter";
@@ -35,6 +35,28 @@ describe("PrerequisiteVerifierWithRetryAdapter", () => {
     expect(await prerequisite.verify()).toEqual(PrerequisiteVerification.failure(mocks.IntentionalError));
     expect(failVerify).toHaveBeenCalledTimes(3);
     expect(sleeperWait).toHaveBeenCalledTimes(2);
+  });
+
+  test("failure - preserves error", async () => {
+    const result = PrerequisiteVerification.failure(new Error(mocks.IntentionalError));
+    using _ = spyOn(fail, "verify").mockResolvedValue(result);
+    const prerequisite = new PrerequisiteVerifierWithRetryAdapter({ inner: fail, retry }, { Sleeper });
+
+    expect(await prerequisite.verify()).toEqual(result);
+  });
+
+  test("failure - when", async () => {
+    const result = PrerequisiteVerification.failure(new Error(mocks.IntentionalError));
+    const when = jest.fn(() => false);
+    using failVerify = spyOn(fail, "verify").mockResolvedValue(result);
+    const prerequisite = new PrerequisiteVerifierWithRetryAdapter(
+      { inner: fail, retry: { ...retry, when } },
+      { Sleeper },
+    );
+
+    expect(await prerequisite.verify()).toEqual(result);
+    expect(when).toHaveBeenCalledWith(result.error);
+    expect(failVerify).toHaveBeenCalledTimes(1);
   });
 
   test("failure then success", async () => {
