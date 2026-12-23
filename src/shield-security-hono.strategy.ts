@@ -24,9 +24,15 @@ export class ShieldSecurityHonoStrategy implements MiddlewareHonoPort {
   handle(): MiddlewareHandler {
     return async (c, next) => {
       const context = new RequestContextHonoAdapter(c);
-      const action = await this.strategy.evaluate(context);
+
+      let action = await this.strategy.evaluate(context);
 
       if (!action) return next();
+
+      if (action.kind === "delay") {
+        await this.deps.Sleeper.wait(action.duration);
+        action = action.after;
+      }
 
       switch (action.kind) {
         case "allow":
@@ -38,23 +44,9 @@ export class ShieldSecurityHonoStrategy implements MiddlewareHonoPort {
         case "mirage":
           return Response.json({}, { status: action.response.status });
 
-        case "delay": {
-          await this.deps.Sleeper.wait(action.duration);
-
-          switch (action.after.kind) {
-            case "allow":
-              return next();
-
-            case "deny":
-              return new Response(action.after.reason, { status: action.after.response.status });
-
-            case "mirage":
-              return Response.json({}, { status: action.after.response.status });
-
-            default:
-              throw new Error(ShieldSecurityHonoStrategyError.Unhandled);
-          }
-        }
+        // A delay followed by another delay is not supported
+        case "delay":
+          throw new Error(ShieldSecurityHonoStrategyError.Unhandled);
       }
     };
   }
