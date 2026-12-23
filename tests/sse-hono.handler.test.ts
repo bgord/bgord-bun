@@ -16,6 +16,9 @@ const HashContent = new HashContentSha256Strategy();
 const deps = { HashContent };
 
 const resolver = new SubjectRequestResolver([new SubjectSegmentUserStrategy()], deps);
+const AuthSessionReader = new AuthSessionReaderNoopAdapter({ user: mocks.user, session: mocks.session });
+const ShieldAuth = new ShieldAuthHonoStrategy({ AuthSessionReader });
+
 const config = { keepalive: tools.Duration.Seconds(30) };
 
 describe("SseHonoHandler", async () => {
@@ -24,9 +27,7 @@ describe("SseHonoHandler", async () => {
 
   test("register", async () => {
     const registry = new SseRegistryAdapter<mocks.MessageType>();
-    const AuthSessionReader = new AuthSessionReaderNoopAdapter({ user: mocks.user, session: mocks.session });
-    const ShieldAuth = new ShieldAuthHonoStrategy({ AuthSessionReader });
-    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry, HashContent });
+    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry });
     const app = new Hono().use(ShieldAuth.attach).get("/sse", ShieldAuth.verify, ...handler.handle());
 
     await app.request("/sse");
@@ -36,9 +37,7 @@ describe("SseHonoHandler", async () => {
 
   test("send", async () => {
     const registry = new SseRegistryAdapter<mocks.MessageType>();
-    const AuthSessionReader = new AuthSessionReaderNoopAdapter({ user: mocks.user, session: mocks.session });
-    const ShieldAuth = new ShieldAuthHonoStrategy({ AuthSessionReader });
-    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry, HashContent });
+    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry });
     const app = new Hono().use(ShieldAuth.attach).get("/sse", ShieldAuth.verify, ...handler.handle());
 
     const response = await app.request("/sse");
@@ -59,9 +58,7 @@ describe("SseHonoHandler", async () => {
     jest.useFakeTimers();
 
     const registry = new SseRegistryAdapter<mocks.MessageType>();
-    const AuthSessionReader = new AuthSessionReaderNoopAdapter({ user: mocks.user, session: mocks.session });
-    const ShieldAuth = new ShieldAuthHonoStrategy({ AuthSessionReader });
-    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry, HashContent });
+    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry });
     const app = new Hono().use(ShieldAuth.attach).get("/sse", ShieldAuth.verify, ...handler.handle());
 
     const response = await app.request("/sse");
@@ -84,9 +81,7 @@ describe("SseHonoHandler", async () => {
       inner,
       limit: tools.Int.positive(1),
     });
-    const AuthSessionReader = new AuthSessionReaderNoopAdapter({ user: mocks.user, session: mocks.session });
-    const ShieldAuth = new ShieldAuthHonoStrategy({ AuthSessionReader });
-    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry, HashContent });
+    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry });
     const app = new Hono().use(ShieldAuth.attach).get("/sse", ShieldAuth.verify, ...handler.handle());
 
     await app.request("/sse");
@@ -103,9 +98,7 @@ describe("SseHonoHandler", async () => {
     jest.useFakeTimers();
 
     const registry = new SseRegistryAdapter<mocks.MessageType>();
-    const AuthSessionReader = new AuthSessionReaderNoopAdapter({ user: mocks.user, session: mocks.session });
-    const ShieldAuth = new ShieldAuthHonoStrategy({ AuthSessionReader });
-    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry, HashContent });
+    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry });
     const app = new Hono().use(ShieldAuth.attach).get("/sse", ShieldAuth.verify, ...handler.handle());
 
     const response = await app.request("/sse");
