@@ -588,3 +588,10 @@ export class SampleAggregate {
     return this.pending.splice(0);
   }
 }
+
+export const tlsSocket: any = {
+  authorized: true,
+  once() {},
+  destroy() {},
+  getPeerCertificate() {},
+};

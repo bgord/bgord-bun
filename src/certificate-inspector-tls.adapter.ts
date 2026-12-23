@@ -18,25 +18,23 @@ export class CertificateInspectorTLSAdapter implements CertificateInspectorPort 
 
       const socket = tls.connect(
         { host: hostname, port: 443, servername: hostname, rejectUnauthorized: false },
-        () => {
-          try {
-            if (!socket.authorized) return settle({ success: false });
-
-            const certificate = socket.getPeerCertificate();
-
-            // eslint-disable-next-line no-restricted-globals
-            const remaining = tools.Timestamp.fromNumber(new Date(certificate.valid_to).getTime()).difference(
-              this.deps.Clock.now(),
-            );
-
-            settle({ success: true, remaining });
-          } catch {
-            settle({ success: false });
-          }
-        },
+        () => settle(this.examine(socket)),
       );
 
       socket.once("error", () => settle({ success: false }));
     });
+  }
+
+  private examine(socket: tls.TLSSocket): CertificateInspection {
+    if (!socket.authorized) return { success: false };
+
+    try {
+      // eslint-disable-next-line no-restricted-globals
+      const expiration = tools.Timestamp.fromNumber(new Date(socket.getPeerCertificate().valid_to).getTime());
+
+      return { success: true, remaining: expiration.difference(this.deps.Clock.now()) };
+    } catch {
+      return { success: false };
+    }
   }
 }
