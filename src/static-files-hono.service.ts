@@ -7,6 +7,7 @@ import { secureHeaders } from "hono/secure-headers";
 import type { CacheControlStrategy } from "./cache-control.strategy";
 import { RequestContextHonoAdapter } from "./request-context-hono.adapter";
 
+// Headers depend on the response, so secureHeaders runs after next() and has nothing left to call
 const noop = async () => {};
 
 const staticAssetHeaders = secureHeaders({
@@ -63,10 +64,10 @@ export class StaticFilesHono {
 
           if (context.res.status === 304) return;
 
-          const contentType = context.res.headers.get("Content-Type");
+          const isHtml = context.res.headers.get("Content-Type")?.startsWith("text/html");
+          const secure = isHtml ? staticDocumentHeaders : staticAssetHeaders;
 
-          if (contentType?.startsWith("text/html")) await staticDocumentHeaders(context, noop);
-          else await staticAssetHeaders(context, noop);
+          await secure(context, noop);
         },
         etag(),
         serveStatic({

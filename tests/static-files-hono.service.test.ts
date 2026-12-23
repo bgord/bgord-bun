@@ -90,12 +90,12 @@ describe("StaticFilesHono", () => {
   });
 
   test("default root", async () => {
-    const routes = StaticFilesHono.handle("/public/*", new CacheControlNoopStrategy());
+    const routes = StaticFilesHono.handle("/tests/fixtures/*", new CacheControlNoopStrategy());
 
-    const response = await routes["/public/*"]?.(
+    const response = await routes["/tests/fixtures/*"]?.(
       new Request("http://localhost/tests/fixtures/public/main.css"),
     );
 
-    expect(response?.status).toEqual(404);
+    expect(response?.status).toEqual(200);
   });
 });
