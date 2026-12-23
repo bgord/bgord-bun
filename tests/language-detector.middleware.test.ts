@@ -11,6 +11,11 @@ const query = new LanguageDetectorQueryStrategy("lang");
 const cookie = new LanguageDetectorCookieStrategy("language");
 const header = new LanguageDetectorHeaderStrategy();
 
+const middleware = new LanguageDetectorMiddleware({
+  languages: mocks.languages,
+  strategies: [query, cookie, header],
+});
+
 describe("LanguageDetectorMiddleware", () => {
   test("fallback - no strategies", () => {
     const middleware = new LanguageDetectorMiddleware({ languages: mocks.languages, strategies: [] });
@@ -20,10 +25,6 @@ describe("LanguageDetectorMiddleware", () => {
   });
 
   test("fallback - no result", () => {
-    const middleware = new LanguageDetectorMiddleware({
-      languages: mocks.languages,
-      strategies: [query, cookie, header],
-    });
     const context = new RequestContextBuilder().build();
 
     expect(middleware.evaluate(context)).toEqual(mocks.languages.fallback);
@@ -51,10 +52,6 @@ describe("LanguageDetectorMiddleware", () => {
   });
 
   test("cascade - first", () => {
-    const middleware = new LanguageDetectorMiddleware({
-      languages: mocks.languages,
-      strategies: [query, cookie, header],
-    });
     const context = new RequestContextBuilder()
       .withQuery({ lang: mocks.languages.supported.en })
       .withCookie("language", mocks.languages.supported.pl)
@@ -65,38 +62,20 @@ describe("LanguageDetectorMiddleware", () => {
   });
 
   test("cascade - second", () => {
-    const middleware = new LanguageDetectorMiddleware({
-      languages: mocks.languages,
-      strategies: [query, cookie, header],
-    });
     const context = new RequestContextBuilder()
       .withCookie("language", mocks.languages.supported.pl)
-      .withHeader("Accept-Language", mocks.languages.supported.pl)
+      .withHeader("Accept-Language", mocks.languages.supported.en)
       .build();
 
     expect(middleware.evaluate(context)).toEqual(mocks.languages.supported.pl);
   });
 
   test("cascade - third", () => {
-    const middleware = new LanguageDetectorMiddleware({
-      languages: mocks.languages,
-      strategies: [query, cookie, header],
-    });
     const context = new RequestContextBuilder()
       .withHeader("Accept-Language", mocks.languages.supported.pl)
       .build();
 
     expect(middleware.evaluate(context)).toEqual(mocks.languages.supported.pl);
-  });
-
-  test("cascade - fallback", () => {
-    const middleware = new LanguageDetectorMiddleware({
-      languages: mocks.languages,
-      strategies: [query, cookie, header],
-    });
-    const context = new RequestContextBuilder().build();
-
-    expect(middleware.evaluate(context)).toEqual(mocks.languages.supported.en);
   });
 
   test("just enough strategies", () => {

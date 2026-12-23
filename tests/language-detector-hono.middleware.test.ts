@@ -16,6 +16,12 @@ const query = new LanguageDetectorQueryStrategy("language");
 const cookie = new LanguageDetectorCookieStrategy("language");
 const header = new LanguageDetectorHeaderStrategy();
 
+const middleware = new LanguageDetectorHonoMiddleware({
+  languages: mocks.languages,
+  strategies: [query, cookie, header],
+});
+const app = new Hono<Config>().use(middleware.handle()).get("/", (c) => Response.json(c.get("language")));
+
 describe("LanguageDetectorHonoMiddleware", () => {
   test("fallback - no strategies", async () => {
     const middleware = new LanguageDetectorHonoMiddleware({ languages: mocks.languages, strategies: [] });
@@ -27,12 +33,6 @@ describe("LanguageDetectorHonoMiddleware", () => {
   });
 
   test("fallback - no result", async () => {
-    const middleware = new LanguageDetectorHonoMiddleware({
-      languages: mocks.languages,
-      strategies: [query, cookie, header],
-    });
-    const app = new Hono<Config>().use(middleware.handle()).get("/", (c) => Response.json(c.get("language")));
-
     const response = await app.request("/");
 
     expect(await response.json()).toEqual(mocks.languages.fallback);
@@ -77,12 +77,6 @@ describe("LanguageDetectorHonoMiddleware", () => {
   });
 
   test("cascade - first", async () => {
-    const middleware = new LanguageDetectorHonoMiddleware({
-      languages: mocks.languages,
-      strategies: [query, cookie, header],
-    });
-    const app = new Hono<Config>().use(middleware.handle()).get("/", (c) => Response.json(c.get("language")));
-
     const response = await app.request(`/?language=${mocks.languages.supported.en}`, {
       headers: {
         Cookie: `language=${mocks.languages.supported.pl}`,
@@ -94,16 +88,10 @@ describe("LanguageDetectorHonoMiddleware", () => {
   });
 
   test("cascade - second", async () => {
-    const middleware = new LanguageDetectorHonoMiddleware({
-      languages: mocks.languages,
-      strategies: [query, cookie, header],
-    });
-    const app = new Hono<Config>().use(middleware.handle()).get("/", (c) => Response.json(c.get("language")));
-
     const response = await app.request("/", {
       headers: {
         Cookie: `language=${mocks.languages.supported.pl}`,
-        "Accept-Language": mocks.languages.supported.pl,
+        "Accept-Language": mocks.languages.supported.en,
       },
     });
 
@@ -111,27 +99,9 @@ describe("LanguageDetectorHonoMiddleware", () => {
   });
 
   test("cascade - third", async () => {
-    const middleware = new LanguageDetectorHonoMiddleware({
-      languages: mocks.languages,
-      strategies: [query, cookie, header],
-    });
-    const app = new Hono<Config>().use(middleware.handle()).get("/", (c) => Response.json(c.get("language")));
-
     const response = await app.request("/", { headers: { "Accept-Language": mocks.languages.supported.pl } });
 
     expect(await response.json()).toEqual(mocks.languages.supported.pl);
-  });
-
-  test("cascade - fallback", async () => {
-    const middleware = new LanguageDetectorHonoMiddleware({
-      languages: mocks.languages,
-      strategies: [query, cookie, header],
-    });
-    const app = new Hono<Config>().use(middleware.handle()).get("/", (c) => Response.json(c.get("language")));
-
-    const response = await app.request("/");
-
-    expect(await response.json()).toEqual(mocks.languages.supported.en);
   });
 
   test("just enough strategies", () => {
