@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import * as tools from "@bgord/tools";
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
 import { Hash } from "../src/hash.vo";
 import { SubjectRequestResolver } from "../src/subject-request-resolver.vo";
@@ -179,10 +180,7 @@ describe("SubjectRequestResolver", () => {
     const context = new RequestContextBuilder().build();
 
     await expect(async () =>
-      new SubjectRequestResolver(
-        [fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed],
-        deps,
-      ).resolve(context),
+      new SubjectRequestResolver(tools.repeat(fixed, 11), deps).resolve(context),
     ).toThrow("subject.request.too.many.segments");
   });
 
@@ -190,10 +188,7 @@ describe("SubjectRequestResolver", () => {
     const context = new RequestContextBuilder().build();
 
     await expect(async () =>
-      new SubjectRequestResolver(
-        [fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed],
-        deps,
-      ).resolve(context),
+      new SubjectRequestResolver(tools.repeat(fixed, 10), deps).resolve(context),
     ).not.toThrow();
   });
 });

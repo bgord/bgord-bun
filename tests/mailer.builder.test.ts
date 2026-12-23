@@ -49,7 +49,7 @@ describe("MailerBuilder", () => {
   test("build - all", async () => {
     const inner = new MailerNoopAdapter();
     const mailer = MailerBuilder.of(inner)
-      .withRetry({ retry: { max, backoff } }, { Sleeper })
+      .withRetry({ retry }, { Sleeper })
       .withLogger({ Logger: new LoggerCollectingAdapter(), Clock })
       .build();
 

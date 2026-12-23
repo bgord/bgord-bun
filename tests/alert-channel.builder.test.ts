@@ -63,7 +63,7 @@ describe("AlertChannelBuilder", () => {
     const inner = new AlertChannelNoopAdapter();
     const adapter = AlertChannelBuilder.of(inner)
       .withTimeout({ timeout }, { TimeoutRunner })
-      .withRetry({ retry: { max, backoff } }, { Sleeper })
+      .withRetry({ retry }, { Sleeper })
       .withLogger({ Logger: new LoggerCollectingAdapter(), Clock })
       .build();
 

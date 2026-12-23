@@ -84,26 +84,6 @@ describe("FileDraftTarGz", () => {
     });
   });
 
-  test("toResponse", async () => {
-    const archive = new FileDraftTarGz(bundle, [
-      new Draft(first, extension, content),
-      new Draft(second, extension, content),
-    ]);
-
-    const response = await archive.toResponse();
-
-    expect(response.status).toEqual(200);
-    expect(response.headers.get("content-type")).toEqual("application/gzip");
-    expect(response.headers.get("content-disposition")).toEqual('attachment; filename="bundle.tar"');
-
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const tar = new TextDecoder().decode(Bun.gunzipSync(bytes));
-
-    expect(bytes.subarray(0, 3).toHex()).toEqual(identifier);
-    expect(tar).toContain("first.csv");
-    expect(tar).toContain("second.csv");
-  });
-
   test("toResponse - endpoint", async () => {
     const app = new Hono().get("/export", async () => {
       const archive = new FileDraftTarGz(bundle, [

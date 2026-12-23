@@ -49,7 +49,7 @@ describe("SmsBuilder", () => {
   test("build - all", async () => {
     const inner = new SmsNoopAdapter();
     const sms = SmsBuilder.of(inner)
-      .withRetry({ retry: { max, backoff } }, { Sleeper })
+      .withRetry({ retry }, { Sleeper })
       .withLogger({ Logger: new LoggerCollectingAdapter(), Clock })
       .build();
 

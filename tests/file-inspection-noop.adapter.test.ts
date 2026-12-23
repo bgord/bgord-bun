@@ -14,11 +14,11 @@ describe("FileInspectionNoopAdapter", () => {
     expect(await adapter.exists(string)).toEqual(true);
   });
 
-  test("exist - relative", async () => {
+  test("exists - relative", async () => {
     expect(await adapter.exists(relative)).toEqual(true);
   });
 
-  test("exist - absolute", async () => {
+  test("exists - absolute", async () => {
     expect(await adapter.exists(absolute)).toEqual(true);
   });
 

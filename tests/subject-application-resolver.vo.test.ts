@@ -73,31 +73,13 @@ describe("SubjectApplicationResolver", () => {
 
   test("segments - too many", async () => {
     await expect(async () =>
-      new SubjectApplicationResolver(
-        [
-          response,
-          response,
-          response,
-          response,
-          response,
-          response,
-          response,
-          response,
-          response,
-          response,
-          response,
-        ],
-        deps,
-      ).resolve(),
+      new SubjectApplicationResolver(tools.repeat(response, 11), deps).resolve(),
     ).toThrow("subject.application.too.many.segments");
   });
 
   test("segments - at the limit", async () => {
     await expect(async () =>
-      new SubjectApplicationResolver(
-        [response, response, response, response, response, response, response, response, response, response],
-        deps,
-      ).resolve(),
+      new SubjectApplicationResolver(tools.repeat(response, 10), deps).resolve(),
     ).not.toThrow();
   });
 });

@@ -9,6 +9,12 @@ import * as mocks from "./mocks";
 
 const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);
 
+const Job = v.object({
+  ...JobEnvelopeSchema,
+  name: v.literal("JOB"),
+  payload: v.object({ timestamp: tools.TimestampValue }),
+});
+
 describe("JobEnvelopeSchema", () => {
   test("schema", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 2));
@@ -26,12 +32,6 @@ describe("JobEnvelopeSchema", () => {
   test("job - no correlation id", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
 
-    const Job = v.object({
-      ...JobEnvelopeSchema,
-      name: v.literal("JOB"),
-      payload: v.object({ timestamp: tools.TimestampValue }),
-    });
-
     expect(() => job(Job, { timestamp: mocks.TIME_ZERO.ms }, { Clock, IdProvider })).toThrow(
       "correlation.storage.missing",
     );
@@ -41,12 +41,6 @@ describe("JobEnvelopeSchema", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
 
     await CorrelationStorage.run(mocks.correlationId, () => {
-      const Job = v.object({
-        ...JobEnvelopeSchema,
-        name: v.literal("JOB"),
-        payload: v.object({ timestamp: tools.TimestampValue }),
-      });
-
       expect(job(Job, { timestamp: mocks.TIME_ZERO.ms }, { Clock, IdProvider })).toEqual({
         correlationId: mocks.correlationId,
         id: mocks.correlationId,
