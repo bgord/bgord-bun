@@ -28,7 +28,7 @@ describe("HashBucket", () => {
   });
 
   test("isLessThan - false", () => {
-    expect(HashBucket.fromHash(f).isLessThan(tools.Int.nonNegative(10))).toBe(false);
+    expect(HashBucket.fromHash(f).isLessThan(tools.Int.nonNegative(10))).toEqual(false);
   });
 
   test("all zeros", () => {

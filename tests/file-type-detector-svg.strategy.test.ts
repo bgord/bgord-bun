@@ -85,7 +85,7 @@ describe("FileTypeDetectorSvgStrategy", () => {
 
   test("reads only the first 1445 bytes", async () => {
     const file = new File(["<svg/>"], "sample");
-    const slice = spyOn(file, "slice");
+    using slice = spyOn(file, "slice");
 
     await detector.detect(file);
 

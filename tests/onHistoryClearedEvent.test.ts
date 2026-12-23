@@ -3,12 +3,6 @@ import * as v from "valibot";
 import * as History from "../src/modules/history";
 import * as mocks from "./mocks";
 
-class HistoryProjection implements History.Ports.HistoryProjectionPort {
-  async append(_data: History.VO.HistoryParsedType): Promise<void> {}
-
-  async clear(_subject: History.VO.HistoryParsedType["subject"]): Promise<void> {}
-}
-
 const event = v.parse(History.Events.HistoryClearedEvent, {
   id: mocks.correlationId,
   correlationId: mocks.correlationId,
@@ -22,7 +16,7 @@ const event = v.parse(History.Events.HistoryClearedEvent, {
 
 describe("onHistoryClearedEvent", () => {
   test("happy path", async () => {
-    const projection = new HistoryProjection();
+    const projection = new mocks.HistoryProjection();
     using projectionClear = spyOn(projection, "clear");
     const handler = History.EventHandlers.onHistoryClearedEvent(projection);
 

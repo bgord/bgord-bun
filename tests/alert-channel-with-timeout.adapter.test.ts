@@ -37,7 +37,7 @@ describe("AlertChannelWithTimeoutAdapter", () => {
     const result = mailer.send(mocks.alert);
     jest.runAllTimers();
 
-    await expect(result).rejects.toThrow("timeout.exceeded");
+    await expect(async () => result).toThrow("timeout.exceeded");
 
     jest.useRealTimers();
   });

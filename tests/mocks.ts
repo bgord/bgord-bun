@@ -24,6 +24,7 @@ import { MailerContentHtml } from "../src/mailer-content-html.vo";
 import { MailerSubject } from "../src/mailer-subject.vo";
 import { MailerTemplate } from "../src/mailer-template.vo";
 import type * as Auth from "../src/modules/auth";
+import type * as History from "../src/modules/history";
 import type * as Preferences from "../src/modules/preferences";
 import * as System from "../src/modules/system";
 import { SEND_EMAIL_JOB, type SendEmailJobType } from "../src/modules/system/jobs";
@@ -612,3 +613,9 @@ export const tlsSocket: any = {
   destroy() {},
   getPeerCertificate() {},
 };
+
+export class HistoryProjection implements History.Ports.HistoryProjectionPort {
+  async append(_data: History.VO.HistoryParsedType): Promise<void> {}
+
+  async clear(_subject: History.VO.HistoryParsedType["subject"]): Promise<void> {}
+}

@@ -73,7 +73,6 @@ describe("SitemapEntriesProviderWithCacheAdapter", () => {
     jest.useRealTimers();
   });
 
-  // TODO
   test("a cached entry still produces xml", async () => {
     const CacheRepository = new CacheRepositoryInMemoryAdapter(
       { type: "finite", ttl },
@@ -86,8 +85,6 @@ describe("SitemapEntriesProviderWithCacheAdapter", () => {
 
     expect(await new Sitemap([adapter]).toXml()).toEqual(xml);
 
-    // The second read comes back through the cache, so the entries are rebuilt
-    // from their serialized form rather than handed back as live objects.
     expect(await new Sitemap([adapter]).toXml()).toEqual(xml);
   });
 });
