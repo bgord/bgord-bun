@@ -10,13 +10,13 @@ class CsvField {
   constructor(private readonly value: unknown) {}
 
   serialize(): string {
-    const text = this.cast();
+    const text = this.toText();
 
     if (!CsvField.QUOTE_TRIGGER.test(text)) return text;
     return `"${text.replaceAll('"', '""')}"`;
   }
 
-  private cast(): string {
+  private toText(): string {
     const value = this.value;
 
     if (value === null || value === undefined) return "";
@@ -38,12 +38,12 @@ export class CsvStringifierAdapter implements CsvStringifierPort {
   async process(columns: ReadonlyArray<CsvColumnType>, data: ReadonlyArray<CsvRowType>): Promise<string> {
     const records = data.map((row) => columns.map((column) => row[column]));
 
-    return [columns, ...records].map((record) => this.record(record)).join("");
+    return [columns, ...records].map((record) => this.serialize(record)).join("");
   }
 
-  private record(fields: ReadonlyArray<unknown>): string {
-    const serialized = fields.map((field) => new CsvField(field).serialize());
+  private serialize(record: ReadonlyArray<unknown>): string {
+    const fields = record.map((value) => new CsvField(value).serialize());
 
-    return `${serialized.join(CsvStringifierAdapter.FIELD_SEPARATOR)}${CsvStringifierAdapter.RECORD_TERMINATOR}`;
+    return fields.join(CsvStringifierAdapter.FIELD_SEPARATOR) + CsvStringifierAdapter.RECORD_TERMINATOR;
   }
 }
