@@ -44,8 +44,7 @@ export class SecurityRuleViolationThresholdStrategy implements SecurityRuleStrat
 
       await this.deps.CacheRepository.set(subject.hex, next);
 
-      if (next >= this.config.threshold) return true;
-      return false;
+      return next >= this.config.threshold;
     } catch {
       return false;
     }

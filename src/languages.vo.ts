@@ -15,10 +15,7 @@ export class Languages<T extends tools.LanguageType> {
   }
 
   get supported(): Record<T, T> {
-    return this.values.reduce(
-      (result, language) => ({ ...result, [language]: language }),
-      {} as Record<T, T>,
-    );
+    return Object.fromEntries(this.values.map((language) => [language, language])) as Record<T, T>;
   }
 
   isSupported(value: unknown): value is T {
