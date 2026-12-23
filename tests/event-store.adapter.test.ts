@@ -10,7 +10,6 @@ import { EventStream } from "../src/event-stream.vo";
 import { EventUpcasterChainAdapter } from "../src/event-upcaster-chain.adapter";
 import { EventUpcasterStep } from "../src/event-upcaster-step.vo";
 import { EventValidatorRegistryAdapter } from "../src/event-validator-registry.adapter";
-import type { GenericEvent, GenericEventSerialized } from "../src/event.types";
 import * as System from "../src/modules/system";
 import { PayloadSerializerCollectingAdapter } from "../src/payload-serializer-collecting.adapter";
 import { PayloadSerializerJsonAdapter } from "../src/payload-serializer-json.adapter";
@@ -23,11 +22,6 @@ const registry = new EventValidatorRegistryAdapter<PassageOfTimeEvent>({
   [System.Events.MINUTE_HAS_PASSED_EVENT]: System.Events.MinuteHasPassedEvent,
 });
 const serializer = new PayloadSerializerJsonAdapter();
-
-const serialized = (event: GenericEvent): GenericEventSerialized => ({
-  ...event,
-  payload: JSON.stringify(event.payload),
-});
 
 const finder = new EventFinderNoopAdapter([]);
 const finderLast = new EventFinderLastNoopAdapter(null);
@@ -60,7 +54,7 @@ describe("EventStoreAdapter", () => {
   });
 
   test("find - one event", async () => {
-    const finder = new EventFinderNoopAdapter([serialized(mocks.GenericHourHasPassedEvent)]);
+    const finder = new EventFinderNoopAdapter([mocks.GenericHourHasPassedEventSerialized]);
     const store = new EventStoreAdapter({ finder, finderLast, inserter, serializer });
 
     expect(await store.find(registry, mocks.GenericHourHasPassedEvent.stream)).toEqual([
@@ -70,8 +64,8 @@ describe("EventStoreAdapter", () => {
 
   test("find - multiple events", async () => {
     const finder = new EventFinderNoopAdapter([
-      serialized(mocks.GenericHourHasPassedEvent),
-      serialized(mocks.GenericMinuteHasPassedEvent),
+      mocks.GenericHourHasPassedEventSerialized,
+      mocks.GenericMinuteHasPassedEventSerialized,
     ]);
     const store = new EventStoreAdapter({ finder, finderLast, inserter, serializer });
 
@@ -86,7 +80,7 @@ describe("EventStoreAdapter", () => {
       [System.Events.HOUR_HAS_PASSED_EVENT]: HourHasPassedEventV2,
     });
 
-    const finder = new EventFinderNoopAdapter([serialized(mocks.GenericHourHasPassedEvent)]);
+    const finder = new EventFinderNoopAdapter([mocks.GenericHourHasPassedEventSerialized]);
     const store = new EventStoreAdapter({ finder, finderLast, inserter, serializer, upcaster });
 
     expect(await store.find(registry, mocks.GenericHourHasPassedEvent.stream)).toEqual([
@@ -107,7 +101,7 @@ describe("EventStoreAdapter", () => {
       [System.Events.HOUR_HAS_PASSED_EVENT]: HourHasPassedEventV2,
     });
 
-    const finderLast = new EventFinderLastNoopAdapter(serialized(mocks.GenericHourHasPassedEvent));
+    const finderLast = new EventFinderLastNoopAdapter(mocks.GenericHourHasPassedEventSerialized);
     const store = new EventStoreAdapter({ finder, finderLast, inserter, serializer, upcaster });
 
     expect(await store.findLast(registry, mocks.GenericHourHasPassedEvent.stream)).toEqual({
@@ -118,7 +112,7 @@ describe("EventStoreAdapter", () => {
   });
 
   test("findLast", async () => {
-    const finderLast = new EventFinderLastNoopAdapter(serialized(mocks.GenericHourHasPassedEvent));
+    const finderLast = new EventFinderLastNoopAdapter(mocks.GenericHourHasPassedEventSerialized);
     const store = new EventStoreAdapter({ finder, finderLast, inserter, serializer });
 
     expect(await store.findLast(registry, mocks.GenericHourHasPassedEvent.stream)).toEqual(

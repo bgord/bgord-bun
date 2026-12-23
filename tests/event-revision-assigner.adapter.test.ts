@@ -2,22 +2,12 @@ import { describe, expect, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { EventRevisionAssignerAdapter } from "../src/event-revision-assigner.adapter";
-import type * as System from "../src/modules/system";
-import { PayloadSerializerJsonAdapter } from "../src/payload-serializer-json.adapter";
 import * as mocks from "./mocks";
 
-type PassageOfTimeEvent = System.Events.HourHasPassedEventType | System.Events.MinuteHasPassedEventType;
-
 const assigner = new EventRevisionAssignerAdapter();
-const serializer = new PayloadSerializerJsonAdapter();
 
-const serialized = (event: PassageOfTimeEvent) => ({
-  ...event,
-  payload: serializer.serialize(event.payload),
-});
-
-const event = serialized(mocks.GenericHourHasPassedEvent);
-const another = serialized(mocks.GenericMinuteHasPassedEvent);
+const event = mocks.GenericHourHasPassedEventSerialized;
+const another = mocks.GenericMinuteHasPassedEventSerialized;
 
 describe("EventRevisionAssignerAdapter", () => {
   test("empty stream", () => {

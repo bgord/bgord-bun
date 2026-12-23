@@ -13,6 +13,7 @@ import { CronExpressionSchedules } from "../src/cron-expression.vo";
 import type { EventLogEntry } from "../src/event-log-reader.port";
 import { EventStream, type EventStreamType } from "../src/event-stream.vo";
 import { EventValidatorRegistryAdapter } from "../src/event-validator-registry.adapter";
+import type { GenericEventSerialized } from "../src/event.types";
 import { HashValue } from "../src/hash-value.vo";
 import { Hash } from "../src/hash.vo";
 import { Hostname } from "../src/hostname.vo";
@@ -195,15 +196,23 @@ export const GenericMinuteHasPassedEvent = {
   payload: { timestamp: TIME_ZERO.ms },
 } satisfies System.Events.MinuteHasPassedEventType;
 
-export const GenericHourHasPassedEventLogEntry = {
+export const GenericHourHasPassedEventSerialized = {
   ...GenericHourHasPassedEvent,
   payload: JSON.stringify(GenericHourHasPassedEvent.payload),
+} satisfies GenericEventSerialized;
+
+export const GenericMinuteHasPassedEventSerialized = {
+  ...GenericMinuteHasPassedEvent,
+  payload: JSON.stringify(GenericMinuteHasPassedEvent.payload),
+} satisfies GenericEventSerialized;
+
+export const GenericHourHasPassedEventLogEntry = {
+  ...GenericHourHasPassedEventSerialized,
   position: 1,
 } satisfies EventLogEntry;
 
 export const GenericMinuteHasPassedEventLogEntry = {
-  ...GenericMinuteHasPassedEvent,
-  payload: JSON.stringify(GenericMinuteHasPassedEvent.payload),
+  ...GenericMinuteHasPassedEventSerialized,
   position: 2,
 } satisfies EventLogEntry;
 

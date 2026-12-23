@@ -27,14 +27,9 @@ const finderLast = new EventFinderLastNoopAdapter(null);
 const serializer = new PayloadSerializerJsonAdapter();
 const inserter = new EventInserterNoopAdapter();
 
-const serialized = (event: PassageOfTimeEvent) => ({
-  ...event,
-  payload: serializer.serialize(event.payload),
-});
-
 describe("EventStoreWithLoggerAdapter", () => {
   test("find - success", async () => {
-    const finder = new EventFinderNoopAdapter([serialized(mocks.GenericHourHasPassedEvent)]);
+    const finder = new EventFinderNoopAdapter([mocks.GenericHourHasPassedEventSerialized]);
     const inner = new EventStoreAdapter<PassageOfTimeEvent>({ finder, finderLast, inserter, serializer });
     const Logger = new LoggerCollectingAdapter();
     const store = new EventStoreWithLoggerAdapter<PassageOfTimeEvent>({ inner, Logger, Clock });
@@ -103,7 +98,7 @@ describe("EventStoreWithLoggerAdapter", () => {
   });
 
   test("findLast - success", async () => {
-    const finderLast = new EventFinderLastNoopAdapter(serialized(mocks.GenericHourHasPassedEvent));
+    const finderLast = new EventFinderLastNoopAdapter(mocks.GenericHourHasPassedEventSerialized);
     const inner = new EventStoreAdapter<PassageOfTimeEvent>({ finder, finderLast, inserter, serializer });
     const Logger = new LoggerCollectingAdapter();
     const store = new EventStoreWithLoggerAdapter<PassageOfTimeEvent>({ inner, Logger, Clock });
