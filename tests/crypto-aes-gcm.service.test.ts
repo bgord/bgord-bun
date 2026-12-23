@@ -37,11 +37,7 @@ describe("AesGcmCrypto", () => {
     const result = await CryptoAesGcm.encrypt(cryptoKey, plaintext.buffer, iv);
 
     expect(result).toEqual(encryptedBytes);
-    expect(cryptoSubtleEncrypt).toHaveBeenCalledWith(
-      { name: "AES-GCM", iv: expect.any(Uint8Array) },
-      cryptoKey,
-      plaintext.buffer,
-    );
+    expect(cryptoSubtleEncrypt).toHaveBeenCalledWith({ name: "AES-GCM", iv }, cryptoKey, plaintext.buffer);
   });
 
   test("decrypt", async () => {
@@ -50,11 +46,7 @@ describe("AesGcmCrypto", () => {
     const result = await CryptoAesGcm.decrypt(cryptoKey, encryptedBytes);
 
     expect(new Uint8Array(result)).toEqual(plaintext);
-    expect(cryptoSubtleDecrypt).toHaveBeenCalledWith(
-      { name: "AES-GCM", iv: expect.any(Uint8Array) },
-      cryptoKey,
-      expect.any(Uint8Array),
-    );
+    expect(cryptoSubtleDecrypt).toHaveBeenCalledWith({ name: "AES-GCM", iv }, cryptoKey, ciphertext);
   });
 
   test("decrypt - invalid payload", async () => {

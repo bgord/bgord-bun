@@ -79,12 +79,9 @@ describe("SseRegistryAdapter", async () => {
   });
 
   test("emit - no sender", async () => {
-    const sender = jest.fn();
     const registry = new SseRegistryAdapter<mocks.MessageType>();
 
-    await registry.emit(subject.hex.get(), mocks.message);
-
-    expect(sender).not.toHaveBeenCalled();
+    await expect(async () => registry.emit(subject.hex.get(), mocks.message)).not.toThrow();
   });
 
   test("emit - multiple senders", async () => {

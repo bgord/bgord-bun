@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, jest, test } from "bun:test";
 import { HandlerBareStrategy } from "../src/handler-bare.strategy";
 import * as mocks from "./mocks";
 
@@ -6,12 +6,16 @@ const handler = new HandlerBareStrategy();
 
 describe("HandlerBareStrategy", () => {
   test("happy path", async () => {
-    const fn = async (_: mocks.MessageType) => {};
+    const fn = jest.fn();
 
-    await expect(async () => handler.handle(fn)(mocks.message)).not.toThrow();
+    await handler.handle(fn)(mocks.message);
+
+    expect(fn).toHaveBeenCalledWith(mocks.message);
   });
 
   test("failure", async () => {
-    await expect(async () => handler.handle(mocks.throwIntentionalErrorAsync)(mocks.message)).toThrow();
+    await expect(async () => handler.handle(mocks.throwIntentionalErrorAsync)(mocks.message)).toThrow(
+      mocks.IntentionalError,
+    );
   });
 });

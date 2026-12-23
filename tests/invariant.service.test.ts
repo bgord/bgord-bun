@@ -7,14 +7,13 @@ describe("Invariant", () => {
   test("passes", async () => {
     expect(invariant.passes({ threshold: 15 })).toEqual(false);
     expect(invariant.passes({ threshold: 10 })).toEqual(true);
-    expect(mocks.SampleInvariant).toBeDefined();
   });
 
-  test("ensure - success", async () => {
+  test("enforce - success", async () => {
     await expect(async () => invariant.enforce({ threshold: 5 })).not.toThrow();
   });
 
-  test("ensure - returns the config", async () => {
+  test("enforce - returns the config", async () => {
     const config = { threshold: 5 };
 
     const result = invariant.enforce(config);
@@ -22,11 +21,11 @@ describe("Invariant", () => {
     expect(result).toBe(config);
   });
 
-  test("ensure - failure", async () => {
+  test("enforce - failure", async () => {
     await expect(async () => invariant.enforce({ threshold: 15 })).toThrow(invariant.error);
   });
 
-  test("ensure - failure carries the message", async () => {
+  test("enforce - failure carries the message", async () => {
     await expect(async () => invariant.enforce({ threshold: 15 })).toThrow("SampleInvariant failed");
   });
 

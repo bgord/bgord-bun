@@ -34,7 +34,7 @@ describe("FileRenamerNodeForgivingAdapter", () => {
     expect(fsRename).toHaveBeenCalledWith(testcases.file.input.absolute.get(), output.get());
   });
 
-  test("throw an error", async () => {
+  test("swallows an error", async () => {
     using _fsRename = spyOn(fs, "rename").mockImplementation(mocks.throwIntentionalErrorAsync);
     const output = tools.FilePathAbsolute.fromString("/users/package-lock.json");
 

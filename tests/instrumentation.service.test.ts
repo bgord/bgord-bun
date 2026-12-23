@@ -36,7 +36,7 @@ describe("Instrumentation", () => {
     expect(() =>
       CorrelationStorage.run(mocks.correlationId, () => service.measure(label, mocks.throwIntentionalError)),
     ).toThrow(mocks.IntentionalError);
-    expect(Logger.entries.length).toEqual(0);
+    expect(Logger.entries).toEqual([]);
   });
 
   test("measureAsync", async () => {
@@ -68,6 +68,6 @@ describe("Instrumentation", () => {
         service.measureAsync(label, mocks.throwIntentionalErrorAsync),
       ),
     ).toThrow(mocks.IntentionalError);
-    expect(Logger.entries.length).toEqual(0);
+    expect(Logger.entries).toEqual([]);
   });
 });

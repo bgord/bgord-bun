@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, jest, test } from "bun:test";
 import { HandlerNoopStrategy } from "../src/handler-noop.strategy";
 import * as mocks from "./mocks";
 
@@ -6,9 +6,11 @@ const handler = new HandlerNoopStrategy();
 
 describe("HandlerNoopStrategy", () => {
   test("happy path", async () => {
-    const fn = async (_: mocks.MessageType) => {};
+    const fn = jest.fn();
 
-    await expect(async () => handler.handle(fn)(mocks.message)).not.toThrow();
+    await handler.handle(fn)(mocks.message);
+
+    expect(fn).not.toHaveBeenCalled();
   });
 
   test("failure", async () => {

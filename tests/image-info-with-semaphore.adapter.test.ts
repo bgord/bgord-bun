@@ -14,7 +14,7 @@ const adapter = new ImageInfoWithSemaphoreAdapter({ inner, semaphore });
 
 describe("ImageInfoWithSemaphoreAdapter", () => {
   test("inspect - success", async () => {
-    await expect(async () => adapter.inspect(input)).not.toThrow();
+    expect(await adapter.inspect(input)).toEqual(await inner.inspect(input));
   });
 
   test("inspect - failure", async () => {
