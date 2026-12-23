@@ -21,6 +21,7 @@ describe("Stopwatch", () => {
     const stopwatch = new Stopwatch({ Clock });
 
     stopwatch.stop();
+
     expect(() => stopwatch.stop()).toThrow("stopwatch.already.stopped");
   });
 });

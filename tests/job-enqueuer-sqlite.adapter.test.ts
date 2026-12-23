@@ -45,6 +45,7 @@ describe("JobEnqueuerSqliteAdapter", () => {
     const enqueuer = new JobEnqueuerSqliteAdapter({ db: store.db, Clock });
 
     await enqueuer.enqueue(mocks.GenericSendEmailJobSerialized);
+
     await expect(async () => enqueuer.enqueue(mocks.GenericSendEmailJobSerialized)).toThrow();
   });
 });

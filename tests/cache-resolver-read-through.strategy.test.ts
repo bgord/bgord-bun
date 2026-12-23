@@ -116,7 +116,7 @@ describe("CacheResolverReadThroughStrategy", async () => {
 
     jest.advanceTimersByTime(config.ttl.add(tools.Duration.MIN).ms);
 
-    const second = await CacheResolver.resolve(subject.hex, async () => fresh, codec);
+    const second = await CacheResolver.resolve(subject.hex, async () => cached, codec);
 
     expect(second).toEqual(fresh);
 

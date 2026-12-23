@@ -31,6 +31,7 @@ describe("CommandEnvelope", () => {
 
   test("createCommandEnvelope - no correlation id", () => {
     const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
+
     expect(() => createCommandEnvelope({ Clock, IdProvider })).toThrow("correlation.storage.missing");
   });
 

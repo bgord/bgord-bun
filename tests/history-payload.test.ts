@@ -10,6 +10,7 @@ describe("HistoryPayloadParsed", () => {
 
   test("HistoryPayloadParsed", () => {
     const result = v.safeParse(History.VO.HistoryPayloadParsed, { subject: "order" });
+
     expect(result.success).toEqual(true);
     expect(result.output).toEqual('{"subject":"order"}');
   });
@@ -17,6 +18,7 @@ describe("HistoryPayloadParsed", () => {
   test("HistoryPayloadParsed - rejects circular references", () => {
     const circular: Record<string, any> = { name: "loop" };
     circular["self"] = circular;
+
     expect(() => v.parse(History.VO.HistoryPayloadParsed, circular)).toThrow(
       "history.payload.parsed.not.serializable",
     );

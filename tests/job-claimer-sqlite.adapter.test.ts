@@ -26,6 +26,7 @@ describe("JobClaimerSqliteAdapter", () => {
     const claimer = new JobClaimerSqliteAdapter({ db: store.db, Clock });
 
     await enqueuer.enqueue(mocks.GenericSendEmailJobSerialized);
+
     expect(await claimer.claim([mocks.GenericSendEmailJob.name], limit)).toEqual([
       mocks.GenericSendEmailJobSerialized,
     ]);
