@@ -33,6 +33,10 @@ describe("TranslatorService", () => {
     expect(t("welcome", { name: "$& $$" })).toEqual("Welcome, $& $$!");
   });
 
+  test("use - placeholder - variable value is not parsed", () => {
+    expect(t("named", { name: "{{count}}", count: 1 })).toEqual("{{count}}: 1 article");
+  });
+
   test("use - passthrough", () => {
     expect(t("missing")).toEqual("missing");
   });

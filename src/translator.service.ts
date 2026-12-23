@@ -6,6 +6,9 @@ import type {
   TranslationVariableType,
 } from "./translations-provider.port";
 
+// {{name}}
+const TranslationPlaceholder = /\{\{(\w+)\}\}/g;
+// {{count|one=article|other=articles}} - captures the name and everything after the first pipe
 const TranslationPluralBlock = /\{\{(\w+)\|([^{}]*)\}\}/g;
 
 export class TranslatorService {
@@ -32,9 +35,8 @@ export class TranslatorService {
         },
       );
 
-      return Object.entries(variables).reduce(
-        (result, [placeholder, value]) => result.replaceAll(`{{${placeholder}}}`, () => String(value)),
-        pluralized,
+      return pluralized.replaceAll(TranslationPlaceholder, (block, placeholder: TranslationPlaceholderType) =>
+        String(variables[placeholder] ?? block),
       );
     };
   }
