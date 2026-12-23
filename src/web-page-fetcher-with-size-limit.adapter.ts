@@ -21,7 +21,10 @@ export class WebPageFetcherWithSizeLimitAdapter implements WebPageFetcherPort {
     const contentLength = Number(response.headers.get("content-length"));
     const max = this.config.max.toBytes();
 
-    if (contentLength > max) throw new Error(WebPageFetcherError.TooLarge);
+    if (contentLength > max) {
+      await response.body?.cancel();
+      throw new Error(WebPageFetcherError.TooLarge);
+    }
     if (!response.body) return response;
 
     let total = 0;

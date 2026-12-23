@@ -29,11 +29,13 @@ describe("WebPageFetcherWithSizeLimitAdapter", () => {
 
   test("fetch - content length", async () => {
     const response = Response.json("abcde", { headers: { "content-length": "5" } });
+    using cancel = spyOn(response.body!, "cancel");
     const adapter = new WebPageFetcherWithSizeLimitAdapter(config, {
       inner: new WebPageFetcherNoopAdapter(response),
     });
 
     await expect(async () => adapter.fetch(mocks.hostname)).toThrow("web.page.fetcher.too.large");
+    expect(cancel).toHaveBeenCalledTimes(1);
   });
 
   test("fetch - body too large", async () => {
@@ -41,6 +43,22 @@ describe("WebPageFetcherWithSizeLimitAdapter", () => {
     const adapter = new WebPageFetcherWithSizeLimitAdapter(config, {
       inner: new WebPageFetcherNoopAdapter(blob),
     });
+
+    const response = await adapter.fetch(mocks.hostname);
+
+    await expect(async () => response.text()).toThrow("web.page.fetcher.too.large");
+  });
+
+  test("fetch - body too large - multiple chunks", async () => {
+    const body = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new Uint8Array(3));
+        controller.enqueue(new Uint8Array(3));
+        controller.close();
+      },
+    });
+    const inner = new WebPageFetcherNoopAdapter(new Response(body));
+    const adapter = new WebPageFetcherWithSizeLimitAdapter(config, { inner });
 
     const response = await adapter.fetch(mocks.hostname);
 
