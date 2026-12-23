@@ -103,31 +103,24 @@ export class HealthcheckHandler {
 
     const details = await Promise.all(
       prerequisites.map(async (prerequisite) => {
-        const stopwatch = new Stopwatch(this.deps);
-
+        const duration = new Stopwatch(this.deps);
         const outcome = await prerequisite.build().verify();
 
         return {
           label: prerequisite.label,
           outcome: this.config.redactor.redact(outcome),
-          ms: stopwatch.stop().ms,
+          ms: duration.stop().ms,
         };
       }),
     );
 
-    const hasFailure = details.some(
-      (result) => result.outcome.outcome === PrerequisiteVerificationOutcome.failure,
-    );
-    const hasUndetermined = details.some(
-      (result) => result.outcome.outcome === PrerequisiteVerificationOutcome.undetermined,
-    );
+    const outcomes = details.map((detail) => detail.outcome.outcome);
 
-    // eslint-disable-next-line no-nested-ternary
-    const status = hasFailure
-      ? HealthcheckStatusEnum.unhealthy
-      : hasUndetermined
-        ? HealthcheckStatusEnum.degraded
-        : HealthcheckStatusEnum.healthy;
+    // The worst outcome wins
+    let status = HealthcheckStatusEnum.healthy;
+    if (outcomes.includes(PrerequisiteVerificationOutcome.undetermined))
+      status = HealthcheckStatusEnum.degraded;
+    if (outcomes.includes(PrerequisiteVerificationOutcome.failure)) status = HealthcheckStatusEnum.unhealthy;
 
     const build = await this.deps.BuildInfoConfig.get();
     const { uptime, memory, cpu, eventLoop, inFlight } = this.deps.RuntimeStatsProvider.getStats();

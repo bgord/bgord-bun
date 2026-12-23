@@ -163,6 +163,22 @@ describe("HealthcheckHandler", () => {
     expect(result.code).toEqual(207);
   });
 
+  test("424 - failure over undetermined", async () => {
+    const handler = new HealthcheckHandler(
+      {
+        Env: NodeEnvironmentEnum.production,
+        redactor,
+        prerequisites: [mocks.PrerequisiteUndetermined, mocks.PrerequisiteFail],
+      },
+      deps,
+    );
+
+    const result = await handler.check();
+
+    expect(result.status).toEqual(HealthcheckStatusEnum.unhealthy);
+    expect(result.code).toEqual(424);
+  });
+
   test("424 - job queue stats failure", async () => {
     using _ = spyOn(JobQueueStatsProvider, "getStats").mockRejectedValue(mocks.IntentionalError);
     const handler = new HealthcheckHandler(
