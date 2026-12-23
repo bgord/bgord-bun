@@ -40,11 +40,12 @@ const CacheResolver = new CacheResolverReadThroughStrategy({ CacheRepository });
 const HashContent = new HashContentSha256Strategy();
 const BuildInfoConfig = new ReactiveConfigNoopAdapter(BuildInfo, mocks.buildInfo);
 
-const deps = { Logger, Clock, CacheResolver, HashContent, BuildInfoConfig };
+const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 22));
+
+const deps = { Logger, Clock, CacheResolver, HashContent, BuildInfoConfig, IdProvider };
 
 describe("SetupHono", () => {
   test("maintenance", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
       .use(
         ...SetupHono.essentials(
@@ -57,7 +58,7 @@ describe("SetupHono", () => {
               }),
             },
           },
-          { ...deps, IdProvider },
+          deps,
         ),
       )
       .get("/ping", () => new Response("OK"));
@@ -73,7 +74,6 @@ describe("SetupHono", () => {
   });
 
   test("maintenance - with logger", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
       .use(
         ...SetupHono.essentials(
@@ -88,7 +88,7 @@ describe("SetupHono", () => {
               }),
             },
           },
-          { ...deps, IdProvider },
+          deps,
         ),
       )
       .get("/ping", () => new Response("OK"));
@@ -101,9 +101,8 @@ describe("SetupHono", () => {
 
   test("in flight requests", async () => {
     InFlightRequestsTracker._resetForTest();
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/ping", () => Response.json({ inFlight: InFlightRequestsTracker.get() }));
 
     const response = await app.request("/ping", {}, mocks.connInfo);
@@ -113,9 +112,8 @@ describe("SetupHono", () => {
   });
 
   test("trailing slash trim", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/data", () => new Response("ok"));
 
     const response = await app.request("/data/", {}, mocks.connInfo);
@@ -125,24 +123,22 @@ describe("SetupHono", () => {
   });
 
   test("correlation - forwarding", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/ping", (c) => Response.json({ correlationId: c.get("correlationId") }));
 
     const response = await app.request(
       "/ping",
-      { method: "GET", headers: new Headers({ "correlation-id": mocks.correlationId }) },
+      { method: "GET", headers: new Headers({ "correlation-id": mocks.anotherCorrelationId }) },
       mocks.connInfo,
     );
 
-    expect(response.headers.get("correlation-id")).toEqual(mocks.correlationId);
+    expect(response.headers.get("correlation-id")).toEqual(mocks.anotherCorrelationId);
   });
 
   test("correlation - generation", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/ping", (c) => Response.json({ correlationId: c.get("correlationId") }));
 
     const response = await app.request("/ping", { method: "GET" }, mocks.connInfo);
@@ -151,9 +147,8 @@ describe("SetupHono", () => {
   });
 
   test("api-version", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/ping", (c) => Response.json({ correlationId: c.get("correlationId") }));
 
     const response = await app.request("/ping", { method: "GET" }, mocks.connInfo);
@@ -162,9 +157,8 @@ describe("SetupHono", () => {
   });
 
   test("csrf", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf: { origin: [APP_ORIGIN] }, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf: { origin: [APP_ORIGIN] }, I18n }, deps))
       .post("/action", () => new Response("ok"));
 
     const response = await app.request("/action", { method: "POST", headers: { Origin: EVIL_ORIGIN } });
@@ -174,16 +168,13 @@ describe("SetupHono", () => {
   });
 
   test("secure headers", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
-    const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
-      .get("/ping", (c) =>
-        Response.json({
-          correlationId: c.get("correlationId"),
-          timeZoneOffset: c.get("timeZoneOffset"),
-          language: c.get("language"),
-        }),
-      );
+    const app = new Hono<Config>().use(...SetupHono.essentials({ csrf, I18n }, deps)).get("/ping", (c) =>
+      Response.json({
+        correlationId: c.get("correlationId"),
+        timeZoneOffset: c.get("timeZoneOffset"),
+        language: c.get("language"),
+      }),
+    );
 
     const response = await app.request("/ping", { method: "GET" }, mocks.connInfo);
 
@@ -207,9 +198,8 @@ describe("SetupHono", () => {
   });
 
   test("cors - server-to-server allowed", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/cors", () => new Response("ok"));
 
     const response = await app.request("/cors", {}, mocks.connInfo);
@@ -219,9 +209,8 @@ describe("SetupHono", () => {
   });
 
   test("cors - same-origin fetch allowed", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/cors", () => new Response("ok"));
 
     const response = await app.request("/cors", { headers: { Origin: "http://localhost" } }, mocks.connInfo);
@@ -231,30 +220,24 @@ describe("SetupHono", () => {
   });
 
   test("cors - cross-origin fetch blocked", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/cors", () => new Response("ok"));
 
-    const response = await app.request(
-      "/cors",
-      { headers: { Origin: "https://evil.example" } },
-      mocks.connInfo,
-    );
+    const response = await app.request("/cors", { headers: { Origin: EVIL_ORIGIN } }, mocks.connInfo);
 
     expect(response.status).toEqual(200);
     expect(response.headers.get("access-control-allow-origin")).toEqual(null);
   });
 
   test("cors - cross-origin preflight blocked", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .options("/cors", () => new Response("ok"));
 
     const response = await app.request("/cors", {
       method: "OPTIONS",
-      headers: { Origin: "https://evil.example", "Access-Control-Request-Method": "POST" },
+      headers: { Origin: EVIL_ORIGIN, "Access-Control-Request-Method": "POST" },
     });
 
     expect(response.headers.get("access-control-allow-origin")).toEqual(null);
@@ -263,9 +246,8 @@ describe("SetupHono", () => {
   test("cors - overrides", async () => {
     const origin = "https://some.example";
 
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono()
-      .use(...SetupHono.essentials({ csrf, I18n, cors: { origin } }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n, cors: { origin } }, deps))
       .get("/cors", () => new Response("ok"));
 
     const response = await app.request("/cors", { headers: { Origin: origin } }, mocks.connInfo);
@@ -275,9 +257,8 @@ describe("SetupHono", () => {
   });
 
   test("languageDetector - default", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/lang", (c) => new Response(c.get("language")));
 
     const response = await app.request(
@@ -290,9 +271,8 @@ describe("SetupHono", () => {
   });
 
   test("languageDetector - en", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/lang", (c) => new Response(c.get("language")));
 
     const response = await app.request(
@@ -305,9 +285,8 @@ describe("SetupHono", () => {
   });
 
   test("languageDetector - fallback", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/lang", (c) => new Response(c.get("language")));
 
     const response = await app.request(
@@ -321,9 +300,8 @@ describe("SetupHono", () => {
   });
 
   test("time zone offset", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/ping", (c) => Response.json({ timeZoneOffset: c.get("timeZoneOffset") }));
 
     const response = await app.request(
@@ -341,9 +319,8 @@ describe("SetupHono", () => {
   test("http logger", async () => {
     using loggerHttp = spyOn(Logger, "http");
 
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/ping", () => Response.json({ message: "OK" }));
 
     const headers = UNINFORMATIVE_HEADERS.reduce((result, header) => ({ ...result, [header]: "abc" }), {});
@@ -381,9 +358,8 @@ describe("SetupHono", () => {
   });
 
   test("timing", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/ping", () => Response.json({}));
 
     const response = await app.request("/ping", { method: "GET" }, mocks.connInfo);
@@ -392,9 +368,8 @@ describe("SetupHono", () => {
   });
 
   test("correlation storage - seeding", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/ping", () => new Response(CorrelationStorage.get()));
 
     const response = await app.request("/ping", { method: "GET" }, mocks.connInfo);
@@ -404,9 +379,8 @@ describe("SetupHono", () => {
   });
 
   test("correlation storage - cleanup", async () => {
-    const IdProvider = new IdProviderDeterministicAdapter(tools.repeat(mocks.correlationId, 1));
     const app = new Hono<Config>()
-      .use(...SetupHono.essentials({ csrf, I18n }, { ...deps, IdProvider }))
+      .use(...SetupHono.essentials({ csrf, I18n }, deps))
       .get("/ping", () => Response.json({}));
 
     await app.request("/ping", { method: "GET" }, mocks.connInfo);

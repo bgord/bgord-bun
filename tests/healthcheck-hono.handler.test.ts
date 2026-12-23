@@ -31,6 +31,35 @@ const JobQueueStatsProvider = new JobQueueStatsProviderNoopAdapter();
 const RuntimeStatsProvider = new RuntimeStatsProviderNoopAdapter();
 const deps = { Clock, BuildInfoConfig, RuntimeStatsProvider };
 
+const deployment = {
+  version: mocks.version,
+  timestamp: mocks.TIME_ZERO.ms,
+  date: mocks.TIME_ZERO_PLAIN_DATE_TIME_SHORT,
+  sha: mocks.SHA.toString(),
+  sizes: { server: "0 MB", web: { js: "0 kB", css: "0 kB" } },
+  environment: NodeEnvironmentEnum.production,
+};
+
+const server = {
+  pid: expect.any(Number),
+  hostname: mocks.osHostname,
+  cpus: 1,
+  startup: expect.any(Number),
+  uptime: { ms: 0, formatted: "0 seconds ago" },
+  memory: {
+    total: { bytes: 0, formatted: "0 MB" },
+    heap: {
+      used: { bytes: 0, formatted: "0 MB" },
+      total: { bytes: 0, formatted: "0 MB" },
+    },
+  },
+  cpu: { time: { user: 0, system: 0 } },
+  eventLoop: {
+    lag: { p50: 0, p95: 0, p99: 0 },
+  },
+  inFlight: 0,
+};
+
 describe("HealthcheckHonoHandler", () => {
   test("200", async () => {
     using _osCpus = spyOn(os, "cpus").mockReturnValue(mocks.osCpus);
@@ -62,33 +91,8 @@ describe("HealthcheckHonoHandler", () => {
     expect(data).toEqual({
       status: HealthcheckStatusEnum.healthy,
       code: 200,
-      deployment: {
-        version: mocks.version,
-        timestamp: mocks.TIME_ZERO.ms,
-        date: mocks.TIME_ZERO_PLAIN_DATE_TIME_SHORT,
-        sha: mocks.SHA.toString(),
-        sizes: { server: "0 MB", web: { js: "0 kB", css: "0 kB" } },
-        environment: NodeEnvironmentEnum.production,
-      },
-      server: {
-        pid: expect.any(Number),
-        hostname: mocks.osHostname,
-        cpus: 1,
-        startup: expect.any(Number),
-        uptime: { ms: 0, formatted: "0 seconds ago" },
-        memory: {
-          total: { bytes: 0, formatted: "0 MB" },
-          heap: {
-            used: { bytes: 0, formatted: "0 MB" },
-            total: { bytes: 0, formatted: "0 MB" },
-          },
-        },
-        cpu: { time: { user: 0, system: 0 } },
-        eventLoop: {
-          lag: { p50: 0, p95: 0, p99: 0 },
-        },
-        inFlight: 0,
-      },
+      deployment,
+      server,
       details: [
         { label: "self", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
         { label: "ok", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
@@ -126,33 +130,8 @@ describe("HealthcheckHonoHandler", () => {
     expect(data).toEqual({
       status: HealthcheckStatusEnum.healthy,
       code: 200,
-      deployment: {
-        version: mocks.version,
-        timestamp: mocks.TIME_ZERO.ms,
-        date: mocks.TIME_ZERO_PLAIN_DATE_TIME_SHORT,
-        sha: mocks.SHA.toString(),
-        sizes: { server: "0 MB", web: { js: "0 kB", css: "0 kB" } },
-        environment: NodeEnvironmentEnum.production,
-      },
-      server: {
-        pid: expect.any(Number),
-        hostname: mocks.osHostname,
-        cpus: 1,
-        startup: expect.any(Number),
-        uptime: { ms: 0, formatted: "0 seconds ago" },
-        memory: {
-          total: { bytes: 0, formatted: "0 MB" },
-          heap: {
-            used: { bytes: 0, formatted: "0 MB" },
-            total: { bytes: 0, formatted: "0 MB" },
-          },
-        },
-        cpu: { time: { user: 0, system: 0 } },
-        eventLoop: {
-          lag: { p50: 0, p95: 0, p99: 0 },
-        },
-        inFlight: 0,
-      },
+      deployment,
+      server,
       details: [
         { label: "self", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
         { label: "ok", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
@@ -210,33 +189,8 @@ describe("HealthcheckHonoHandler", () => {
     expect(data).toEqual({
       status: HealthcheckStatusEnum.unhealthy,
       code: 424,
-      deployment: {
-        version: mocks.version,
-        timestamp: mocks.TIME_ZERO.ms,
-        date: mocks.TIME_ZERO_PLAIN_DATE_TIME_SHORT,
-        sha: mocks.SHA.toString(),
-        sizes: { server: "0 MB", web: { js: "0 kB", css: "0 kB" } },
-        environment: NodeEnvironmentEnum.production,
-      },
-      server: {
-        pid: expect.any(Number),
-        hostname: mocks.osHostname,
-        cpus: 1,
-        startup: expect.any(Number),
-        uptime: { ms: 0, formatted: "0 seconds ago" },
-        memory: {
-          total: { bytes: 0, formatted: "0 MB" },
-          heap: {
-            used: { bytes: 0, formatted: "0 MB" },
-            total: { bytes: 0, formatted: "0 MB" },
-          },
-        },
-        cpu: { time: { user: 0, system: 0 } },
-        eventLoop: {
-          lag: { p50: 0, p95: 0, p99: 0 },
-        },
-        inFlight: 0,
-      },
+      deployment,
+      server,
       details: [
         { label: "self", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
         { label: "ok", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },

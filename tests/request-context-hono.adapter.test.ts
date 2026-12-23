@@ -138,32 +138,32 @@ describe("RequestContextHonoAdapter", () => {
     expect(await response.json()).toEqual({ reference: "abc" });
   });
 
-  test("json – invalid", async () => {
+  test("json - invalid", async () => {
     const app = new Hono().post("/", async (context) =>
       Response.json(await new RequestContextHonoAdapter(context).request.json()),
     );
 
-    const response = await app.request("http://localhost/", { method: "POST", body: "{ invalid json" });
+    const response = await app.request("/", { method: "POST", body: "{ invalid json" });
 
     expect(await response.json()).toEqual({});
   });
 
-  test("json – null body", async () => {
+  test("json - null body", async () => {
     const app = new Hono().post("/", async (context) =>
       Response.json(await new RequestContextHonoAdapter(context).request.json()),
     );
 
-    const response = await app.request("http://localhost/", { method: "POST", body: "null" });
+    const response = await app.request("/", { method: "POST", body: "null" });
 
     expect(await response.json()).toEqual({});
   });
 
-  test("json – scalar body", async () => {
+  test("json - scalar body", async () => {
     const app = new Hono().post("/", async (context) =>
       Response.json(await new RequestContextHonoAdapter(context).request.json()),
     );
 
-    const response = await app.request("http://localhost/", { method: "POST", body: "123" });
+    const response = await app.request("/", { method: "POST", body: "123" });
 
     expect(await response.json()).toEqual({});
   });

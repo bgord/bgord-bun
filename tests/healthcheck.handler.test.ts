@@ -29,6 +29,35 @@ const JobQueueStatsProvider = new JobQueueStatsProviderNoopAdapter();
 const RuntimeStatsProvider = new RuntimeStatsProviderNoopAdapter();
 const deps = { Clock, BuildInfoConfig, RuntimeStatsProvider };
 
+const deployment = {
+  version: mocks.version,
+  timestamp: mocks.TIME_ZERO.ms,
+  date: mocks.TIME_ZERO_PLAIN_DATE_TIME_SHORT,
+  sha: mocks.SHA.value,
+  sizes: { server: "0 MB", web: { js: "0 kB", css: "0 kB" } },
+  environment: NodeEnvironmentEnum.production,
+};
+
+const server = {
+  pid: expect.any(Number),
+  hostname: mocks.osHostname,
+  cpus: tools.Int.nonNegative(1),
+  startup: expect.any(Number),
+  uptime: { ms: tools.Duration.Ms(0).ms, formatted: "0 seconds ago" },
+  memory: {
+    total: { bytes: 0, formatted: "0 MB" },
+    heap: {
+      used: { bytes: 0, formatted: "0 MB" },
+      total: { bytes: 0, formatted: "0 MB" },
+    },
+  },
+  cpu: { time: { user: tools.Duration.Ms(0).ms, system: tools.Duration.Ms(0).ms } },
+  eventLoop: {
+    lag: { p50: tools.Duration.Ms(0).ms, p95: tools.Duration.Ms(0).ms, p99: tools.Duration.Ms(0).ms },
+  },
+  inFlight: tools.Int.of(0),
+};
+
 describe("HealthcheckHandler", () => {
   test("200", async () => {
     using _osCpus = spyOn(os, "cpus").mockReturnValue(mocks.osCpus);
@@ -49,33 +78,8 @@ describe("HealthcheckHandler", () => {
     expect(await handler.check()).toEqual({
       status: HealthcheckStatusEnum.healthy,
       code: 200,
-      deployment: {
-        version: mocks.version,
-        timestamp: mocks.TIME_ZERO.ms,
-        date: mocks.TIME_ZERO_PLAIN_DATE_TIME_SHORT,
-        sha: mocks.SHA.value,
-        sizes: { server: "0 MB", web: { js: "0 kB", css: "0 kB" } },
-        environment: NodeEnvironmentEnum.production,
-      },
-      server: {
-        pid: expect.any(Number),
-        hostname: mocks.osHostname,
-        cpus: tools.Int.nonNegative(1),
-        startup: expect.any(Number),
-        uptime: { ms: tools.Duration.Ms(0).ms, formatted: "0 seconds ago" },
-        memory: {
-          total: { bytes: 0, formatted: "0 MB" },
-          heap: {
-            used: { bytes: 0, formatted: "0 MB" },
-            total: { bytes: 0, formatted: "0 MB" },
-          },
-        },
-        cpu: { time: { user: tools.Duration.Ms(0).ms, system: tools.Duration.Ms(0).ms } },
-        eventLoop: {
-          lag: { p50: tools.Duration.Ms(0).ms, p95: tools.Duration.Ms(0).ms, p99: tools.Duration.Ms(0).ms },
-        },
-        inFlight: tools.Int.of(0),
-      },
+      deployment,
+      server,
       details: [
         { label: "self", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
         { label: "ok", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
@@ -107,33 +111,8 @@ describe("HealthcheckHandler", () => {
     expect(await handler.check()).toEqual({
       status: HealthcheckStatusEnum.healthy,
       code: 200,
-      deployment: {
-        version: mocks.version,
-        timestamp: mocks.TIME_ZERO.ms,
-        date: mocks.TIME_ZERO_PLAIN_DATE_TIME_SHORT,
-        sha: mocks.SHA.value,
-        sizes: { server: "0 MB", web: { js: "0 kB", css: "0 kB" } },
-        environment: NodeEnvironmentEnum.production,
-      },
-      server: {
-        pid: expect.any(Number),
-        hostname: mocks.osHostname,
-        cpus: tools.Int.nonNegative(1),
-        startup: expect.any(Number),
-        uptime: { ms: tools.Duration.Ms(0).ms, formatted: "0 seconds ago" },
-        memory: {
-          total: { bytes: 0, formatted: "0 MB" },
-          heap: {
-            used: { bytes: 0, formatted: "0 MB" },
-            total: { bytes: 0, formatted: "0 MB" },
-          },
-        },
-        cpu: { time: { user: tools.Duration.Ms(0).ms, system: tools.Duration.Ms(0).ms } },
-        eventLoop: {
-          lag: { p50: tools.Duration.Ms(0).ms, p95: tools.Duration.Ms(0).ms, p99: tools.Duration.Ms(0).ms },
-        },
-        inFlight: tools.Int.of(0),
-      },
+      deployment,
+      server,
       details: [
         { label: "self", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
         { label: "ok", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
@@ -215,33 +194,8 @@ describe("HealthcheckHandler", () => {
     expect(await handler.check()).toEqual({
       status: HealthcheckStatusEnum.unhealthy,
       code: 424,
-      deployment: {
-        version: mocks.version,
-        timestamp: mocks.TIME_ZERO.ms,
-        date: mocks.TIME_ZERO_PLAIN_DATE_TIME_SHORT,
-        sha: mocks.SHA.value,
-        sizes: { server: "0 MB", web: { js: "0 kB", css: "0 kB" } },
-        environment: NodeEnvironmentEnum.production,
-      },
-      server: {
-        pid: expect.any(Number),
-        hostname: mocks.osHostname,
-        cpus: tools.Int.nonNegative(1),
-        startup: expect.any(Number),
-        uptime: { ms: tools.Duration.Ms(0).ms, formatted: "0 seconds ago" },
-        memory: {
-          total: { bytes: 0, formatted: "0 MB" },
-          heap: {
-            used: { bytes: 0, formatted: "0 MB" },
-            total: { bytes: 0, formatted: "0 MB" },
-          },
-        },
-        cpu: { time: { user: tools.Duration.Ms(0).ms, system: tools.Duration.Ms(0).ms } },
-        eventLoop: {
-          lag: { p50: tools.Duration.Ms(0).ms, p95: tools.Duration.Ms(0).ms, p99: tools.Duration.Ms(0).ms },
-        },
-        inFlight: tools.Int.of(0),
-      },
+      deployment,
+      server,
       details: [
         { label: "self", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
         { label: "ok", outcome: PrerequisiteVerification.success, ms: expect.any(Number) },
