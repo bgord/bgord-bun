@@ -19,19 +19,18 @@ export class AntivirusClamavAdapter implements AntivirusPort {
       killSignal: "SIGKILL",
     });
 
-    const stdoutText = new Response(antivirus.stdout).text();
-    const stderrText = new Response(antivirus.stderr).text();
-
-    await antivirus.exited;
-
-    const [stdout, stderr] = await Promise.all([stdoutText, stderrText]);
+    const [stdout, stderr] = await Promise.all([
+      new Response(antivirus.stdout).text(),
+      new Response(antivirus.stderr).text(),
+      antivirus.exited,
+    ]);
 
     if (antivirus.exitCode === 0) return { clean: true };
 
     if (antivirus.exitCode === 1) {
-      const signature = stdout.match(this.signature) ?? stderr.match(this.signature);
+      const signature = stdout.match(this.signature)?.groups?.["signature"] ?? "unknown";
 
-      return { clean: false, signature: signature?.groups?.["signature"] ?? "unknown" };
+      return { clean: false, signature };
     }
 
     throw new Error(AntivirusPortError.ScanFailed, { cause: stderr });
