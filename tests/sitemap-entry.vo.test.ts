@@ -59,7 +59,7 @@ describe("SitemapEntry", () => {
   });
 
   test("fromJSON - error", () => {
-    expect(() => SitemapEntry.fromJSON({ loc: "not-a-url" })).toThrow();
+    expect(() => SitemapEntry.fromJSON({ loc: "not-a-url" })).toThrow("sitemap.url.invalid");
   });
 
   test("round trip", () => {

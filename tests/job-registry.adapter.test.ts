@@ -41,7 +41,9 @@ describe("JobRegistryAdapter", () => {
   });
 
   test("validate - invalid shape", () => {
-    expect(() => registry.validate({ ...mocks.GenericSendEmailJob, payload: { to: 123 } })).toThrow();
+    expect(() => registry.validate({ ...mocks.GenericSendEmailJob, payload: { to: 123 } })).toThrow(
+      'Expected "from" but received undefined',
+    );
   });
 
   test("validate - async schema", () => {

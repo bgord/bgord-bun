@@ -28,7 +28,7 @@ describe("WebPageFetcherWithTimeoutAdapter", () => {
       inner: new WebPageFetcherNoopAdapter(new Response(new ReadableStream())),
     });
 
-    await expect(() => adapter.fetch(mocks.hostname)).toThrow("timeout.cancellable.exceeded");
+    await expect(async () => adapter.fetch(mocks.hostname)).toThrow("timeout.cancellable.exceeded");
   });
 
   test("fetch - keeps the final url", async () => {

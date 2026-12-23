@@ -53,6 +53,6 @@ describe("TranslationsProviderJsonAdapter", () => {
     const adapter = new TranslationsProviderJsonAdapter({ FileReaderJson });
     using _ = spyOn(FileReaderJson, "read").mockImplementation(mocks.throwIntentionalErrorAsync);
 
-    await expect(async () => adapter.getTranslationsFor(language)).toThrow();
+    await expect(async () => adapter.getTranslationsFor(language)).toThrow(mocks.IntentionalError);
   });
 });

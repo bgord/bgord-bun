@@ -12,7 +12,9 @@ describe("StandardSchemaValidator", () => {
   });
 
   test("validation error", () => {
-    expect(() => StandardSchemaValidator.validate(schema, { name: 123 })).toThrow();
+    expect(() => StandardSchemaValidator.validate(schema, { name: 123 })).toThrow(
+      "Expected string but received 123",
+    );
   });
 
   test("validation error - issues", () => {

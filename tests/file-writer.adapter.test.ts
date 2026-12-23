@@ -34,6 +34,8 @@ describe("FileWriterAdapter", () => {
     using _ = spyOn(Bun, "write").mockImplementation(mocks.throwIntentionalError);
     const content = "data";
 
-    await expect(async () => FileWriter.write(testcases.file.input.string, content)).toThrow();
+    await expect(async () => FileWriter.write(testcases.file.input.string, content)).toThrow(
+      mocks.IntentionalError,
+    );
   });
 });

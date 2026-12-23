@@ -261,7 +261,7 @@ describe("ProjectionRebuild", () => {
       Logger,
     });
 
-    await expect(async () => rebuild.run()).toThrow();
+    await expect(async () => rebuild.run()).toThrow("timestamp.type");
 
     expect(EventBus.messages).toEqual([]);
     expect(Logger.entries).toEqual([
@@ -290,7 +290,7 @@ describe("ProjectionRebuild", () => {
       Logger,
     });
 
-    await expect(async () => rebuild.run()).toThrow();
+    await expect(async () => rebuild.run()).toThrow("JSON Parse error");
 
     expect(EventBus.messages).toEqual([]);
     expect(Logger.entries).toEqual([

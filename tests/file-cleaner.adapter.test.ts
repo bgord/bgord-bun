@@ -35,6 +35,8 @@ describe("FileCleanerAdapter", () => {
   test("throw an error", async () => {
     using _ = spyOn(Bun, "file").mockImplementation(mocks.throwIntentionalError);
 
-    await expect(async () => FileCleaner.delete(testcases.file.input.absolute)).toThrow();
+    await expect(async () => FileCleaner.delete(testcases.file.input.absolute)).toThrow(
+      mocks.IntentionalError,
+    );
   });
 });

@@ -38,6 +38,8 @@ describe("FileRenamerNodeAdapter", () => {
     using _ = spyOn(fs, "rename").mockImplementation(mocks.throwIntentionalErrorAsync);
     const output = tools.FilePathAbsolute.fromString("/users/package-lock.json");
 
-    await expect(async () => adapter.rename(testcases.file.input.absolute, output)).toThrow();
+    await expect(async () => adapter.rename(testcases.file.input.absolute, output)).toThrow(
+      mocks.IntentionalError,
+    );
   });
 });

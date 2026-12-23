@@ -46,6 +46,8 @@ describe("JobEnqueuerSqliteAdapter", () => {
 
     await enqueuer.enqueue(mocks.GenericSendEmailJobSerialized);
 
-    await expect(async () => enqueuer.enqueue(mocks.GenericSendEmailJobSerialized)).toThrow();
+    await expect(async () => enqueuer.enqueue(mocks.GenericSendEmailJobSerialized)).toThrow(
+      "UNIQUE constraint failed: jobs.id",
+    );
   });
 });

@@ -46,6 +46,8 @@ describe("FileCopierAdapter", () => {
     using _ = spyOn(Bun, "file").mockImplementation(mocks.throwIntentionalError);
     const output = tools.FilePathAbsolute.fromString("/users/package.json");
 
-    await expect(async () => FileCopier.copy(testcases.file.input.absolute, output)).toThrow();
+    await expect(async () => FileCopier.copy(testcases.file.input.absolute, output)).toThrow(
+      mocks.IntentionalError,
+    );
   });
 });
