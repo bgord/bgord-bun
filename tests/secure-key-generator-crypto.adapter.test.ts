@@ -14,7 +14,7 @@ describe("SecureKeyGeneratorCryptoAdapter", () => {
 
   test("happy path - above the limit", () => {
     const adapter = new SecureKeyGeneratorCryptoAdapter();
-    const bytes = SecureKeyGeneratorCryptoAdapter.MAX_BYTES + 1;
+    const bytes = SecureKeyGeneratorCryptoAdapter.MAX_BYTES + 32;
 
     const result = adapter.generate(tools.Int.positive(bytes));
 
