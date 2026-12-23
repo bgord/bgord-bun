@@ -1,21 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { Hono } from "hono";
-import * as v from "valibot";
 import { AbHonoNoopMiddleware } from "../src/ab-hono-noop.middleware";
 import type { AbVariables } from "../src/ab-hono.middleware";
-import { AbVariantName } from "../src/ab-variant-name.vo";
-import { AbVariantWeight } from "../src/ab-variant-weight.vo";
-import { AbVariant } from "../src/ab-variant.vo";
+import * as mocks from "./mocks";
 
 type Config = { Variables: AbVariables };
 
-const control = new AbVariant({
-  name: v.parse(AbVariantName, "control"),
-  weight: v.parse(AbVariantWeight, 50),
-});
-
 const app = new Hono<Config>()
-  .use(new AbHonoNoopMiddleware(control).handle())
+  .use(new AbHonoNoopMiddleware(mocks.controlVariant).handle())
   .get("/test", (c) => new Response(c.get("abVariant")?.config.name ?? "unknown"));
 
 describe("AbHonoNoopMiddleware", () => {

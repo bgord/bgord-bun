@@ -6,28 +6,20 @@ import { AbVariantWeight } from "../src/ab-variant-weight.vo";
 import { AbVariant } from "../src/ab-variant.vo";
 import { AbVariants } from "../src/ab-variants.vo";
 import { Hash } from "../src/hash.vo";
-
-const control = new AbVariant({
-  name: v.parse(AbVariantName, "control"),
-  weight: v.parse(AbVariantWeight, 50),
-});
-const treatment = new AbVariant({
-  name: v.parse(AbVariantName, "treatment"),
-  weight: v.parse(AbVariantWeight, 50),
-});
-
-const variants = new AbVariants([control, treatment]);
+import * as mocks from "./mocks";
 
 const a = Hash.fromString("a".repeat(64));
 const b = Hash.fromString("b".repeat(64));
 const zeros = Hash.fromString("0".repeat(64));
 const f = Hash.fromString("f".repeat(64));
+const hash49 = Hash.fromString(`00000031${"0".repeat(56)}`);
+const hash50 = Hash.fromString(`00000032${"0".repeat(56)}`);
 
-const selector = new AbVariantSelector(variants);
+const selector = new AbVariantSelector(mocks.abVariants);
 
 describe("AbVariantSelector", () => {
   test("happy path", () => {
-    expect([control, treatment]).toContain(selector.select(a));
+    expect(selector.select(a)).toEqual(mocks.controlVariant);
   });
 
   test("idempotence", () => {
@@ -35,7 +27,7 @@ describe("AbVariantSelector", () => {
   });
 
   test("all zeros", () => {
-    expect(selector.select(zeros)).toEqual(control);
+    expect(selector.select(zeros)).toEqual(mocks.controlVariant);
   });
 
   test("uneven split", () => {
@@ -54,11 +46,8 @@ describe("AbVariantSelector", () => {
   });
 
   test("middle boundary", () => {
-    const hash49 = Hash.fromString(`00000031${"0".repeat(56)}`);
-    const hash50 = Hash.fromString(`00000032${"0".repeat(56)}`);
-
-    expect(selector.select(hash49)).toEqual(control);
-    expect(selector.select(hash50)).toEqual(treatment);
+    expect(selector.select(hash49)).toEqual(mocks.controlVariant);
+    expect(selector.select(hash50)).toEqual(mocks.treatmentVariant);
   });
 
   test("three variants", () => {
@@ -76,8 +65,8 @@ describe("AbVariantSelector", () => {
     });
     const selector = new AbVariantSelector(new AbVariants([variantA, variantB, variantC]));
 
-    const selected = selector.select(a);
-
-    expect([variantA, variantB, variantC]).toContain(selected);
+    expect(selector.select(zeros)).toEqual(variantA);
+    expect(selector.select(hash50)).toEqual(variantB);
+    expect(selector.select(f)).toEqual(variantC);
   });
 });

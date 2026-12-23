@@ -1,14 +1,9 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { Hono } from "hono";
-import * as v from "valibot";
 import { AbAssignmentCompositeStrategy } from "../src/ab-assignment-composite.strategy";
 import { AbAssignmentHashStrategy } from "../src/ab-assignment-hash.strategy";
 import { AbAssignmentQueryStrategy } from "../src/ab-assignment-query.strategy";
 import { AbHonoMiddleware, type AbVariables } from "../src/ab-hono.middleware";
-import { AbVariantName } from "../src/ab-variant-name.vo";
-import { AbVariantWeight } from "../src/ab-variant-weight.vo";
-import { AbVariant } from "../src/ab-variant.vo";
-import { AbVariants } from "../src/ab-variants.vo";
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
 import { SubjectRequestResolver } from "../src/subject-request-resolver.vo";
 import { SubjectSegmentFixedStrategy } from "../src/subject-segment-fixed.strategy";
@@ -17,23 +12,13 @@ import * as mocks from "./mocks";
 
 type Config = { Variables: AbVariables & mocks.Config["Variables"] };
 
-const control = new AbVariant({
-  name: v.parse(AbVariantName, "control"),
-  weight: v.parse(AbVariantWeight, 50),
-});
-const treatment = new AbVariant({
-  name: v.parse(AbVariantName, "treatment"),
-  weight: v.parse(AbVariantWeight, 50),
-});
-const variants = new AbVariants([control, treatment]);
-
 const subject = new SubjectRequestResolver(
   [new SubjectSegmentFixedStrategy("test-exp"), new SubjectSegmentUserStrategy()],
   { HashContent: new HashContentSha256Strategy() },
 );
 
-const hash = new AbAssignmentHashStrategy(variants, subject);
-const query = new AbAssignmentQueryStrategy(variants, "ab-variant");
+const hash = new AbAssignmentHashStrategy(mocks.abVariants, subject);
+const query = new AbAssignmentQueryStrategy(mocks.abVariants, "ab-variant");
 
 const app = new Hono<Config>()
   .use(new AbHonoMiddleware(hash).handle())
@@ -43,7 +28,7 @@ describe("AbHonoMiddleware", () => {
   test("happy path", async () => {
     const response = await app.request("/test");
 
-    expect(await response.text()).toEqual(treatment.config.name);
+    expect(await response.text()).toEqual(mocks.treatmentVariant.config.name);
   });
 
   test("query", async () => {
@@ -55,7 +40,7 @@ describe("AbHonoMiddleware", () => {
 
     const response = await app.request("/test?ab-variant=treatment");
 
-    expect(await response.text()).toEqual(treatment.config.name);
+    expect(await response.text()).toEqual(mocks.treatmentVariant.config.name);
   });
 
   test("idempotence", async () => {

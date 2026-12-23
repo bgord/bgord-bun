@@ -2,6 +2,10 @@ import { expect } from "bun:test";
 import type os from "node:os";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
+import { AbVariantName } from "../src/ab-variant-name.vo";
+import { AbVariantWeight } from "../src/ab-variant-weight.vo";
+import { AbVariant } from "../src/ab-variant.vo";
+import { AbVariants } from "../src/ab-variants.vo";
 import { AlertMessage } from "../src/alert-message.vo";
 import { ClientIp } from "../src/client-ip.vo";
 import { ClientUserAgent } from "../src/client-user-agent.vo";
@@ -637,3 +641,15 @@ export const HistoryProjection: History.Ports.HistoryProjectionPort = {
   append: async () => {},
   clear: async () => {},
 };
+
+export const controlVariant = new AbVariant({
+  name: v.parse(AbVariantName, "control"),
+  weight: v.parse(AbVariantWeight, 50),
+});
+
+export const treatmentVariant = new AbVariant({
+  name: v.parse(AbVariantName, "treatment"),
+  weight: v.parse(AbVariantWeight, 50),
+});
+
+export const abVariants = new AbVariants([controlVariant, treatmentVariant]);

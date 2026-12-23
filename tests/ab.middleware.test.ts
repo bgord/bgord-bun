@@ -1,12 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import * as v from "valibot";
 import { AbAssignmentCompositeStrategy } from "../src/ab-assignment-composite.strategy";
 import { AbAssignmentHashStrategy } from "../src/ab-assignment-hash.strategy";
 import { AbAssignmentQueryStrategy } from "../src/ab-assignment-query.strategy";
-import { AbVariantName } from "../src/ab-variant-name.vo";
-import { AbVariantWeight } from "../src/ab-variant-weight.vo";
-import { AbVariant } from "../src/ab-variant.vo";
-import { AbVariants } from "../src/ab-variants.vo";
 import { AbMiddleware } from "../src/ab.middleware";
 import { HashContentSha256Strategy } from "../src/hash-content-sha256.strategy";
 import { SubjectRequestResolver } from "../src/subject-request-resolver.vo";
@@ -15,23 +10,13 @@ import { SubjectSegmentUserStrategy } from "../src/subject-segment-user.strategy
 import * as mocks from "./mocks";
 import { RequestContextBuilder } from "./request-context-builder";
 
-const control = new AbVariant({
-  name: v.parse(AbVariantName, "control"),
-  weight: v.parse(AbVariantWeight, 50),
-});
-const treatment = new AbVariant({
-  name: v.parse(AbVariantName, "treatment"),
-  weight: v.parse(AbVariantWeight, 50),
-});
-const variants = new AbVariants([control, treatment]);
-
 const subject = new SubjectRequestResolver(
   [new SubjectSegmentFixedStrategy("test-exp"), new SubjectSegmentUserStrategy()],
   { HashContent: new HashContentSha256Strategy() },
 );
 
-const hash = new AbAssignmentHashStrategy(variants, subject);
-const query = new AbAssignmentQueryStrategy(variants, "ab-variant");
+const hash = new AbAssignmentHashStrategy(mocks.abVariants, subject);
+const query = new AbAssignmentQueryStrategy(mocks.abVariants, "ab-variant");
 
 const strategy = new AbAssignmentCompositeStrategy([query, hash]);
 
@@ -41,7 +26,7 @@ describe("AbMiddleware", () => {
   test("happy path", async () => {
     const context = new RequestContextBuilder().withUserId(mocks.userId).build();
 
-    expect(await ab.evaluate(context)).toEqual(control);
+    expect(await ab.evaluate(context)).toEqual(mocks.controlVariant);
   });
 
   test("query", async () => {
@@ -50,7 +35,7 @@ describe("AbMiddleware", () => {
       .withQuery({ "ab-variant": "treatment" })
       .build();
 
-    expect(await ab.evaluate(context)).toEqual(treatment);
+    expect(await ab.evaluate(context)).toEqual(mocks.treatmentVariant);
   });
 
   test("idempotence", async () => {
@@ -62,6 +47,6 @@ describe("AbMiddleware", () => {
   test("empty context", async () => {
     const context = new RequestContextBuilder().withUserId(undefined).build();
 
-    expect(await ab.evaluate(context)).toEqual(treatment);
+    expect(await ab.evaluate(context)).toEqual(mocks.treatmentVariant);
   });
 });

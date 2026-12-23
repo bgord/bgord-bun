@@ -1,29 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import * as v from "valibot";
 import { AbAssignmentHeaderStrategy } from "../src/ab-assignment-header.strategy";
-import { AbVariantName } from "../src/ab-variant-name.vo";
-import { AbVariantWeight } from "../src/ab-variant-weight.vo";
-import { AbVariant } from "../src/ab-variant.vo";
-import { AbVariants } from "../src/ab-variants.vo";
+import * as mocks from "./mocks";
 import { RequestContextBuilder } from "./request-context-builder";
 
-const control = new AbVariant({
-  name: v.parse(AbVariantName, "control"),
-  weight: v.parse(AbVariantWeight, 50),
-});
-const treatment = new AbVariant({
-  name: v.parse(AbVariantName, "treatment"),
-  weight: v.parse(AbVariantWeight, 50),
-});
-const variants = new AbVariants([control, treatment]);
-
-const strategy = new AbAssignmentHeaderStrategy(variants, "ab-override");
+const strategy = new AbAssignmentHeaderStrategy(mocks.abVariants, "ab-override");
 
 describe("AbAssignmentHeaderStrategy", () => {
   test("happy path", async () => {
     const context = new RequestContextBuilder().withHeader("ab-override", "treatment").build();
 
-    expect(await strategy.assign(context)).toEqual(treatment);
+    expect(await strategy.assign(context)).toEqual(mocks.treatmentVariant);
   });
 
   test("unknown variant", async () => {
