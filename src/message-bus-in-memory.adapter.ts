@@ -9,6 +9,7 @@ export class MessageBusInMemoryAdapter<Messages extends Message> implements Mess
   async emit<E extends Messages>(message: E): Promise<void> {
     const handlers = this.handlers.get(message.name) ?? [];
 
+    // Handlers never run synchronously within the emit() call
     await Promise.resolve();
 
     for (const handler of handlers) await handler(message);
