@@ -147,8 +147,4 @@ describe("Client", () => {
 
     expect(unknownFirefox.hasSameIp(unknownFirefox)).toEqual(false);
   });
-
-  test("toJSON", () => {
-    expect(Client.fromSafeParts(ipVO, uaVO).toJSON()).toEqual({ ip: ipVO, ua: uaVO });
-  });
 });

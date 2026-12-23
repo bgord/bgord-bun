@@ -82,11 +82,7 @@ describe("JobQueueWorker", () => {
     const failer = new JobFailerCollectingAdapter();
     const claimer = new JobClaimerNoopAdapter([mocks.GenericSendEmailJobSerialized]);
     const registry = new JobRegistryAdapter<SendEmailJobType>({
-      [SEND_EMAIL_JOB]: {
-        schema: SendEmailJobSchema,
-        retry: new JobRetryPolicyLimitStrategy(tools.Int.nonNegative(0)),
-        handler: mocks.throwIntentionalErrorAsync,
-      },
+      [SEND_EMAIL_JOB]: { schema: SendEmailJobSchema, retry, handler: mocks.throwIntentionalErrorAsync },
     });
     const JobQueue = new JobQueueAdapter<SendEmailJobType>({ ...deps, claimer, registry, failer });
     const worker = JobQueueWorker(config, { JobQueue });

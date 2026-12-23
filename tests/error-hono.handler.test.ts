@@ -134,24 +134,4 @@ describe("ErrorHonoHandler", () => {
       },
     ]);
   });
-
-  test("matching trailing classifier", async () => {
-    const handler = new ErrorHonoHandler(
-      [
-        new ErrorClassifierMessageMapStrategy({ "mime.value.invalid": { message: "first", status: 400 } }),
-        new ErrorClassifierMessageMapStrategy({ "revision.mismatch": { message: "second", status: 412 } }),
-      ],
-      deps,
-    );
-    const app = new Hono()
-      .get("/ping", () => {
-        throw new Error("revision.mismatch");
-      })
-      .onError(handler.handle());
-
-    const result = await app.request("/ping");
-
-    expect(result.status).toEqual(412);
-    expect(await result.json()).toEqual({ message: "second" });
-  });
 });

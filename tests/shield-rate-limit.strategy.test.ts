@@ -52,7 +52,7 @@ describe("ShieldRateLimitStrategy", () => {
 
     const failure = await strategy.evaluate(context);
 
-    expect(failure).toEqual({ allowed: false, retryAfter: tools.Duration.Seconds(1) });
+    expect(failure).toEqual(rejected);
 
     await CacheRepository.flush();
   });
@@ -70,7 +70,7 @@ describe("ShieldRateLimitStrategy", () => {
   });
 
   test("user - happy path - within rate limit", async () => {
-    const context = new RequestContextBuilder().withPath("/ping").build();
+    const context = new RequestContextBuilder().withPath("/ping").withUserId(mocks.userId).build();
 
     const result = await strategy.evaluate(context);
 
@@ -80,7 +80,6 @@ describe("ShieldRateLimitStrategy", () => {
   });
 
   test("user - failure - TooManyRequestsError", async () => {
-    const strategy = new ShieldRateLimitStrategy({ resolver, interval: ttl }, { Clock, CacheRepository });
     const context = new RequestContextBuilder().withPath("/ping").withUserId(mocks.userId).build();
 
     expect(await strategy.evaluate(context)).toEqual(allowed);
@@ -90,7 +89,6 @@ describe("ShieldRateLimitStrategy", () => {
   });
 
   test("user - happy path - after rate limit", async () => {
-    const strategy = new ShieldRateLimitStrategy({ resolver, interval: ttl }, { Clock, CacheRepository });
     const context = new RequestContextBuilder().withPath("/ping").withUserId(mocks.userId).build();
 
     expect(await strategy.evaluate(context)).toEqual(allowed);
@@ -103,7 +101,6 @@ describe("ShieldRateLimitStrategy", () => {
   });
 
   test("user - does not impact other users", async () => {
-    const strategy = new ShieldRateLimitStrategy({ resolver, interval: ttl }, { Clock, CacheRepository });
     const firstUserContext = new RequestContextBuilder().withPath("/ping").withUserId(mocks.userId).build();
     const secondUserContext = new RequestContextBuilder()
       .withPath("/ping")

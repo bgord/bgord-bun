@@ -20,7 +20,7 @@ describe("FileInspectionAdapter", () => {
     expect(bunFile).toHaveBeenCalledWith("package.json");
   });
 
-  test("exist - true - relative", async () => {
+  test("exists - true - relative", async () => {
     // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockReturnValue({ exists: () => true });
 
@@ -28,7 +28,7 @@ describe("FileInspectionAdapter", () => {
     expect(bunFile).toHaveBeenCalledWith("users/package.json");
   });
 
-  test("exist - true - absolute", async () => {
+  test("exists - true - absolute", async () => {
     // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockReturnValue({ exists: () => true });
 
@@ -44,7 +44,7 @@ describe("FileInspectionAdapter", () => {
     expect(bunFile).toHaveBeenCalledWith("package.json");
   });
 
-  test("exist - false - relative", async () => {
+  test("exists - false - relative", async () => {
     // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockReturnValue({ exists: () => false });
 
@@ -52,7 +52,7 @@ describe("FileInspectionAdapter", () => {
     expect(bunFile).toHaveBeenCalledWith("users/package.json");
   });
 
-  test("exist - false - absolute", async () => {
+  test("exists - false - absolute", async () => {
     // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockReturnValue({ exists: () => false });
 
@@ -291,14 +291,14 @@ describe("FileInspectionAdapter", () => {
     // @ts-expect-error Partial access
     using _ = spyOn(fs, "stat").mockImplementation(async () => ({ size: "invalid" }));
 
-    await expect(async () => adapter.size(string)).toThrow("size.bytes.type");
+    await expect(async () => adapter.size(relative)).toThrow("size.bytes.type");
   });
 
   test("size - invalid value - absolute", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(fs, "stat").mockImplementation(async () => ({ size: "invalid" }));
 
-    await expect(async () => adapter.size(string)).toThrow("size.bytes.type");
+    await expect(async () => adapter.size(absolute)).toThrow("size.bytes.type");
   });
 
   test("lastModified - string", async () => {
@@ -354,13 +354,13 @@ describe("FileInspectionAdapter", () => {
     // @ts-expect-error Partial access
     using _ = spyOn(fs, "stat").mockImplementation(async () => ({ mtimeMs: "invalid" }));
 
-    await expect(async () => adapter.lastModified(string)).toThrow("timestamp.type");
+    await expect(async () => adapter.lastModified(relative)).toThrow("timestamp.type");
   });
 
   test("lastModified - invalid value - absolute", async () => {
     // @ts-expect-error Partial access
     using _ = spyOn(fs, "stat").mockImplementation(async () => ({ mtimeMs: "invalid" }));
 
-    await expect(async () => adapter.lastModified(string)).toThrow("timestamp.type");
+    await expect(async () => adapter.lastModified(absolute)).toThrow("timestamp.type");
   });
 });

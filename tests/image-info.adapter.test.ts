@@ -5,6 +5,7 @@ import { ImageInfoAdapter } from "../src/image-info.adapter";
 
 const size = tools.Size.fromBytes(1024);
 const input = tools.FilePathAbsolute.fromString("/var/uploads/avatar.jpeg");
+const relative = tools.FilePathRelative.fromString("uploads/avatar.jpeg");
 
 const jpegMime = tools.Mime.fromString("image/jpeg");
 const jpgExtension = v.parse(tools.Extension, "jpg");
@@ -36,18 +37,19 @@ describe("ImageInfoAdapter", () => {
   });
 
   test("relative path", async () => {
-    using _ = spyOn(Bun, "file").mockReturnValue({
+    using bunFile = spyOn(Bun, "file").mockReturnValue({
       size: size.toBytes(),
       // @ts-expect-error Partial access
       image: () => ({ metadata: async () => metadata }),
     });
 
-    const info = await adapter.inspect(input);
+    const info = await adapter.inspect(relative);
 
     expect(info.width).toEqual(v.parse(tools.ImageWidth, metadata.width));
     expect(info.height).toEqual(v.parse(tools.ImageHeight, metadata.height));
     expect(info.mime).toEqual(jpegMime);
     expect(info.size).toEqual(size);
+    expect(bunFile).toHaveBeenCalledWith("uploads/avatar.jpeg");
   });
 
   test("error - extension empty", async () => {

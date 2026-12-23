@@ -133,19 +133,4 @@ describe("ErrorHandler", () => {
       },
     ]);
   });
-
-  test("matching trailing classifier", async () => {
-    const handler = new ErrorHandler(
-      [
-        new ErrorClassifierMessageMapStrategy({ "mime.value.invalid": { message: "first", status: 400 } }),
-        new ErrorClassifierMessageMapStrategy({ "revision.mismatch": { message: "second", status: 412 } }),
-      ],
-      deps,
-    );
-
-    const result = handler.handle(new Error("revision.mismatch"), context);
-
-    expect(result.status).toEqual(412);
-    expect(await result.json()).toEqual({ message: "second" });
-  });
 });

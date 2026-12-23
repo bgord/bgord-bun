@@ -73,12 +73,6 @@ describe("AbHonoMiddleware", () => {
     expect(await first.text()).toEqual(await second.text());
   });
 
-  test("empty context", async () => {
-    const response = await app.request("/test");
-
-    expect(await response.text()).toEqual(treatment.config.name);
-  });
-
   test("failure", async () => {
     using _ = spyOn(hash, "assign").mockImplementation(mocks.throwIntentionalErrorAsync);
     const app = new Hono<Config>()

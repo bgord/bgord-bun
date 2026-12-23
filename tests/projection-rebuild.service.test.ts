@@ -23,6 +23,7 @@ const registry = new EventValidatorRegistryAdapter<PassageOfTimeEvent>({
 });
 const serializer = new PayloadSerializerJsonAdapter();
 const config = { batch: tools.Int.positive(1) };
+const deps = { registry, serializer, transaction: mocks.transaction, clear: async () => {} };
 
 const HourHasPassedEventV2 = v.object({
   ...EventEnvelopeSchema,
@@ -144,12 +145,10 @@ describe("ProjectionRebuild", () => {
     const rebuild = new ProjectionRebuild(
       { batch: tools.Int.positive(2) },
       {
+        ...deps,
         EventLogReader,
         EventBus,
         registry,
-        serializer,
-        transaction: mocks.transaction,
-        clear: async () => {},
         Logger,
       },
     );
@@ -171,13 +170,11 @@ describe("ProjectionRebuild", () => {
     const EventBus = new EventBusCollectingAdapter<HourHasPassedEventV2Type>();
     const Logger = new LoggerCollectingAdapter();
     const rebuild = new ProjectionRebuild(config, {
+      ...deps,
       EventLogReader,
       EventBus,
       registry,
-      serializer,
       upcaster,
-      transaction: mocks.transaction,
-      clear: async () => {},
       Logger,
     });
 
@@ -203,12 +200,10 @@ describe("ProjectionRebuild", () => {
     const EventBus = new EventBusCollectingAdapter<System.Events.MinuteHasPassedEventType>();
     const Logger = new LoggerCollectingAdapter();
     const rebuild = new ProjectionRebuild(config, {
+      ...deps,
       EventLogReader,
       EventBus,
       registry,
-      serializer,
-      transaction: mocks.transaction,
-      clear: async () => {},
       Logger,
     });
 
@@ -230,12 +225,10 @@ describe("ProjectionRebuild", () => {
     });
     const Logger = new LoggerCollectingAdapter();
     const rebuild = new ProjectionRebuild(config, {
+      ...deps,
       EventLogReader,
       EventBus,
       registry,
-      serializer,
-      transaction: mocks.transaction,
-      clear: async () => {},
       Logger,
     });
 
@@ -261,12 +254,10 @@ describe("ProjectionRebuild", () => {
     const EventBus = new EventBusCollectingAdapter<PassageOfTimeEvent>();
     const Logger = new LoggerCollectingAdapter();
     const rebuild = new ProjectionRebuild(config, {
+      ...deps,
       EventLogReader,
       EventBus,
       registry,
-      serializer,
-      transaction: mocks.transaction,
-      clear: async () => {},
       Logger,
     });
 
@@ -292,12 +283,10 @@ describe("ProjectionRebuild", () => {
     const EventBus = new EventBusCollectingAdapter<PassageOfTimeEvent>();
     const Logger = new LoggerCollectingAdapter();
     const rebuild = new ProjectionRebuild(config, {
+      ...deps,
       EventLogReader,
       EventBus,
       registry,
-      serializer,
-      transaction: mocks.transaction,
-      clear: async () => {},
       Logger,
     });
 

@@ -134,7 +134,6 @@ describe("JobQueueAdapter", () => {
   test("requeue", async () => {
     const requeuer = new JobRequeuerCollectingAdapter();
     const queue = new JobQueueAdapter<SendEmailJobType>({ ...deps, requeuer });
-    const delay = tools.Duration.Seconds(5);
 
     await queue.requeue(mocks.GenericSendEmailJob.id, v.parse(tools.RevisionValue, 1), delay);
 
@@ -156,6 +155,6 @@ describe("JobQueueAdapter", () => {
   });
 
   test("getHandler - missing", async () => {
-    expect(() => queue.getRetryPolicy("unknown")).toThrow("job.registry.adapter.error.unknown.job");
+    expect(() => queue.getHandler("unknown")).toThrow("job.registry.adapter.error.unknown.job");
   });
 });

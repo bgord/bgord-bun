@@ -48,6 +48,6 @@ describe("JobQueueAdapter", () => {
   });
 
   test("getHandler - missing", async () => {
-    expect(() => queue.getRetryPolicy("unknown")).toThrow("job.registry.adapter.error.unknown.job");
+    expect(() => queue.getHandler("unknown")).toThrow("job.registry.adapter.error.unknown.job");
   });
 });

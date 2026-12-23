@@ -49,6 +49,18 @@ const app = new Hono()
   .get("/ping", () => new Response("pong"))
   .onError(onError);
 
+const userApp = new Hono<mocks.Config>()
+  .get(
+    "/ping",
+    (context, next) => {
+      context.set("user", { id: context.req.header("id") });
+      return next();
+    },
+    shieldRateLimit.handle(),
+    () => new Response("pong"),
+  )
+  .onError(onError);
+
 describe("ShieldRateLimitHonoStrategy", () => {
   test("anon - happy path - within rate limit", async () => {
     const result = await app.request("/ping", { method: "GET" });
@@ -81,7 +93,7 @@ describe("ShieldRateLimitHonoStrategy", () => {
   });
 
   test("user - happy path - within rate limit", async () => {
-    const result = await app.request("/ping", { method: "GET" });
+    const result = await userApp.request("/ping", { method: "GET", headers: { id: "abc" } });
 
     expect(result.status).toEqual(200);
     expect(await result.text()).toEqual("pong");
@@ -90,81 +102,42 @@ describe("ShieldRateLimitHonoStrategy", () => {
   });
 
   test("user - failure - TooManyRequestsError", async () => {
-    const shield = new ShieldRateLimitHonoStrategy({ resolver, interval: ttl }, { Clock, CacheRepository });
-    const app = new Hono<mocks.Config>()
-      .get(
-        "/ping",
-        (context, next) => {
-          context.set("user", { id: "abc" });
-          return next();
-        },
-        shield.handle(),
-        () => new Response("pong"),
-      )
-      .onError(onError);
+    expect((await userApp.request("/ping", { method: "GET", headers: { id: "abc" } })).status).toEqual(200);
 
-    expect((await app.request("/ping", { method: "GET" })).status).toEqual(200);
+    const failure = await userApp.request("/ping", { method: "GET", headers: { id: "abc" } });
 
-    const failure = await app.request("/ping", { method: "GET" });
-
-    expect(failure.status).toEqual(429);
+    await testcases.assertErrorResponse(failure, 429, "shield.rate.limit.rejected");
     expect(failure.headers.get("retry-after")).toEqual("1");
 
     await CacheRepository.flush();
   });
 
   test("user - happy path - after rate limit", async () => {
-    const shield = new ShieldRateLimitHonoStrategy({ resolver, interval: ttl }, { Clock, CacheRepository });
-    const app = new Hono<mocks.Config>()
-      .get(
-        "/ping",
-        (context, next) => {
-          context.set("user", { id: "abc" });
-          return next();
-        },
-        shield.handle(),
-        () => new Response("pong"),
-      )
-      .onError(onError);
-
-    expect((await app.request("/ping", { method: "GET" })).status).toEqual(200);
+    expect((await userApp.request("/ping", { method: "GET", headers: { id: "abc" } })).status).toEqual(200);
 
     Clock.advanceBy(tools.Duration.Seconds(5));
 
-    expect((await app.request("/ping", { method: "GET" })).status).toEqual(200);
+    expect((await userApp.request("/ping", { method: "GET", headers: { id: "abc" } })).status).toEqual(200);
 
     await CacheRepository.flush();
   });
 
   test("user - does not impact other users", async () => {
-    const shield = new ShieldRateLimitHonoStrategy({ resolver, interval: ttl }, { Clock, CacheRepository });
-    const app = new Hono<mocks.Config>()
-      .get(
-        "/ping",
-        (context, next) => {
-          context.set("user", { id: context.req.header("id") });
-          return next();
-        },
-        shield.handle(),
-        () => new Response("pong"),
-      )
-      .onError(onError);
-
-    const firstUserFirstRequest = await app.request("/ping", { method: "GET", headers: { id: "abc" } });
+    const firstUserFirstRequest = await userApp.request("/ping", { method: "GET", headers: { id: "abc" } });
 
     expect(firstUserFirstRequest.status).toEqual(200);
 
-    const secondUserFirstRequest = await app.request("/ping", { method: "GET", headers: { id: "def" } });
+    const secondUserFirstRequest = await userApp.request("/ping", { method: "GET", headers: { id: "def" } });
 
     expect(secondUserFirstRequest.status).toEqual(200);
 
-    const secondUserSecondRequest = await app.request("/ping", { method: "GET", headers: { id: "def" } });
+    const secondUserSecondRequest = await userApp.request("/ping", { method: "GET", headers: { id: "def" } });
 
     expect(secondUserSecondRequest.status).toEqual(429);
     expect(secondUserSecondRequest.headers.get("retry-after")).toEqual("1");
 
     Clock.advanceBy(tools.Duration.Seconds(5));
-    const firstUserSecondRequest = await app.request("/ping", { method: "GET", headers: { id: "abc" } });
+    const firstUserSecondRequest = await userApp.request("/ping", { method: "GET", headers: { id: "abc" } });
 
     expect(firstUserSecondRequest.status).toEqual(200);
 
