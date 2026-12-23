@@ -7,9 +7,11 @@ const redactor = new RedactorErrorCauseDepthLimit(tools.Int.nonNegative(1));
 
 describe("RedactorErrorCauseDepthLimit", () => {
   test("redact - above limit", () => {
-    const cause = tools.ErrorNormalizer.normalize(new Error(mocks.IntentionalCause));
     const error = tools.ErrorNormalizer.normalize(new Error(mocks.IntentionalError));
-    error.cause = cause;
+    const first = tools.ErrorNormalizer.normalize(new Error(mocks.IntentionalCause));
+    const second = tools.ErrorNormalizer.normalize(new Error(mocks.IntentionalCause));
+    error.cause = first;
+    first.cause = second;
 
     expect(redactor.redact({ error })).toEqual({
       error: {
