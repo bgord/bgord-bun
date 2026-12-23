@@ -9,7 +9,6 @@ import {
   type LoggerAppType,
   type LoggerEntry,
   type LoggerEntryBare,
-  type LoggerEntryBareWithError,
   type LoggerPort,
   LogLevelEnum,
 } from "./logger.port";
@@ -60,47 +59,35 @@ export class Woodchopper implements LoggerPort, LoggerStatsProviderPort {
     if (this.state === LoggerState.closed) return this.stats.recordDropped();
     if (LOG_LEVEL_PRIORITY[level] > LOG_LEVEL_PRIORITY[this.config.level]) return this.stats.recordDropped();
 
-    let withNormalization: LoggerEntryBare | LoggerEntryBareWithError;
+    let stage: "normalization" | "clock" | "redaction" = "normalization";
+    let redacted: LoggerEntry;
+
     try {
-      withNormalization =
+      const normalized =
         "error" in entry && entry.error
           ? { ...entry, error: tools.ErrorNormalizer.normalize(entry.error) }
           : entry;
-    } catch (error) {
-      this.stats.recordDropped();
-      this.stats.recordDeliveryFailure();
-      this.config.diagnostics?.handle({ kind: "normalization", error });
-      return;
-    }
 
-    let withInjectedFields: LoggerEntry;
-    try {
-      withInjectedFields = {
+      stage = "clock";
+      const complete: LoggerEntry = {
         // eslint-disable-next-line no-restricted-globals
         timestamp: new Date(this.deps.Clock.now().ms).toISOString(),
         level,
         app: this.config.app,
         environment: this.config.environment,
-        ...withNormalization,
+        ...normalized,
       };
+
+      stage = "redaction";
+      redacted = this.config.redactor.redact(complete);
     } catch (error) {
       this.stats.recordDropped();
       this.stats.recordDeliveryFailure();
-      this.config.diagnostics?.handle({ kind: "clock", error });
+      this.config.diagnostics?.handle({ kind: stage, error });
       return;
     }
 
-    let withRedaction: LoggerEntry;
-    try {
-      withRedaction = this.config.redactor.redact(withInjectedFields);
-    } catch (error) {
-      this.stats.recordDropped();
-      this.stats.recordDeliveryFailure();
-      this.config.diagnostics?.handle({ kind: "redaction", error });
-      return;
-    }
-
-    this.config.dispatcher.dispatch(withRedaction) ? this.stats.recordAccepted() : this.stats.recordDropped();
+    this.config.dispatcher.dispatch(redacted) ? this.stats.recordAccepted() : this.stats.recordDropped();
   }
 
   error: LoggerPort["error"] = (entry) => this.log(LogLevelEnum.error, entry);
