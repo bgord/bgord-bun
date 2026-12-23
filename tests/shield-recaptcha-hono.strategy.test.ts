@@ -26,6 +26,8 @@ const SAFE_BODY = "dummy=1";
 const TOKEN_BODY = new URLSearchParams({ "g-recaptcha-response": VALID_TOKEN }).toString();
 const TOKEN_JSON_BODY = JSON.stringify({ "g-recaptcha-response": VALID_TOKEN });
 
+const request = { method: "POST", headers: HEADERS, body: TOKEN_BODY };
+
 const onError = new ErrorHonoHandler([new ErrorClassifierHttpExceptionHonoStrategy([HttpExceptionErrors])], {
   Logger: new LoggerNoopAdapter(),
 }).handle();
@@ -39,7 +41,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
     );
 
     const response = await app.request(
-      "http://localhost/",
+      "/",
       { method: "POST", headers: { ...HEADERS, "x-real-ip": remoteip }, body: TOKEN_BODY },
       mocks.connInfo,
     );
@@ -58,11 +60,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
       Response.json({ success: true, score: 0.9, hostname: HOSTNAME }),
     );
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(200);
     expect(await response.text()).toEqual("ok");
@@ -78,11 +76,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
       Response.json({ success: true, score: 0.5, hostname: HOSTNAME }),
     );
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(200);
     expect(await response.text()).toEqual("ok");
@@ -98,11 +92,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
       Response.json({ success: true, score: 0.9, hostname: HOSTNAME }),
     );
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", body: TOKEN_JSON_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", { method: "POST", body: TOKEN_JSON_BODY }, mocks.connInfo);
 
     expect(response.status).toEqual(200);
     expect(await response.text()).toEqual("ok");
@@ -119,7 +109,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
     );
 
     const response = await app.request(
-      "http://localhost/",
+      "/",
       { method: "POST", body: JSON.stringify({ "g-recaptcha-response": 123 }) },
       mocks.connInfo,
     );
@@ -134,7 +124,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
     );
 
     const response = await app.request(
-      "http://localhost/",
+      "/",
       { method: "POST", headers: HEADERS, body: SAFE_BODY },
       mocks.connInfo,
     );
@@ -148,11 +138,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
       Response.json({ success: false, score: 0.9, hostname: HOSTNAME }),
     );
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(403);
     expect(globalFetch).toHaveBeenCalled();
@@ -163,11 +149,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
       Response.json({ success: true, hostname: HOSTNAME }),
     );
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(403);
     expect(globalFetch).toHaveBeenCalled();
@@ -178,11 +160,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
       Response.json({ success: true, score: "0.9", hostname: HOSTNAME }),
     );
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(403);
     expect(globalFetch).toHaveBeenCalled();
@@ -193,11 +171,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
       Response.json({ success: true, score: 0.4, hostname: HOSTNAME }),
     );
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(403);
     expect(globalFetch).toHaveBeenCalled();
@@ -214,11 +188,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
     });
     const app = new Hono().post("/", shield.handle(), () => new Response("ok")).onError(onError);
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(403);
     expect(globalFetch).toHaveBeenCalled();
@@ -227,11 +197,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
   test("failure - fetch throws", async () => {
     using globalFetch = spyOn(global, "fetch").mockRejectedValue(mocks.IntentionalError);
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(403);
     expect(globalFetch).toHaveBeenCalled();
@@ -242,11 +208,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
       Response.json({ success: true, score: 0.9, hostname: "evil.example" }),
     );
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(403);
     expect(globalFetch).toHaveBeenCalled();
@@ -257,11 +219,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
       Response.json({ success: true, score: 0.9 }),
     );
 
-    const response = await app.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await app.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(403);
     expect(globalFetch).toHaveBeenCalled();
@@ -278,11 +236,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
     });
     const scoped = new Hono().post("/", withAction.handle(), () => new Response("ok")).onError(onError);
 
-    const response = await scoped.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await scoped.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(200);
     expect(globalFetch).toHaveBeenCalled();
@@ -299,11 +253,7 @@ describe("ShieldRecaptchaHonoStrategy", () => {
     });
     const scoped = new Hono().post("/", withAction.handle(), () => new Response("ok")).onError(onError);
 
-    const response = await scoped.request(
-      "http://localhost/",
-      { method: "POST", headers: HEADERS, body: TOKEN_BODY },
-      mocks.connInfo,
-    );
+    const response = await scoped.request("/", request, mocks.connInfo);
 
     expect(response.status).toEqual(403);
     expect(globalFetch).toHaveBeenCalled();
