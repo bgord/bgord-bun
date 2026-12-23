@@ -35,7 +35,7 @@ describe("TimeoutRunnerBareAdapter", () => {
     const runner = adapter.run(action, timeout);
     jest.runAllTimers();
 
-    await expect(runner).rejects.toThrow("timeout.exceeded");
+    await expect(async () => runner).toThrow("timeout.exceeded");
 
     jest.useRealTimers();
   });
