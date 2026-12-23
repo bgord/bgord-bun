@@ -27,6 +27,8 @@ const finderLast = new EventFinderLastNoopAdapter(null);
 const serializer = new PayloadSerializerJsonAdapter();
 const inserter = new EventInserterNoopAdapter();
 
+const base = { component: "infra", operation: "event_store", correlationId: mocks.correlationId };
+
 describe("EventStoreWithLoggerAdapter", () => {
   test("find - success", async () => {
     const finder = new EventFinderNoopAdapter([mocks.GenericHourHasPassedEventSerialized]);
@@ -43,22 +45,18 @@ describe("EventStoreWithLoggerAdapter", () => {
     expect(Logger.entries).toEqual([
       {
         message: "Event store find attempt",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: { stream: "passage_of_time", names: ["HOUR_HAS_PASSED_EVENT", "MINUTE_HAS_PASSED_EVENT"] },
+        ...base,
       },
       {
         message: "Event store find success",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: {
           stream: "passage_of_time",
           names: ["HOUR_HAS_PASSED_EVENT", "MINUTE_HAS_PASSED_EVENT"],
           count: 1,
           duration: expect.any(tools.Duration),
         },
+        ...base,
       },
     ]);
   });
@@ -77,22 +75,18 @@ describe("EventStoreWithLoggerAdapter", () => {
     expect(Logger.entries).toEqual([
       {
         message: "Event store find attempt",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: { stream: "passage_of_time", names: ["HOUR_HAS_PASSED_EVENT", "MINUTE_HAS_PASSED_EVENT"] },
+        ...base,
       },
       {
         message: "Event store find error",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: {
           stream: "passage_of_time",
           names: ["HOUR_HAS_PASSED_EVENT", "MINUTE_HAS_PASSED_EVENT"],
           duration: expect.any(tools.Duration),
         },
+        ...base,
       },
     ]);
   });
@@ -112,22 +106,18 @@ describe("EventStoreWithLoggerAdapter", () => {
     expect(Logger.entries).toEqual([
       {
         message: "Event store find last attempt",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: { stream: "passage_of_time", names: ["HOUR_HAS_PASSED_EVENT", "MINUTE_HAS_PASSED_EVENT"] },
+        ...base,
       },
       {
         message: "Event store find last success",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: {
           stream: "passage_of_time",
           names: ["HOUR_HAS_PASSED_EVENT", "MINUTE_HAS_PASSED_EVENT"],
           found: true,
           duration: expect.any(tools.Duration),
         },
+        ...base,
       },
     ]);
   });
@@ -144,22 +134,18 @@ describe("EventStoreWithLoggerAdapter", () => {
     expect(Logger.entries).toEqual([
       {
         message: "Event store find last attempt",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: { stream: "passage_of_time", names: ["HOUR_HAS_PASSED_EVENT", "MINUTE_HAS_PASSED_EVENT"] },
+        ...base,
       },
       {
         message: "Event store find last success",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: {
           stream: "passage_of_time",
           names: ["HOUR_HAS_PASSED_EVENT", "MINUTE_HAS_PASSED_EVENT"],
           found: false,
           duration: expect.any(tools.Duration),
         },
+        ...base,
       },
     ]);
   });
@@ -178,22 +164,18 @@ describe("EventStoreWithLoggerAdapter", () => {
     expect(Logger.entries).toEqual([
       {
         message: "Event store find last attempt",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: { stream: "passage_of_time", names: ["HOUR_HAS_PASSED_EVENT", "MINUTE_HAS_PASSED_EVENT"] },
+        ...base,
       },
       {
         message: "Event store find last error",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: {
           stream: "passage_of_time",
           names: ["HOUR_HAS_PASSED_EVENT", "MINUTE_HAS_PASSED_EVENT"],
           duration: expect.any(tools.Duration),
         },
+        ...base,
       },
     ]);
   });
@@ -208,17 +190,13 @@ describe("EventStoreWithLoggerAdapter", () => {
     expect(Logger.entries).toEqual([
       {
         message: "Event store save attempt",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: { stream: undefined, names: [], count: 0 },
+        ...base,
       },
       {
         message: "Event store save success",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: { stream: undefined, names: [], count: 0, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -235,22 +213,18 @@ describe("EventStoreWithLoggerAdapter", () => {
     expect(Logger.entries).toEqual([
       {
         message: "Event store save attempt",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: { stream: "passage_of_time", names: ["HOUR_HAS_PASSED_EVENT"], count: 1 },
+        ...base,
       },
       {
         message: "Event store save success",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: {
           stream: "passage_of_time",
           names: ["HOUR_HAS_PASSED_EVENT"],
           count: 1,
           duration: expect.any(tools.Duration),
         },
+        ...base,
       },
     ]);
   });
@@ -267,16 +241,11 @@ describe("EventStoreWithLoggerAdapter", () => {
     expect(Logger.entries).toEqual([
       {
         message: "Event store save attempt",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         metadata: { stream: "passage_of_time", names: ["HOUR_HAS_PASSED_EVENT"], count: 1 },
+        ...base,
       },
       {
         message: "Event store save error",
-        component: "infra",
-        operation: "event_store",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: {
           stream: "passage_of_time",
@@ -284,6 +253,7 @@ describe("EventStoreWithLoggerAdapter", () => {
           count: 1,
           duration: expect.any(tools.Duration),
         },
+        ...base,
       },
     ]);
   });

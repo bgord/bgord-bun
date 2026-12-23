@@ -9,6 +9,8 @@ import * as mocks from "./mocks";
 
 const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);
 
+const base = { component: "infra", operation: "message_bus", correlationId: mocks.correlationId };
+
 describe("MessageBusWithLoggerAdapter", () => {
   test("emit - success", async () => {
     const handler = jest.fn();
@@ -24,32 +26,24 @@ describe("MessageBusWithLoggerAdapter", () => {
 
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "message_bus",
         message: "Message bus emit attempt",
-        correlationId: mocks.correlationId,
         metadata: { message: mocks.message },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "message_bus",
         message: "Message bus emit success",
-        correlationId: mocks.correlationId,
         metadata: { message: mocks.message, duration: expect.any(tools.Duration) },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "message_bus",
         message: "Message bus emit attempt",
-        correlationId: mocks.correlationId,
         metadata: { message: mocks.message },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "message_bus",
         message: "Message bus emit success",
-        correlationId: mocks.correlationId,
         metadata: { message: mocks.message, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
     expect(handler).toHaveBeenCalledTimes(2);
@@ -66,19 +60,15 @@ describe("MessageBusWithLoggerAdapter", () => {
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "message_bus",
         message: "Message bus emit attempt",
-        correlationId: mocks.correlationId,
         metadata: { message: mocks.message },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "message_bus",
         message: "Message bus emit error",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: { message: mocks.message, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });

@@ -16,6 +16,8 @@ const key = cases.subjects.key;
 
 const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);
 
+const base = { component: "infra", operation: "remote_file_storage", correlationId: mocks.correlationId };
+
 describe("RemoteFileStorageWithLoggerAdapter", () => {
   test(cases.putFromPath.name, async () => {
     const Logger = new LoggerCollectingAdapter();
@@ -28,18 +30,14 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
       expect(result.size.toBytes()).toEqual(v.parse(tools.SizeBytes, 10));
       expect(Logger.entries).toEqual([
         {
-          component: "infra",
-          operation: "remote_file_storage",
           message: "Remote file storage put attempt",
-          correlationId: mocks.correlationId,
           metadata: { key },
+          ...base,
         },
         {
-          component: "infra",
-          operation: "remote_file_storage",
           message: "Remote file storage put success",
-          correlationId: mocks.correlationId,
           metadata: { key, size: result.size, duration: expect.any(tools.Duration) },
+          ...base,
         },
       ]);
     });
@@ -58,19 +56,15 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     ).toThrow(cases.putFromPathFailure.output);
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage put attempt",
-        correlationId: mocks.correlationId,
         metadata: { key },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage put error",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: { key, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -85,18 +79,14 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     ).toEqual(cases.headMissing.output);
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage head attempt",
-        correlationId: mocks.correlationId,
         metadata: { key },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage head success",
-        correlationId: mocks.correlationId,
         metadata: { key, exists: false, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -112,19 +102,15 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     ).toThrow(cases.headFailure.output);
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage head attempt",
-        correlationId: mocks.correlationId,
         metadata: { key },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage head error",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: { key, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -141,18 +127,14 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     ).toEqual(cases.getStreamNull.output);
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage get stream attempt",
-        correlationId: mocks.correlationId,
         metadata: { key },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage get stream success",
-        correlationId: mocks.correlationId,
         metadata: { key, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -170,19 +152,15 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     ).toThrow(cases.getStreamFailure.output);
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage get stream attempt",
-        correlationId: mocks.correlationId,
         metadata: { key },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage get stream error",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: { key, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -198,18 +176,14 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
 
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage delete attempt",
-        correlationId: mocks.correlationId,
         metadata: { key },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage delete success",
-        correlationId: mocks.correlationId,
         metadata: { key, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -225,19 +199,15 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     ).toThrow(cases.deleteFailure.output);
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage delete attempt",
-        correlationId: mocks.correlationId,
         metadata: { key },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "remote_file_storage",
         message: "Remote file storage delete error",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: { key, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });

@@ -9,6 +9,8 @@ import * as mocks from "./mocks";
 
 const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);
 
+const base = { component: "infra", operation: "antivirus", correlationId: mocks.correlationId };
+
 describe("AntivirusWithLoggerAdapter", () => {
   test("scan - success", async () => {
     const Logger = new LoggerCollectingAdapter();
@@ -20,18 +22,14 @@ describe("AntivirusWithLoggerAdapter", () => {
     ).toEqual({ clean: true });
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "antivirus",
         message: "Antivirus scan attempt",
-        correlationId: mocks.correlationId,
         metadata: { size: 3 },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "antivirus",
         message: "Antivirus scan success",
-        correlationId: mocks.correlationId,
         metadata: { clean: true, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -47,18 +45,14 @@ describe("AntivirusWithLoggerAdapter", () => {
     ).toEqual({ clean: false, signature: "Test-Signature" });
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "antivirus",
         message: "Antivirus scan attempt",
-        correlationId: mocks.correlationId,
         metadata: { size: 3 },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "antivirus",
         message: "Antivirus scan success",
-        correlationId: mocks.correlationId,
         metadata: { clean: false, signature: "Test-Signature", duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -74,19 +68,15 @@ describe("AntivirusWithLoggerAdapter", () => {
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "antivirus",
         message: "Antivirus scan attempt",
-        correlationId: mocks.correlationId,
         metadata: { size: 3 },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "antivirus",
         message: "Antivirus scan error",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: { size: 3, duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });

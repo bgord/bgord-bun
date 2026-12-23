@@ -13,6 +13,8 @@ const inner = new IdempotencyStoreNoopAdapter();
 
 const subject = Hash.fromString("a".repeat(64));
 
+const base = { component: "infra", operation: "idempotency_store", correlationId: mocks.correlationId };
+
 describe("IdempotencyStoreWithLoggerAdapter", () => {
   test("claim - success", async () => {
     const Logger = new LoggerCollectingAdapter();
@@ -23,18 +25,14 @@ describe("IdempotencyStoreWithLoggerAdapter", () => {
     );
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "idempotency_store",
         message: "Idempotency store claim attempt",
-        correlationId: mocks.correlationId,
         metadata: { subject: "a".repeat(64) },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "idempotency_store",
         message: "Idempotency store claim success",
-        correlationId: mocks.correlationId,
         metadata: { subject: "a".repeat(64), duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -49,18 +47,14 @@ describe("IdempotencyStoreWithLoggerAdapter", () => {
     );
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "idempotency_store",
         message: "Idempotency store claim attempt",
-        correlationId: mocks.correlationId,
         metadata: { subject: "a".repeat(64) },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "idempotency_store",
         message: "Idempotency store claim duplicate",
-        correlationId: mocks.correlationId,
         metadata: { subject: "a".repeat(64), duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -75,19 +69,15 @@ describe("IdempotencyStoreWithLoggerAdapter", () => {
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "idempotency_store",
         message: "Idempotency store claim attempt",
-        correlationId: mocks.correlationId,
         metadata: { subject: "a".repeat(64) },
+        ...base,
       },
       {
-        component: "infra",
-        operation: "idempotency_store",
         message: "Idempotency store claim error",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: { subject: "a".repeat(64), duration: expect.any(tools.Duration) },
+        ...base,
       },
     ]);
   });
@@ -100,11 +90,9 @@ describe("IdempotencyStoreWithLoggerAdapter", () => {
 
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "idempotency_store",
         message: "Idempotency store release success",
-        correlationId: mocks.correlationId,
         metadata: { subject: "a".repeat(64) },
+        ...base,
       },
     ]);
   });
@@ -119,12 +107,10 @@ describe("IdempotencyStoreWithLoggerAdapter", () => {
     ).toThrow(mocks.IntentionalError);
     expect(Logger.entries).toEqual([
       {
-        component: "infra",
-        operation: "idempotency_store",
         message: "Idempotency store release error",
-        correlationId: mocks.correlationId,
         error: new Error(mocks.IntentionalError),
         metadata: { subject: "a".repeat(64) },
+        ...base,
       },
     ]);
   });

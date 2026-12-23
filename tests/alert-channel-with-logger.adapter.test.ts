@@ -44,22 +44,23 @@ describe("AlertChannelWithLoggerAdapter", () => {
     await expect(async () =>
       CorrelationStorage.run(mocks.correlationId, async () => adapter.send(mocks.alert)),
     ).toThrow(mocks.IntentionalError);
-
-    expect(Logger.entries[0]).toEqual({
-      component: "infra",
-      operation: "alert_channel",
-      message: "Alert channel attempt",
-      correlationId: mocks.correlationId,
-      metadata: { alert: mocks.alert.toJSON() },
-    });
-    expect(Logger.entries[1]).toEqual({
-      component: "infra",
-      operation: "alert_channel",
-      message: "Alert channel error",
-      correlationId: mocks.correlationId,
-      error: new Error(mocks.IntentionalError),
-      metadata: { alert: mocks.alert.toJSON(), duration: expect.any(tools.Duration) },
-    });
+    expect(Logger.entries).toEqual([
+      {
+        component: "infra",
+        operation: "alert_channel",
+        message: "Alert channel attempt",
+        correlationId: mocks.correlationId,
+        metadata: { alert: mocks.alert.toJSON() },
+      },
+      {
+        component: "infra",
+        operation: "alert_channel",
+        message: "Alert channel error",
+        correlationId: mocks.correlationId,
+        error: new Error(mocks.IntentionalError),
+        metadata: { alert: mocks.alert.toJSON(), duration: expect.any(tools.Duration) },
+      },
+    ]);
   });
 
   test("verify", async () => {

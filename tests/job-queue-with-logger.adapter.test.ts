@@ -22,7 +22,11 @@ const registry = new JobRegistryAdapter<SendEmailJobType>({
 
 const deps = { registry };
 
-const base = { component: "infra", operation: "job_queue" };
+const base = {
+  component: "infra",
+  operation: "job_queue",
+  correlationId: mocks.GenericSendEmailJob.correlationId,
+};
 
 const revision = v.parse(tools.RevisionValue, mocks.GenericSendEmailJob.revision + 1);
 
@@ -42,7 +46,6 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue enqueue attempt",
         metadata: { job: mocks.GenericSendEmailJob, delay: undefined },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
@@ -52,7 +55,6 @@ describe("JobQueueWithLoggerAdapter", () => {
           delay: undefined,
           duration: expect.any(tools.Duration),
         },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);
@@ -73,13 +75,11 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue enqueue attempt",
         metadata: { job: mocks.GenericSendEmailJob, delay },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
         message: "Job queue enqueue success",
         metadata: { job: mocks.GenericSendEmailJob, delay, duration: expect.any(tools.Duration) },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);
@@ -100,7 +100,6 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue enqueue attempt",
         metadata: { job: mocks.GenericSendEmailJob, delay: undefined },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
@@ -111,7 +110,6 @@ describe("JobQueueWithLoggerAdapter", () => {
           delay: undefined,
           duration: expect.any(tools.Duration),
         },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);
@@ -128,13 +126,11 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue claim attempt",
         metadata: { limit: 5 },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
         message: "Job queue claim success",
         metadata: { limit: 5, count: 0, jobs: [], duration: expect.any(tools.Duration) },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);
@@ -153,14 +149,12 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue claim attempt",
         metadata: { limit: 5 },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
         message: "Job queue claim error",
         error: new Error(mocks.IntentionalError),
         metadata: { limit: 5, duration: expect.any(tools.Duration) },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);
@@ -179,13 +173,11 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue complete attempt",
         metadata: { id: mocks.GenericSendEmailJob.id },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
         message: "Job queue complete success",
         metadata: { id: mocks.GenericSendEmailJob.id, duration: expect.any(tools.Duration) },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);
@@ -206,14 +198,12 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue complete attempt",
         metadata: { id: mocks.GenericSendEmailJob.id },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
         message: "Job queue complete error",
         error: new Error(mocks.IntentionalError),
         metadata: { id: mocks.GenericSendEmailJob.id, duration: expect.any(tools.Duration) },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);
@@ -232,13 +222,11 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue fail attempt",
         metadata: { id: mocks.GenericSendEmailJob.id },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
         message: "Job queue fail success",
         metadata: { id: mocks.GenericSendEmailJob.id, duration: expect.any(tools.Duration) },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);
@@ -259,14 +247,12 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue fail attempt",
         metadata: { id: mocks.GenericSendEmailJob.id },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
         message: "Job queue fail error",
         error: new Error(mocks.IntentionalError),
         metadata: { id: mocks.GenericSendEmailJob.id, duration: expect.any(tools.Duration) },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);
@@ -285,7 +271,6 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue requeue attempt",
         metadata: { id: mocks.GenericSendEmailJob.id, revision, delay: tools.Duration.ZERO },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
@@ -296,7 +281,6 @@ describe("JobQueueWithLoggerAdapter", () => {
           delay: tools.Duration.ZERO,
           duration: expect.any(tools.Duration),
         },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);
@@ -317,7 +301,6 @@ describe("JobQueueWithLoggerAdapter", () => {
       {
         message: "Job queue requeue attempt",
         metadata: { id: mocks.GenericSendEmailJob.id, revision, delay: tools.Duration.ZERO },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
       {
@@ -329,7 +312,6 @@ describe("JobQueueWithLoggerAdapter", () => {
           delay: tools.Duration.ZERO,
           duration: expect.any(tools.Duration),
         },
-        correlationId: mocks.GenericSendEmailJob.correlationId,
         ...base,
       },
     ]);

@@ -21,6 +21,8 @@ const resolver = new SubjectRequestResolver([new SubjectSegmentUserStrategy()], 
 const inner = new SseRegistryAdapter<mocks.MessageType>();
 const sender = jest.fn();
 
+const base = { component: "infra", operation: "sse_registry", correlationId: mocks.correlationId };
+
 describe("SseRegistryWithLoggerAdapter", async () => {
   const context = new RequestContextBuilder().withUserId(mocks.userId).build();
   const subject = await resolver.resolve(context);
@@ -38,9 +40,7 @@ describe("SseRegistryWithLoggerAdapter", async () => {
       {
         message: "SSE registry register attempt",
         metadata: { identity: subject.hex.get() },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
       {
         message: "SSE registry register success",
@@ -49,9 +49,7 @@ describe("SseRegistryWithLoggerAdapter", async () => {
           registered: true,
           duration: expect.any(tools.Duration),
         },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
     ]);
     expect(register).toHaveBeenCalledWith(subject.hex.get(), sender);
@@ -81,9 +79,7 @@ describe("SseRegistryWithLoggerAdapter", async () => {
         registered: false,
         duration: expect.any(tools.Duration),
       },
-      correlationId: mocks.correlationId,
-      component: "infra",
-      operation: "sse_registry",
+      ...base,
     });
   });
 
@@ -99,17 +95,13 @@ describe("SseRegistryWithLoggerAdapter", async () => {
       {
         message: "SSE registry register attempt",
         metadata: { identity: subject.hex.get() },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
       {
         message: "SSE registry register error",
         error: new Error(mocks.IntentionalError),
         metadata: { identity: subject.hex.get(), duration: expect.any(tools.Duration) },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
     ]);
   });
@@ -127,16 +119,12 @@ describe("SseRegistryWithLoggerAdapter", async () => {
       {
         message: "SSE registry unregister attempt",
         metadata: { identity: subject.hex.get() },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
       {
         message: "SSE registry unregister success",
         metadata: { identity: subject.hex.get(), duration: expect.any(tools.Duration) },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
     ]);
     expect(unregister).toHaveBeenCalledWith(subject.hex.get(), sender);
@@ -154,17 +142,13 @@ describe("SseRegistryWithLoggerAdapter", async () => {
       {
         message: "SSE registry unregister attempt",
         metadata: { identity: subject.hex.get() },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
       {
         message: "SSE registry unregister error",
         error: new Error(mocks.IntentionalError),
         metadata: { identity: subject.hex.get(), duration: expect.any(tools.Duration) },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
     ]);
   });
@@ -182,9 +166,7 @@ describe("SseRegistryWithLoggerAdapter", async () => {
       {
         message: "SSE registry emit attempt",
         metadata: { identity: subject.hex.get(), message: mocks.message },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
       {
         message: "SSE registry emit success",
@@ -193,9 +175,7 @@ describe("SseRegistryWithLoggerAdapter", async () => {
           message: mocks.message,
           duration: expect.any(tools.Duration),
         },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
     ]);
     expect(emit).toHaveBeenCalledWith(subject.hex.get(), mocks.message);
@@ -215,9 +195,7 @@ describe("SseRegistryWithLoggerAdapter", async () => {
       {
         message: "SSE registry emit attempt",
         metadata: { identity: subject.hex.get(), message: mocks.message },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
       {
         message: "SSE registry emit error",
@@ -227,9 +205,7 @@ describe("SseRegistryWithLoggerAdapter", async () => {
           message: mocks.message,
           duration: expect.any(tools.Duration),
         },
-        correlationId: mocks.correlationId,
-        component: "infra",
-        operation: "sse_registry",
+        ...base,
       },
     ]);
   });
