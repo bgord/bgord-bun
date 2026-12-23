@@ -1,5 +1,4 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { ClockFixedAdapter } from "../src/clock-fixed.adapter";
 import { LoggerCollectingAdapter } from "../src/logger-collecting.adapter";
 import { PrerequisiteRunnerStartup } from "../src/prerequisite-runner-startup.service";
 import {
@@ -10,12 +9,10 @@ import {
 import { Prerequisite } from "../src/prerequisite.vo";
 import * as mocks from "./mocks";
 
-const Clock = new ClockFixedAdapter(mocks.TIME_ZERO);
-
 describe("PrerequisiteRunnerStartup", () => {
   test("happy path", async () => {
     const Logger = new LoggerCollectingAdapter();
-    const runner = new PrerequisiteRunnerStartup({ Logger, Clock });
+    const runner = new PrerequisiteRunnerStartup({ Logger });
 
     await runner.check([mocks.PrerequisiteOk, mocks.PrerequisiteOk]);
 
@@ -26,7 +23,7 @@ describe("PrerequisiteRunnerStartup", () => {
 
   test("failure", async () => {
     const Logger = new LoggerCollectingAdapter();
-    const runner = new PrerequisiteRunnerStartup({ Logger, Clock });
+    const runner = new PrerequisiteRunnerStartup({ Logger });
 
     await expect(async () => runner.check([mocks.PrerequisiteOk, mocks.PrerequisiteFail])).toThrow(
       "prerequisites.failure",
@@ -44,7 +41,7 @@ describe("PrerequisiteRunnerStartup", () => {
 
   test("undetermined", async () => {
     const Logger = new LoggerCollectingAdapter();
-    const runner = new PrerequisiteRunnerStartup({ Logger, Clock });
+    const runner = new PrerequisiteRunnerStartup({ Logger });
 
     await runner.check([mocks.PrerequisiteOk, mocks.PrerequisiteUndetermined]);
 
@@ -59,7 +56,7 @@ describe("PrerequisiteRunnerStartup", () => {
     });
     using prerequisiteDisabledBuild = spyOn(PrerequisiteDisabled, "build");
     const Logger = new LoggerCollectingAdapter();
-    const runner = new PrerequisiteRunnerStartup({ Logger, Clock });
+    const runner = new PrerequisiteRunnerStartup({ Logger });
 
     await runner.check([mocks.PrerequisiteOk, PrerequisiteDisabled]);
 
@@ -81,7 +78,7 @@ describe("PrerequisiteRunnerStartup", () => {
     }
     const PrerequisiteError = new Prerequisite("error", new PrerequisiteVerifierError());
     const Logger = new LoggerCollectingAdapter();
-    const runner = new PrerequisiteRunnerStartup({ Logger, Clock });
+    const runner = new PrerequisiteRunnerStartup({ Logger });
 
     await expect(async () => runner.check([PrerequisiteError])).toThrow("prerequisites.failure");
     expect(Logger.entries).toEqual([

@@ -1,11 +1,10 @@
-import type { ClockPort } from "./clock.port";
 import type { LoggerPort } from "./logger.port";
 import { PrerequisiteVerificationOutcome } from "./prerequisite-verifier.port";
 import type { Prerequisite } from "./prerequisite.vo";
 
 export const PrerequisitesError = { Failure: "prerequisites.failure" };
 
-type Dependencies = { Logger: LoggerPort; Clock: ClockPort };
+type Dependencies = { Logger: LoggerPort };
 
 export class PrerequisiteRunnerStartup {
   private readonly base = { component: "infra", operation: "startup" };
