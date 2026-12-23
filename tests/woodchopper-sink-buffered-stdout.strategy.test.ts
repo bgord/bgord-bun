@@ -21,7 +21,7 @@ const output =
 
 const formatter = new WoodchopperFormatterJson();
 
-describe("WoodchopperSinkStdoutBuffered", () => {
+describe("WoodchopperSinkBufferedStdout", () => {
   test("write - buffers within the turn", async () => {
     using processStdoutWrite = spyOn(process.stdout, "write").mockImplementation(jest.fn());
 
@@ -50,7 +50,22 @@ describe("WoodchopperSinkStdoutBuffered", () => {
     expect(processStdoutWrite).toHaveBeenCalledWith(output);
   });
 
-  test("write - two flashes", () => {
+  test("write - separate turns", async () => {
+    using processStdoutWrite = spyOn(process.stdout, "write").mockImplementation(jest.fn());
+
+    const sink = new WoodchopperSinkBufferedStdout(formatter);
+
+    sink.write(entry);
+    await mocks.turn();
+    sink.write(entry);
+    await mocks.turn();
+
+    expect(processStdoutWrite).toHaveBeenCalledTimes(2);
+    expect(processStdoutWrite).toHaveBeenNthCalledWith(1, output);
+    expect(processStdoutWrite).toHaveBeenNthCalledWith(2, output);
+  });
+
+  test("write - two flushes", () => {
     using processStdoutWrite = spyOn(process.stdout, "write").mockImplementation(jest.fn());
 
     const sink = new WoodchopperSinkBufferedStdout(formatter, tools.Int.positive(2));

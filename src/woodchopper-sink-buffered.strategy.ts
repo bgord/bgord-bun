@@ -4,14 +4,13 @@ import type { WoodchopperFormatterStrategy } from "./woodchopper-formatter.strat
 import type { WoodchopperSinkStrategy } from "./woodchopper-sink.strategy";
 
 /**
- * Batches formatted entries into a single write, which amortizes the syscall - the dominant
- * cost of writing logs out.
+ * One write per event loop turn, instead of one write per log.
  *
- * Nothing is ever held past the current event loop turn, so a burst of logs costs one write
- * while a lone log still reaches its destination immediately. The cap bounds memory when a
- * synchronous loop never yields.
+ *   turn 1                  turn 2
+ *   log log log ──┐         log ──┐
+ *                 └─> emit        └─> emit
  *
- * Subclasses supply the destination and nothing else.
+ * Reaching the cap emits right away, which bounds memory in a loop that never yields.
  */
 export abstract class WoodchopperSinkBuffered implements WoodchopperSinkStrategy {
   private readonly buffer: Array<string> = [];
@@ -27,27 +26,19 @@ export abstract class WoodchopperSinkBuffered implements WoodchopperSinkStrategy
   write(entry: LoggerEntry): void {
     this.buffer.push(this.formatter.format(entry));
 
-    if (this.buffer.length >= this.cap) {
-      this.flush();
-      return;
-    }
-    if (this.scheduled) return;
-
-    this.scheduled = setImmediate(() => {
-      this.scheduled = undefined;
-      this.flush();
-    });
+    if (this.buffer.length >= this.cap) return this.flush();
+    this.scheduled ??= setImmediate(() => this.flush());
   }
 
   close(): void {
-    if (this.scheduled) clearImmediate(this.scheduled);
-    this.scheduled = undefined;
-
     this.flush();
   }
 
   private flush(): void {
     if (this.buffer.length === 0) return;
+
+    clearImmediate(this.scheduled);
+    this.scheduled = undefined;
 
     const payload = this.buffer.join("");
     this.buffer.length = 0;
