@@ -62,4 +62,19 @@ describe("Preferences.HTTP.GetProfileAvatar", () => {
     expect(response.headers.get("ETag")).toEqual(mocks.hashValue);
     expect(await response.text()).toEqual("abc");
   });
+
+  test("happy path - unrecognized if-none-match", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(RemoteFileStorage, "head").mockResolvedValue(mocks.profileAvatarHead));
+    spies.use(spyOn(RemoteFileStorage, "getStream").mockResolvedValue(mocks.stringToStream("abc")));
+    const context = new RequestContextBuilder()
+      .withUserId(mocks.userId)
+      .withHeader("if-none-match", 'W/"abc"')
+      .build();
+
+    const response = await endpoint(context);
+
+    expect(response.status).toEqual(200);
+    expect(await response.text()).toEqual("abc");
+  });
 });

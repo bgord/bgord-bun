@@ -1,6 +1,5 @@
 import { CacheFileMustRevalidate } from "../../../cache-file.service";
 import type { EndpointPort } from "../../../endpoint.port";
-import { Hash } from "../../../hash.vo";
 import type { RemoteFileStoragePort } from "../../../remote-file-storage.port";
 import type * as VO from "../value-objects";
 
@@ -18,9 +17,7 @@ export const GetProfileAvatar =
     const head = await deps.RemoteFileStorage.head(key);
     if (!head.exists) return new Response(null, { status: 404 });
 
-    const ifNoneMatchHeader = headers.get("if-none-match");
-
-    if (ifNoneMatchHeader && Hash.fromString(ifNoneMatchHeader).matches(head.etag)) {
+    if (headers.get("if-none-match") === head.etag.get()) {
       return CacheFileMustRevalidate.notModified(head);
     }
 
