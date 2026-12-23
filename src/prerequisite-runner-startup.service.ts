@@ -22,20 +22,19 @@ export class PrerequisiteRunnerStartup {
         })),
     );
 
-    const failures = result.filter(
-      (result) => result.outcome.outcome === PrerequisiteVerificationOutcome.failure,
+    const failures = result.flatMap(({ prerequisite, outcome }) =>
+      outcome.outcome === PrerequisiteVerificationOutcome.failure
+        ? [{ prerequisite, error: outcome.error ?? new Error("Unknown error") }]
+        : [],
     );
 
     if (failures.length === 0) return this.deps.Logger.info({ message: "Prerequisites ok", ...this.base });
 
-    for (const failure of failures) {
+    for (const { prerequisite, error } of failures) {
       this.deps.Logger.error({
         message: "Prerequisite failed",
-        metadata: { label: failure.prerequisite.label, kind: failure.prerequisite.kind },
-        error:
-          "error" in failure.outcome && failure.outcome.error
-            ? failure.outcome.error
-            : new Error("Unknown error"),
+        metadata: { label: prerequisite.label, kind: prerequisite.kind },
+        error,
         ...this.base,
       });
     }
