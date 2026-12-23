@@ -383,7 +383,7 @@ describe("RequestContextHonoAdapter", () => {
 
     const response = await app.request("/test");
 
-    expect(await response.json()).toEqual({ error: tools.RevisionError.Missing });
+    expect(await response.json()).toEqual({ error: "revision.missing" });
   });
 
   test("revision - fromWeakETag - invalid header - format", async () => {
@@ -401,7 +401,7 @@ describe("RequestContextHonoAdapter", () => {
       headers: { [tools.WeakETag.IF_MATCH_HEADER_NAME]: "invalid" },
     });
 
-    expect(await response.json()).toEqual({ error: tools.RevisionError.Missing });
+    expect(await response.json()).toEqual({ error: "revision.missing" });
   });
 
   test("revision - fromETag", async () => {
@@ -434,7 +434,7 @@ describe("RequestContextHonoAdapter", () => {
 
     const response = await app.request("/test");
 
-    expect(await response.json()).toEqual({ error: tools.RevisionError.Missing });
+    expect(await response.json()).toEqual({ error: "revision.missing" });
   });
 
   test("timeZoneOffset", async () => {

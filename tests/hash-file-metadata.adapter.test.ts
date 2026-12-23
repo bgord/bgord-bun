@@ -69,7 +69,7 @@ describe("HashFileMetadataAdapter", () => {
   test("mime not found", async () => {
     const input = tools.FilePathAbsolute.fromString("/var/data/hello.pdf");
 
-    await expect(async () => adapter.hash(input)).toThrow(tools.MimeRegistryError.MimeNotFound);
+    await expect(async () => adapter.hash(input)).toThrow("mime.registry.mime.not.found");
   });
 
   test("size error", async () => {

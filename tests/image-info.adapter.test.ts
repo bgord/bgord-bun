@@ -61,7 +61,7 @@ describe("ImageInfoAdapter", () => {
       }),
     });
 
-    await expect(async () => adapter.inspect(input)).toThrow(tools.ExtensionError.Empty);
+    await expect(async () => adapter.inspect(input)).toThrow("extension.empty");
   });
 
   test("error - width", async () => {
@@ -73,7 +73,7 @@ describe("ImageInfoAdapter", () => {
       }),
     });
 
-    await expect(async () => adapter.inspect(input)).toThrow(tools.ImageWidthError.Type);
+    await expect(async () => adapter.inspect(input)).toThrow("image.width.type");
   });
 
   test("error - height", async () => {
@@ -85,7 +85,7 @@ describe("ImageInfoAdapter", () => {
       }),
     });
 
-    await expect(async () => adapter.inspect(input)).toThrow(tools.ImageHeightError.Type);
+    await expect(async () => adapter.inspect(input)).toThrow("image.height.type");
   });
 
   test("error - mime not found", async () => {
@@ -95,6 +95,6 @@ describe("ImageInfoAdapter", () => {
       image: () => ({ metadata: async () => ({ ...metadata, format: "png" }) }),
     });
 
-    await expect(async () => adapter.inspect(input)).toThrow(tools.MimeRegistryError.MimeNotFound);
+    await expect(async () => adapter.inspect(input)).toThrow("mime.registry.mime.not.found");
   });
 });

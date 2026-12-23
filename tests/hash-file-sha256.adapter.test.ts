@@ -43,7 +43,7 @@ describe("HashFileSha256Adapter", () => {
     const FileReaderRaw = new FileReaderRawNoopAdapter(mocks.rawHello);
     const adapter = new HashFileSha256Adapter({ FileReaderRaw, ...deps });
 
-    await expect(async () => adapter.hash(input)).toThrow(tools.MimeRegistryError.MimeNotFound);
+    await expect(async () => adapter.hash(input)).toThrow("mime.registry.mime.not.found");
   });
 
   test("absolute path - size error", async () => {
@@ -95,7 +95,7 @@ describe("HashFileSha256Adapter", () => {
     const FileReaderRaw = new FileReaderRawNoopAdapter(mocks.rawAbc);
     const adapter = new HashFileSha256Adapter({ FileReaderRaw, ...deps });
 
-    await expect(async () => adapter.hash(input)).toThrow(tools.MimeRegistryError.MimeNotFound);
+    await expect(async () => adapter.hash(input)).toThrow("mime.registry.mime.not.found");
   });
 
   test("relative path - size error", async () => {
