@@ -69,6 +69,25 @@ describe("RemoteFileStorageWithLoggerAdapter", () => {
     ]);
   });
 
+  test(cases.head.name, async () => {
+    const Logger = new LoggerCollectingAdapter();
+    const inner = new RemoteFileStorageNoopAdapter({ root }, { Clock });
+    using _ = spyOn(inner, "head").mockResolvedValue(cases.head.output);
+    const adapter = new RemoteFileStorageWithLoggerAdapter({ inner, Logger, Clock });
+
+    expect(
+      await CorrelationStorage.run(mocks.correlationId, async () => adapter.head(cases.head.input)),
+    ).toEqual(cases.head.output);
+    expect(Logger.entries).toEqual([
+      { message: "Remote file storage head attempt", metadata: { key }, ...base },
+      {
+        message: "Remote file storage head success",
+        metadata: { key, exists: true, duration: expect.any(tools.Duration) },
+        ...base,
+      },
+    ]);
+  });
+
   test(cases.headMissing.name, async () => {
     const Logger = new LoggerCollectingAdapter();
     const inner = new RemoteFileStorageNoopAdapter({ root }, { Clock });

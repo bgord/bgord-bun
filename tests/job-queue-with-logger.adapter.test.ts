@@ -115,6 +115,31 @@ describe("JobQueueWithLoggerAdapter", () => {
     ]);
   });
 
+  test("claim - success", async () => {
+    using _ = spyOn(inner, "claim").mockResolvedValue([mocks.GenericSendEmailJob]);
+    const Logger = new LoggerCollectingAdapter();
+    const queue = new JobQueueWithLoggerAdapter<SendEmailJobType>({ inner, Logger, Clock });
+
+    const jobs = await CorrelationStorage.run(mocks.GenericSendEmailJob.correlationId, async () =>
+      queue.claim(limit),
+    );
+
+    expect(jobs).toEqual([mocks.GenericSendEmailJob]);
+    expect(Logger.entries).toEqual([
+      { message: "Job queue claim attempt", metadata: { limit: 5 }, ...base },
+      {
+        message: "Job queue claim success",
+        metadata: {
+          limit: 5,
+          count: 1,
+          jobs: [mocks.GenericSendEmailJob],
+          duration: expect.any(tools.Duration),
+        },
+        ...base,
+      },
+    ]);
+  });
+
   test("claim - no jobs", async () => {
     using claim = spyOn(inner, "claim");
     const Logger = new LoggerCollectingAdapter();
