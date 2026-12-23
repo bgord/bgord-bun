@@ -51,38 +51,7 @@ describe("ErrorHonoHandler", () => {
     expect(await result.json()).toEqual({ message: "second" });
   });
 
-  test("no matches", async () => {
-    const handler = new ErrorHonoHandler(
-      [new ErrorClassifierMessageMapStrategy({ "mime.value.invalid": { message: "first", status: 400 } })],
-      deps,
-    );
-    const app = new Hono()
-      .get("/ping", () => {
-        throw new Error("revision.mismatch");
-      })
-      .onError(handler.handle());
-
-    const result = await CorrelationStorage.run(mocks.correlationId, () => app.request("/ping"));
-
-    expect(result.status).toEqual(500);
-    expect(await result.json()).toEqual({ message: "general.unknown" });
-  });
-
   test("no classifiers", async () => {
-    const handler = new ErrorHonoHandler([], deps);
-    const app = new Hono()
-      .get("/ping", () => {
-        throw new Error("revision.mismatch");
-      })
-      .onError(handler.handle());
-
-    const result = await CorrelationStorage.run(mocks.correlationId, () => app.request("/ping"));
-
-    expect(result.status).toEqual(500);
-    expect(await result.json()).toEqual({ message: "general.unknown" });
-  });
-
-  test("terminal classifier logs the unknown error", async () => {
     const Logger = new LoggerCollectingAdapter();
     const handler = new ErrorHonoHandler([], { Logger });
     const app = new Hono()
@@ -107,7 +76,7 @@ describe("ErrorHonoHandler", () => {
     ]);
   });
 
-  test("trailing classifier without a match", async () => {
+  test("no matches", async () => {
     const Logger = new LoggerCollectingAdapter();
     const handler = new ErrorHonoHandler(
       [new ErrorClassifierMessageMapStrategy({ "mime.value.invalid": { message: "first", status: 400 } })],

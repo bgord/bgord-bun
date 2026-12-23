@@ -43,32 +43,7 @@ describe("ErrorHandler", () => {
     expect(await result.json()).toEqual({ message: "second" });
   });
 
-  test("no matches", async () => {
-    const handler = new ErrorHandler(
-      [new ErrorClassifierMessageMapStrategy({ "mime.value.invalid": { message: "first", status: 400 } })],
-      deps,
-    );
-
-    const result = await CorrelationStorage.run(mocks.correlationId, () =>
-      handler.handle(new Error("revision.mismatch"), context),
-    );
-
-    expect(result.status).toEqual(500);
-    expect(await result.json()).toEqual({ message: "general.unknown" });
-  });
-
   test("no classifiers", async () => {
-    const handler = new ErrorHandler([], deps);
-
-    const result = await CorrelationStorage.run(mocks.correlationId, () =>
-      handler.handle(new Error("revision.mismatch"), context),
-    );
-
-    expect(result.status).toEqual(500);
-    expect(await result.json()).toEqual({ message: "general.unknown" });
-  });
-
-  test("terminal classifier logs the unknown error", async () => {
     const Logger = new LoggerCollectingAdapter();
     const handler = new ErrorHandler([], { Logger });
 
@@ -106,7 +81,7 @@ describe("ErrorHandler", () => {
     expect(Logger.entries).toEqual([]);
   });
 
-  test("trailing classifier without a match", async () => {
+  test("no matches", async () => {
     const Logger = new LoggerCollectingAdapter();
     const handler = new ErrorHandler(
       [new ErrorClassifierMessageMapStrategy({ "mime.value.invalid": { message: "first", status: 400 } })],
