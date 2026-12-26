@@ -16,12 +16,12 @@
         "fallow": "3.59.1",
         "fallow-type-aware": "3.59.1",
         "lefthook": "2.3.3",
-        "nodemailer": "10.6.7",
+        "nodemailer": "11.1.0",
         "typescript": "7.1.2",
       },
       "peerDependencies": {
         "better-auth": "1.7.31",
-        "nodemailer": "10.6.7",
+        "nodemailer": "11.1.0",
       },
       "optionalPeers": [
         "better-auth",
@@ -166,7 +166,7 @@
 
     "nanostores": ["nanostores@1.5.5", "", {}, "sha512-FixtE239Gl6Gz0ZGCK0WzvNwObNCIwVT+L7zQcf1QgcA6AzBxblzqe9OT88qiucNkhsjSOqiogSaF5jVbJiqSA=="],
 
-    "nodemailer": ["nodemailer@10.6.7", "", {}, "sha512-oM3qCUHeOdWD7Y88IymeI/zl33dbg585hKl49e1inGhb5Z9fSOGSdrXXTCkbw6389t6Dhwf369nyF1z2tGnvLQ=="],
+    "nodemailer": ["nodemailer@11.1.0", "", {}, "sha512-Bg69Z1Pb+k6fYoeoyJsNLmRWflW+sINpDq8+Ad5QDyEOT32qk/NpH6elDIqkrcEe7PHLrlRN+RJZp6z0nDFN0w=="],
 
     "rou3": ["rou3@0.9.2", "", {}, "sha512-3SOzvaAg8rkHrXtRjpCvCvbyO5to9oOO27Z/XqHEYXfMRVSw/qMIVdmaOk9W2lcRLtR6dlqTjo9hDeJk70QBYQ=="],
 
