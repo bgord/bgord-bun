@@ -94,6 +94,16 @@ describe("SseHonoHandler", async () => {
     expect(registry.count(subject.hex.get())).toEqual(1);
   });
 
+  test("HEAD - no sender left registered", async () => {
+    const registry = new SseRegistryAdapter<mocks.MessageType>();
+    const handler = new SseHonoHandler<mocks.MessageType>(config, { resolver, registry });
+    const app = new Hono().use(ShieldAuth.attach).get("/sse", ShieldAuth.verify, ...handler.handle());
+
+    await app.request("/sse", { method: "HEAD" });
+
+    expect(registry.count(subject.hex.get())).toEqual(0);
+  });
+
   test("abort", async () => {
     jest.useFakeTimers();
 
