@@ -7,7 +7,7 @@
       "dependencies": {
         "@bgord/tools": "1.8.1",
         "@hono/bun": "1.0.3",
-        "hono": "5.0.5",
+        "hono": "5.0.6",
       },
       "devDependencies": {
         "@standard-schema/spec": "1.1.0",
@@ -134,7 +134,7 @@
 
     "fallow-type-aware": ["fallow-type-aware@4.0.1", "", { "dependencies": { "typescript": "7.0.2" }, "peerDependencies": { "tsrs": "*" }, "optionalPeers": ["tsrs"], "bin": { "fallow-type-aware": "fallow-type-aware.mjs" } }, "sha512-W7bEUqPDTab7MW8qYWKC0515X2EkARFDilC3tnNn2xBmgIrWiXIaBCs7tF+1EIQ/W6ZR5jVXo/lIbbzsB55sUA=="],
 
-    "hono": ["hono@5.0.5", "", {}, "sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw=="],
+    "hono": ["hono@5.0.6", "", {}, "sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ=="],
 
     "jose": ["jose@6.2.17", "", {}, "sha512-wOuK9V1yujQFH5S0ZWmLcDZN7+IKh9bUCC2ZPCf2HDlol3WWHy+PPyNjEI75FXRLMp3vDKQcupP59xhVU95hcg=="],
 
