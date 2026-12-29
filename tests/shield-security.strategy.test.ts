@@ -104,6 +104,20 @@ describe("ShieldSecurityStrategy", () => {
     });
   });
 
+  test("mirage - is not overridden by a later allow", async () => {
+    using noopExecute = spyOn(noop, "execute");
+    const mirage = new SecurityCountermeasureMirageStrategy(deps);
+    const strategy = new ShieldSecurityStrategy([
+      new SecurityPolicy(fail, mirage),
+      new SecurityPolicy(fail, noop),
+    ]);
+
+    await CorrelationStorage.run(mocks.correlationId, async () => {
+      expect(await strategy.evaluate(context)).toEqual({ kind: "mirage", response: { status: 200 } });
+      expect(noopExecute).not.toHaveBeenCalled();
+    });
+  });
+
   test("mirage", async () => {
     using loggerInfo = spyOn(Logger, "info");
     const mirage = new SecurityCountermeasureMirageStrategy(deps);
