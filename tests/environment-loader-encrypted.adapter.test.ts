@@ -22,6 +22,22 @@ describe("EnvironmentLoaderEncryptedAdapter", () => {
     expect(Object.isFrozen(second)).toEqual(true);
   });
 
+  test("happy path - quoted hash", async () => {
+    const adapter = new EnvironmentLoaderEncryptedAdapter(cases.subjects.path, cases.subjects.config, {
+      Encryption: new EncryptionNoopAdapter(new TextEncoder().encode("APP_NAME='My#App'").buffer),
+    });
+
+    expect((await adapter.load()).APP_NAME).toEqual("My#App");
+  });
+
+  test("happy path - unquoted hash starts a comment", async () => {
+    const adapter = new EnvironmentLoaderEncryptedAdapter(cases.subjects.path, cases.subjects.config, {
+      Encryption: new EncryptionNoopAdapter(new TextEncoder().encode("APP_NAME=My#App").buffer),
+    });
+
+    expect((await adapter.load()).APP_NAME).toEqual("My");
+  });
+
   test(cases.failureEmpty.name, async () => {
     const adapter = new EnvironmentLoaderEncryptedAdapter(cases.subjects.path, cases.subjects.config, {
       Encryption: new EncryptionNoopAdapter(),
